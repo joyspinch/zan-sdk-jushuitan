@@ -1,0 +1,51 @@
+using System;
+using System.Collections.Generic;
+using Zan.Net.Http;
+using Zan.Sdk.Jushuitan.Messages;
+using Zan.Sdk.Jushuitan;
+
+class Program {
+    static void Main() {
+        Console.WriteLine("=== JUSHUITAN ===");
+        string ak = "app1";
+        string sec = "sec1";
+        string biz = "{\"o_id\":99,\"note\":\"a b+c\"}";
+        Dictionary<string, string> f = new Dictionary<string, string>();
+        f.Add("app_key", ak);
+        f.Add("action_code", JushuitanMessageCallback.Shipment);
+        f.Add("timestamp", "1764300000");
+        f.Add("version", "2");
+        f.Add("charset", "UTF-8");
+        f.Add("biz", biz);
+        string sig = JushuitanSign.Compute(f, sec);
+        f.Add("sign", sig);
+        string body = JushuitanSign.FormEncode(f);
+        Console.WriteLine("sig=" + sig + " ver=" + (JushuitanSign.Verify(f, sec) ? "1" : "0"));
+        HttpRequest req = new HttpRequest();
+        req.method = "POST";
+        req.path = "/cb";
+        req.contentType = "  Application/X-WWW-Form-Urlencoded ; charset=utf-8";
+        req.body = body;
+        JushuitanMessage msg = JushuitanMessageCallback.Parse(req, ak, sec);
+        Console.WriteLine("msg=" + msg.AppKey + "|" + msg.ActionCode + "|" + msg.RawPayloadJson);
+        Console.WriteLine("resp=" + JushuitanMessageCallback.SuccessResponse() + "|" + JushuitanMessageCallback.FailureResponse());
+
+        // 校验异常优先级：非法 % 转义优先于缺少等号，且能识别编码不同的重复键
+        HttpRequest badPct = new HttpRequest();
+        badPct.method = "POST";
+        badPct.contentType = "application/x-www-form-urlencoded";
+        badPct.body = "noeq&a=%ZZ";
+        string e1 = "";
+        try { JushuitanMessageCallback.Parse(badPct, ak, sec); }
+        catch (JushuitanException ex) { e1 = ex.Message; }
+
+        HttpRequest dup = new HttpRequest();
+        dup.method = "POST";
+        dup.contentType = "application/x-www-form-urlencoded";
+        dup.body = "app_key=1&%61pp_key=2";
+        string e2 = "";
+        try { JushuitanMessageCallback.Parse(dup, ak, sec); }
+        catch (JushuitanException ex) { e2 = ex.Message; }
+        Console.WriteLine("err=" + e1 + "|" + e2);
+    }
+}
