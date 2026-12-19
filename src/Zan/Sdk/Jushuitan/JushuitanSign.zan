@@ -34,7 +34,7 @@ public static class JushuitanSign {
             hex[i * 2] = (byte)(hi < 10 ? hi + 48 : hi + 87);
             hex[i * 2 + 1] = (byte)(lo < 10 ? lo + 48 : lo + 87);
         }
-        return NativeMemory.GetString((nint)hex, 0, n * 2);
+        return Buffer.GetString(hex, 0, n * 2);
     }
 
     private static bool IsUrlUnreserved(int c) {
@@ -55,17 +55,17 @@ public static class JushuitanSign {
         return outLen;
     }
 
-    private static int WriteUrlEncoded(byte[] buf, nint bp, int di, string s) {
+    private static int WriteUrlEncoded(byte[] buf, int di, string s) {
         if (s == null || s.Length == 0) { return di; }
         int n = s.Length;
         int i = 0;
         while (i < n && JushuitanSign.IsUrlUnreserved(s[i] & 255)) { i = i + 1; }
         if (i == n) {
-            NativeMemory.Copy(bp + (nint)di, (nint)s, n);
+            Buffer.CopyString(s, 0, buf, di, n);
             return di + n;
         }
         if (i > 0) {
-            NativeMemory.Copy(bp + (nint)di, (nint)s, i);
+            Buffer.CopyString(s, 0, buf, di, i);
             di = di + i;
         }
         while (i < n) {
@@ -124,16 +124,15 @@ public static class JushuitanSign {
         }
         int totalLen = (int)totalLenL;
         byte[] buf = new byte[totalLen];
-        nint bp = (nint)buf;
-        NativeMemory.Copy(bp, (nint)secret, slen);
+        if (slen > 0) { Buffer.CopyString(secret, 0, buf, 0, slen); }
         int di = slen;
         for (int i = 0; i < cnt; i = i + 1) {
             string k = keys[i];
             string v = vals[i];
             int kl = k.Length;
             int vl = v.Length;
-            if (kl > 0) { NativeMemory.Copy(bp + (nint)di, (nint)k, kl); di = di + kl; }
-            if (vl > 0) { NativeMemory.Copy(bp + (nint)di, (nint)v, vl); di = di + vl; }
+            if (kl > 0) { Buffer.CopyString(k, 0, buf, di, kl); di = di + kl; }
+            if (vl > 0) { Buffer.CopyString(v, 0, buf, di, vl); di = di + vl; }
         }
         return JushuitanSign.ToHexLower(Md5.Hash(buf, totalLen));
     }
@@ -194,14 +193,13 @@ public static class JushuitanSign {
         }
         int total = (int)totalL;
         byte[] buf = new byte[total];
-        nint bp = (nint)buf;
         int di = 0;
         for (int i = 0; i < n; i = i + 1) {
             if (i > 0) { buf[di] = 38; di = di + 1; }
-            di = JushuitanSign.WriteUrlEncoded(buf, bp, di, rawKeys[i]);
+            di = JushuitanSign.WriteUrlEncoded(buf, di, rawKeys[i]);
             buf[di] = 61; di = di + 1;
-            di = JushuitanSign.WriteUrlEncoded(buf, bp, di, vals[i]);
+            di = JushuitanSign.WriteUrlEncoded(buf, di, vals[i]);
         }
-        return NativeMemory.GetString(bp, 0, total);
+        return Buffer.GetString(buf, 0, total);
     }
 }

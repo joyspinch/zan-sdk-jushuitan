@@ -98,7 +98,7 @@ public static class JushuitanMessageCallback {
                 i = i + 1;
             }
         }
-        return NativeMemory.GetString((nint)buf, 0, di);
+        return Buffer.GetString(buf, 0, di);
     }
 
     public static JushuitanMessage Parse(HttpRequest request, string appKey, string appSecret) {
