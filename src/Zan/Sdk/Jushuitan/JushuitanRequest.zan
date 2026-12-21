@@ -1,0 +1,77 @@
+using System;
+using System.Collections.Generic;
+using Zan.Json;
+
+namespace Zan.Sdk.Jushuitan;
+
+// 聚水潭通用业务参数累加器（支持顶层 JSON 对象与 JSON 数组两种载荷形态及必填参数预检）。
+public class JushuitanRequest {
+    private JsonValue body;
+    private bool isArray;
+
+    public JushuitanRequest() {
+        this.body = JsonValue.NewObject();
+        this.isArray = false;
+    }
+
+    public static JushuitanRequest Array() {
+        JushuitanRequest r = new JushuitanRequest();
+        r.body = JsonValue.NewArray();
+        r.isArray = true;
+        return r;
+    }
+
+    public JushuitanRequest SetString(string key, string val) {
+        if (key != null && key.Length > 0 && val != null) { this.body.Set(key, JsonValue.NewStr(val)); }
+        return this;
+    }
+
+    public JushuitanRequest SetInt(string key, int val) {
+        if (key != null && key.Length > 0) { this.body.Set(key, JsonValue.NewNum(Convert.ToString(val))); }
+        return this;
+    }
+
+    public JushuitanRequest SetLong(string key, long val) {
+        if (key != null && key.Length > 0) { this.body.Set(key, JsonValue.NewNum(Convert.ToString(val))); }
+        return this;
+    }
+
+    public JushuitanRequest SetDouble(string key, double val) {
+        if (key != null && key.Length > 0) { this.body.Set(key, JsonValue.NewNum(Convert.ToString(val))); }
+        return this;
+    }
+
+    public JushuitanRequest SetBool(string key, bool val) {
+        if (key != null && key.Length > 0) { this.body.Set(key, JsonValue.NewBool(val)); }
+        return this;
+    }
+
+    public JushuitanRequest SetRaw(string key, JsonValue val) {
+        if (key != null && key.Length > 0 && val != null) { this.body.Set(key, val); }
+        return this;
+    }
+
+    public JushuitanRequest AddRawItem(JsonValue item) {
+        if (!this.isArray) {
+            this.body = JsonValue.NewArray();
+            this.isArray = true;
+        }
+        if (item != null) { this.body.Append(item); }
+        return this;
+    }
+
+    public void Require(string key) {
+        if (this.isArray || !this.body.Has(key)) {
+            throw new JushuitanException("client.missingRequiredParam", "缺少必填参数: " + key, 0, "");
+        }
+    }
+
+    public void RequireNonEmptyArray(string label) {
+        if (!this.isArray || this.body.Count() == 0) {
+            throw new JushuitanException("client.missingRequiredParam", "缺少必填列表参数: " + label, 0, "");
+        }
+    }
+
+    public JsonValue ToJsonValue() { return this.body; }
+    public string ToJson() { return this.body.ToJson(); }
+}

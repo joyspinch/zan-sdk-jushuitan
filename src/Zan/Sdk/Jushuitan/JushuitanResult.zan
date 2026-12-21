@@ -1,0 +1,31 @@
+using Zan.Json;
+
+namespace Zan.Sdk.Jushuitan;
+
+// 聚水潭单字段/顶层数组响应统一泛型信封。
+public class JushuitanResult<T> {
+    public T Data;
+    public JushuitanResponse Raw;
+
+    public static JushuitanResult<T> BindKey(JushuitanResponse raw, string key, T fallback) {
+        JushuitanResult<T> res = new JushuitanResult<T>();
+        res.Raw = raw;
+        res.Data = fallback;
+        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
+            JsonValue inner = raw.Data.Get(key);
+            if (inner != null && !inner.IsNull()) {
+                res.Data = Json.Deserialize<T>(inner.ToJson());
+            }
+        }
+        return res;
+    }
+
+    public static JushuitanResult<T> BindArray(JushuitanResponse raw, T fallback) {
+        JushuitanResult<T> res = new JushuitanResult<T>();
+        res.Raw = raw;
+        res.Data = (raw != null && raw.Data != null && raw.Data.IsArray())
+            ? Json.Deserialize<T>(raw.DataJson)
+            : fallback;
+        return res;
+    }
+}

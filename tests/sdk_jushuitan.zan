@@ -237,7 +237,7 @@ class Program {
             // 2. Multi-tenant isolation & sparse Request Builder serialization
             JushuitanClient tenantA = baseClient.WithAccessToken("tok-tenant-a");
             OrderApi orderA = new OrderApi(tenantA);
-            QueryOrdersRequest orderReq = new QueryOrdersRequest().PageIndex(1).PageSize(20).IsGetTotal(false);
+            JushuitanRequest orderReq = new JushuitanRequest().SetInt("page_index", 1).SetInt("page_size", 20).SetBool("is_get_total", false);
             QueryOrdersResponse orderResp = await orderA.QueryOrdersAsync(orderReq);
             Console.WriteLine("orderSign=" + lastSignOk + " tokA=" + lastToken + " biz=" + lastBiz);
             Console.WriteLine("orderDto=" + Convert.ToString(orderResp.orders.Count) + "/" + orderResp.orders[0].so_id + "/" + orderResp.orders[0].items[0].sku_id);
@@ -247,15 +247,16 @@ class Program {
 
             // 3. Top-level JSON Array request + preflight required validation
             LogisticsApi logApi = new LogisticsApi(tenantA);
-            BatchRegisterExpressShipmentsRequest arrReq = new BatchRegisterExpressShipmentsRequest()
-                .AddItem(new BatchRegisterExpressShipmentsItemParam().LId("SF123").LName("顺丰"));
-            BatchRegisterExpressShipmentsResponse arrResp = await logApi.BatchRegisterExpressShipmentsAsync(arrReq);
+            BatchRegisterExpressShipmentsItemParam goodItem = new BatchRegisterExpressShipmentsItemParam().LId("SF123").LName("顺丰");
+            goodItem.Validate();
+            JushuitanRequest arrReq = JushuitanRequest.Array().AddRawItem(goodItem.ToJsonValue());
+            JushuitanResponse arrResp = await logApi.BatchRegisterExpressShipmentsAsync(arrReq);
             JsonValue okVal = arrResp.Data.Get("ok");
             Console.WriteLine("arrBiz=" + lastBiz + " ok=" + Convert.ToString(okVal != null && okVal.AsBool(false)));
 
             try {
-                BatchRegisterExpressShipmentsRequest badArrReq = new BatchRegisterExpressShipmentsRequest()
-                    .AddItem(new BatchRegisterExpressShipmentsItemParam().LId("ONLY_LID"));
+                BatchRegisterExpressShipmentsItemParam badItem = new BatchRegisterExpressShipmentsItemParam().LId("ONLY_LID");
+                badItem.Validate();
                 Console.WriteLine("missingParam=NOT_THROWN");
             } catch (JushuitanException e) {
                 Console.WriteLine("missingParam=" + e.Code);
@@ -264,7 +265,7 @@ class Program {
             // 4. Hangzhou endpoint (doc 955) + raw CallAsync escape hatch
             BasicApi basicApi = new BasicApi(tenantA);
             QueryDistributorsResponse distResp = await basicApi.QueryDistributorsAsync(
-                new QueryDistributorsRequest().PageNum(1).PageSize(20));
+                new JushuitanRequest().SetInt("page_num", 1).SetInt("page_size", 20));
             Console.WriteLine("hz=" + distResp.channel_vos[0].co_name);
 
             JsonValue rawBiz = JsonValue.NewObject();
@@ -275,16 +276,17 @@ class Program {
 
             // 5. RootEnvelope variants (54: root datas + wrapped data.datas)
             WmsApi wmsApi = new WmsApi(tenantA);
-            QueryWarehouseMovementsRequest wmsReq = new QueryWarehouseMovementsRequest().PageIndex(1).PageSize(50);
+            JushuitanRequest wmsReq = new JushuitanRequest().SetInt("page_index", 1).SetInt("page_size", 50);
             QueryWarehouseMovementsResponse wms1 = await wmsApi.QueryWarehouseMovementsAsync(wmsReq);
             QueryWarehouseMovementsResponse wms2 = await wmsApi.QueryWarehouseMovementsAsync(wmsReq);
             Console.WriteLine("wms1=" + Convert.ToString(wms1.page_index) + "/" + Convert.ToString(wms1.datas[0].io_id) + "/" + wms1.datas[0].items[0].sku_id);
             Console.WriteLine("wms2=" + Convert.ToString(wms2.page_index) + "/" + Convert.ToString(wms2.datas[0].io_id) + "/" + wms2.datas[0].items[0].sku_id);
 
             // 6. Confirmation API without data (362)
-            SetFulfillmentWarehouseRequest fwReq = new SetFulfillmentWarehouseRequest()
-                .AddItem(new SetFulfillmentWarehouseItemParam().OId(9001).WmsCoId(100));
-            SetFulfillmentWarehouseResponse fwResp = await orderA.SetFulfillmentWarehouseAsync(fwReq);
+            SetFulfillmentWarehouseItemParam fwItem = new SetFulfillmentWarehouseItemParam().OId(9001).WmsCoId(100);
+            fwItem.Validate();
+            JushuitanRequest fwReq = JushuitanRequest.Array().AddRawItem(fwItem.ToJsonValue());
+            JushuitanAckResponse fwResp = await orderA.SetFulfillmentWarehouseAsync(fwReq);
             Console.WriteLine("confirm=" + fwResp.code + "/" + fwResp.issuccess + "/" + fwResp.msg);
 
             // 7. Rate-limit retry (199) + MaxRetries(0)
