@@ -83,18 +83,18 @@ public class InboundApi {
     }
 
     // 采购入库查询（文档 901）
-    public async QueryPurchaseReceiptsResponse QueryPurchaseReceiptsAsync(JushuitanRequest request) {
+    public async JushuitanPage<QueryPurchaseReceiptsDatasItem> QueryPurchaseReceiptsAsync(JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         JushuitanResponse raw = await this.client.CallAsync("/open/webapi/wmsapi/purchasein/purchaseinquery", request.ToJsonValue());
-        return QueryPurchaseReceiptsResponse.Bind(raw);
+        return JushuitanPage<QueryPurchaseReceiptsDatasItem>.Bind(raw, "datas");
     }
 
-    public async QueryPurchaseReceiptsResponse QueryPurchaseReceiptsAsync(string accessToken, JushuitanRequest request) {
+    public async JushuitanPage<QueryPurchaseReceiptsDatasItem> QueryPurchaseReceiptsAsync(string accessToken, JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         JushuitanResponse raw = await this.client.CallAsync("/open/webapi/wmsapi/purchasein/purchaseinquery", request.ToJsonValue(), accessToken);
-        return QueryPurchaseReceiptsResponse.Bind(raw);
+        return JushuitanPage<QueryPurchaseReceiptsDatasItem>.Bind(raw, "datas");
     }
 
     // 生产批次管理创建（文档 1137）

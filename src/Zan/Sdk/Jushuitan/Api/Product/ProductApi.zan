@@ -237,78 +237,78 @@ public class ProductApi {
     }
 
     // 普通商品资料查询（按sku查询）（文档 14）
-    public async QuerySkusResponse QuerySkusAsync(JushuitanRequest request) {
+    public async JushuitanPage<QuerySkusDatasItem> QuerySkusAsync(JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         JushuitanResponse raw = await this.client.CallAsync("/open/sku/query", request.ToJsonValue());
-        return QuerySkusResponse.Bind(raw);
+        return JushuitanPage<QuerySkusDatasItem>.Bind(raw, "datas");
     }
 
-    public async QuerySkusResponse QuerySkusAsync(string accessToken, JushuitanRequest request) {
+    public async JushuitanPage<QuerySkusDatasItem> QuerySkusAsync(string accessToken, JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         JushuitanResponse raw = await this.client.CallAsync("/open/sku/query", request.ToJsonValue(), accessToken);
-        return QuerySkusResponse.Bind(raw);
+        return JushuitanPage<QuerySkusDatasItem>.Bind(raw, "datas");
     }
 
     // 普通商品查询（按款查询）（文档 13）
-    public async QueryProductStylesResponse QueryProductStylesAsync(JushuitanRequest request) {
+    public async JushuitanPage<QueryProductStylesDatasItem> QueryProductStylesAsync(JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         JushuitanResponse raw = await this.client.CallAsync("/open/mall/item/query", request.ToJsonValue());
-        return QueryProductStylesResponse.Bind(raw);
+        return JushuitanPage<QueryProductStylesDatasItem>.Bind(raw, "datas");
     }
 
-    public async QueryProductStylesResponse QueryProductStylesAsync(string accessToken, JushuitanRequest request) {
+    public async JushuitanPage<QueryProductStylesDatasItem> QueryProductStylesAsync(string accessToken, JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         JushuitanResponse raw = await this.client.CallAsync("/open/mall/item/query", request.ToJsonValue(), accessToken);
-        return QueryProductStylesResponse.Bind(raw);
+        return JushuitanPage<QueryProductStylesDatasItem>.Bind(raw, "datas");
     }
 
     // 商品类目查询（文档 12）
-    public async QueryCategoriesResponse QueryCategoriesAsync(JushuitanRequest request) {
+    public async JushuitanPage<QueryCategoriesDatasItem> QueryCategoriesAsync(JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         JushuitanResponse raw = await this.client.CallAsync("/open/category/query", request.ToJsonValue());
-        return QueryCategoriesResponse.Bind(raw);
+        return JushuitanPage<QueryCategoriesDatasItem>.Bind(raw, "datas");
     }
 
-    public async QueryCategoriesResponse QueryCategoriesAsync(string accessToken, JushuitanRequest request) {
+    public async JushuitanPage<QueryCategoriesDatasItem> QueryCategoriesAsync(string accessToken, JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         JushuitanResponse raw = await this.client.CallAsync("/open/category/query", request.ToJsonValue(), accessToken);
-        return QueryCategoriesResponse.Bind(raw);
+        return JushuitanPage<QueryCategoriesDatasItem>.Bind(raw, "datas");
     }
 
     // 组合装商品查询（文档 11）
-    public async QueryCombinedSkusResponse QueryCombinedSkusAsync(JushuitanRequest request) {
+    public async JushuitanPage<QueryCombinedSkusDatasItem> QueryCombinedSkusAsync(JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         JushuitanResponse raw = await this.client.CallAsync("/open/combine/sku/query", request.ToJsonValue());
-        return QueryCombinedSkusResponse.Bind(raw);
+        return JushuitanPage<QueryCombinedSkusDatasItem>.Bind(raw, "datas");
     }
 
-    public async QueryCombinedSkusResponse QueryCombinedSkusAsync(string accessToken, JushuitanRequest request) {
+    public async JushuitanPage<QueryCombinedSkusDatasItem> QueryCombinedSkusAsync(string accessToken, JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         JushuitanResponse raw = await this.client.CallAsync("/open/combine/sku/query", request.ToJsonValue(), accessToken);
-        return QueryCombinedSkusResponse.Bind(raw);
+        return JushuitanPage<QueryCombinedSkusDatasItem>.Bind(raw, "datas");
     }
 
     // 店铺商品资料查询（文档 10）
-    public async QueryShopSkusResponse QueryShopSkusAsync(JushuitanRequest request) {
+    public async JushuitanPage<QueryShopSkusDatasItem> QueryShopSkusAsync(JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         JushuitanResponse raw = await this.client.CallAsync("/open/skumap/query", request.ToJsonValue());
-        return QueryShopSkusResponse.Bind(raw);
+        return JushuitanPage<QueryShopSkusDatasItem>.Bind(raw, "datas");
     }
 
-    public async QueryShopSkusResponse QueryShopSkusAsync(string accessToken, JushuitanRequest request) {
+    public async JushuitanPage<QueryShopSkusDatasItem> QueryShopSkusAsync(string accessToken, JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         JushuitanResponse raw = await this.client.CallAsync("/open/skumap/query", request.ToJsonValue(), accessToken);
-        return QueryShopSkusResponse.Bind(raw);
+        return JushuitanPage<QueryShopSkusDatasItem>.Bind(raw, "datas");
     }
 
     // 店铺商品资料上传（文档 5）

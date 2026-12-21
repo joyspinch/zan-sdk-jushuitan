@@ -34,33 +34,33 @@ public class BasicApi {
     }
 
     // 物流公司查询（文档 2）
-    public async QueryLogisticsCompaniesResponse QueryLogisticsCompaniesAsync(JushuitanRequest request) {
+    public async JushuitanPage<QueryLogisticsCompaniesDatasItem> QueryLogisticsCompaniesAsync(JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         JushuitanResponse raw = await this.client.CallAsync("/open/logisticscompany/query", request.ToJsonValue());
-        return QueryLogisticsCompaniesResponse.Bind(raw);
+        return JushuitanPage<QueryLogisticsCompaniesDatasItem>.Bind(raw, "datas");
     }
 
-    public async QueryLogisticsCompaniesResponse QueryLogisticsCompaniesAsync(string accessToken, JushuitanRequest request) {
+    public async JushuitanPage<QueryLogisticsCompaniesDatasItem> QueryLogisticsCompaniesAsync(string accessToken, JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         JushuitanResponse raw = await this.client.CallAsync("/open/logisticscompany/query", request.ToJsonValue(), accessToken);
-        return QueryLogisticsCompaniesResponse.Bind(raw);
+        return JushuitanPage<QueryLogisticsCompaniesDatasItem>.Bind(raw, "datas");
     }
 
     // 仓库查询（文档 3）
-    public async QueryWarehousesResponse QueryWarehousesAsync(JushuitanRequest request) {
+    public async JushuitanPage<QueryWarehousesDatasItem> QueryWarehousesAsync(JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         JushuitanResponse raw = await this.client.CallAsync("/open/wms/partner/query", request.ToJsonValue());
-        return QueryWarehousesResponse.Bind(raw);
+        return JushuitanPage<QueryWarehousesDatasItem>.Bind(raw, "datas");
     }
 
-    public async QueryWarehousesResponse QueryWarehousesAsync(string accessToken, JushuitanRequest request) {
+    public async JushuitanPage<QueryWarehousesDatasItem> QueryWarehousesAsync(string accessToken, JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         JushuitanResponse raw = await this.client.CallAsync("/open/wms/partner/query", request.ToJsonValue(), accessToken);
-        return QueryWarehousesResponse.Bind(raw);
+        return JushuitanPage<QueryWarehousesDatasItem>.Bind(raw, "datas");
     }
 
     // 商家用户信息（文档 611）

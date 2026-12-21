@@ -1,0 +1,35 @@
+using System.Collections.Generic;
+using Zan.Json;
+
+namespace Zan.Sdk.Jushuitan;
+
+// 聚水潭开放平台统一泛型分页响应信封（收敛各业务域重复的 5 分页元数据 + 列表响应类）。
+public class JushuitanPage<T> {
+    public long page_size;
+    public long page_index;
+    public long data_count;
+    public long page_count;
+    public bool has_next;
+    public List<T> datas;
+    public JushuitanResponse Raw;
+
+    public static JushuitanPage<T> Bind(JushuitanResponse raw, string listKey) {
+        JushuitanPage<T> page = new JushuitanPage<T>();
+        page.Raw = raw;
+        page.datas = new List<T>();
+        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
+            JsonValue d = raw.Data;
+            page.page_size = d.Long("page_size", 0L);
+            page.page_index = d.Long("page_index", 0L);
+            page.data_count = d.Long("data_count", 0L);
+            page.page_count = d.Long("page_count", 0L);
+            page.has_next = d.Bool("has_next", false);
+            JsonValue arr = d.Get(listKey);
+            if (arr != null && arr.IsArray()) {
+                List<T> parsed = Json.Deserialize<List<T>>(arr.ToJson());
+                if (parsed != null) { page.datas = parsed; }
+            }
+        }
+        return page;
+    }
+}

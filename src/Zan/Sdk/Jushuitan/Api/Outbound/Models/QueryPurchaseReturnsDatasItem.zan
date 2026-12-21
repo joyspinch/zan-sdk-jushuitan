@@ -39,6 +39,6 @@ public class QueryPurchaseReturnsDatasItem {
     public string out_io_id;
     public double tax_rate;
     public List<QueryPurchaseReturnsDatasItemItemsItem> items;
-    public List<QueryPurchaseReturnsDatasItemBatchsItem> batchs;
+    public List<QueryStockMovementsDatasItemBatchsItem> batchs;
     public List<QueryStockMovementsDatasItemSnsItem> sns;
 }

@@ -19,18 +19,18 @@ public class OtherStockMovementApi {
     }
 
     // 其它出入库查询（文档 42）
-    public async QueryStockMovementsResponse QueryStockMovementsAsync(JushuitanRequest request) {
+    public async JushuitanPage<QueryStockMovementsDatasItem> QueryStockMovementsAsync(JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         JushuitanResponse raw = await this.client.CallAsync("/open/other/inout/query", request.ToJsonValue());
-        return QueryStockMovementsResponse.Bind(raw);
+        return JushuitanPage<QueryStockMovementsDatasItem>.Bind(raw, "datas");
     }
 
-    public async QueryStockMovementsResponse QueryStockMovementsAsync(string accessToken, JushuitanRequest request) {
+    public async JushuitanPage<QueryStockMovementsDatasItem> QueryStockMovementsAsync(string accessToken, JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         JushuitanResponse raw = await this.client.CallAsync("/open/other/inout/query", request.ToJsonValue(), accessToken);
-        return QueryStockMovementsResponse.Bind(raw);
+        return JushuitanPage<QueryStockMovementsDatasItem>.Bind(raw, "datas");
     }
 
     // 新建其它出入库（文档 43）

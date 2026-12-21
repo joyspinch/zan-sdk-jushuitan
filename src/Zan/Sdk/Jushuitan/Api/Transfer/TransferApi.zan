@@ -19,18 +19,18 @@ public class TransferApi {
     }
 
     // 调拨单查询（文档 47）
-    public async QueryTransferOrdersResponse QueryTransferOrdersAsync(JushuitanRequest request) {
+    public async JushuitanPage<QueryTransferOrdersDatasItem> QueryTransferOrdersAsync(JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         JushuitanResponse raw = await this.client.CallAsync("/open/allocate/query", request.ToJsonValue());
-        return QueryTransferOrdersResponse.Bind(raw);
+        return JushuitanPage<QueryTransferOrdersDatasItem>.Bind(raw, "datas");
     }
 
-    public async QueryTransferOrdersResponse QueryTransferOrdersAsync(string accessToken, JushuitanRequest request) {
+    public async JushuitanPage<QueryTransferOrdersDatasItem> QueryTransferOrdersAsync(string accessToken, JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         JushuitanResponse raw = await this.client.CallAsync("/open/allocate/query", request.ToJsonValue(), accessToken);
-        return QueryTransferOrdersResponse.Bind(raw);
+        return JushuitanPage<QueryTransferOrdersDatasItem>.Bind(raw, "datas");
     }
 
     // 库存调拨上传（跨仓调拨）（文档 48）

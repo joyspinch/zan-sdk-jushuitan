@@ -49,18 +49,18 @@ public class OutboundApi {
     }
 
     // 采购退货查询（文档 36）
-    public async QueryPurchaseReturnsResponse QueryPurchaseReturnsAsync(JushuitanRequest request) {
+    public async JushuitanPage<QueryPurchaseReturnsDatasItem> QueryPurchaseReturnsAsync(JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         JushuitanResponse raw = await this.client.CallAsync("/open/purchaseout/query", request.ToJsonValue());
-        return QueryPurchaseReturnsResponse.Bind(raw);
+        return JushuitanPage<QueryPurchaseReturnsDatasItem>.Bind(raw, "datas");
     }
 
-    public async QueryPurchaseReturnsResponse QueryPurchaseReturnsAsync(string accessToken, JushuitanRequest request) {
+    public async JushuitanPage<QueryPurchaseReturnsDatasItem> QueryPurchaseReturnsAsync(string accessToken, JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         JushuitanResponse raw = await this.client.CallAsync("/open/purchaseout/query", request.ToJsonValue(), accessToken);
-        return QueryPurchaseReturnsResponse.Bind(raw);
+        return JushuitanPage<QueryPurchaseReturnsDatasItem>.Bind(raw, "datas");
     }
 
     // 采购退货取消（文档 93）

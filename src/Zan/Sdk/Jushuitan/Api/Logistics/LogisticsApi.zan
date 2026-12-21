@@ -49,18 +49,18 @@ public class LogisticsApi {
     }
 
     // 发货信息查询（文档 25）
-    public async QueryShipmentsResponse QueryShipmentsAsync(JushuitanRequest request) {
+    public async JushuitanPage<QueryShipmentsOrdersItem> QueryShipmentsAsync(JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         JushuitanResponse raw = await this.client.CallAsync("/open/logistic/query", request.ToJsonValue());
-        return QueryShipmentsResponse.Bind(raw);
+        return JushuitanPage<QueryShipmentsOrdersItem>.Bind(raw, "orders");
     }
 
-    public async QueryShipmentsResponse QueryShipmentsAsync(string accessToken, JushuitanRequest request) {
+    public async JushuitanPage<QueryShipmentsOrdersItem> QueryShipmentsAsync(string accessToken, JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         JushuitanResponse raw = await this.client.CallAsync("/open/logistic/query", request.ToJsonValue(), accessToken);
-        return QueryShipmentsResponse.Bind(raw);
+        return JushuitanPage<QueryShipmentsOrdersItem>.Bind(raw, "orders");
     }
 
     // 快递登记查询（文档 1395）

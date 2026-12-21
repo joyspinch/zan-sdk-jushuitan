@@ -19,18 +19,18 @@ public class PurchaseApi {
     }
 
     // 采购单查询（文档 26）
-    public async QueryPurchaseOrdersResponse QueryPurchaseOrdersAsync(JushuitanRequest request) {
+    public async JushuitanPage<QueryPurchaseOrdersDatasItem> QueryPurchaseOrdersAsync(JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         JushuitanResponse raw = await this.client.CallAsync("/open/purchase/query", request.ToJsonValue());
-        return QueryPurchaseOrdersResponse.Bind(raw);
+        return JushuitanPage<QueryPurchaseOrdersDatasItem>.Bind(raw, "datas");
     }
 
-    public async QueryPurchaseOrdersResponse QueryPurchaseOrdersAsync(string accessToken, JushuitanRequest request) {
+    public async JushuitanPage<QueryPurchaseOrdersDatasItem> QueryPurchaseOrdersAsync(string accessToken, JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         JushuitanResponse raw = await this.client.CallAsync("/open/purchase/query", request.ToJsonValue(), accessToken);
-        return QueryPurchaseOrdersResponse.Bind(raw);
+        return JushuitanPage<QueryPurchaseOrdersDatasItem>.Bind(raw, "datas");
     }
 
     // 采购单上传（文档 27）
@@ -49,33 +49,33 @@ public class PurchaseApi {
     }
 
     // 供应商上传（文档 28）
-    public async UploadSuppliersResponse UploadSuppliersAsync(JushuitanRequest request) {
+    public async JushuitanPage<UploadSuppliersDatasItem> UploadSuppliersAsync(JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         JushuitanResponse raw = await this.client.CallAsync("/open/supplier/upload", request.ToJsonValue());
-        return UploadSuppliersResponse.Bind(raw);
+        return JushuitanPage<UploadSuppliersDatasItem>.Bind(raw, "datas");
     }
 
-    public async UploadSuppliersResponse UploadSuppliersAsync(string accessToken, JushuitanRequest request) {
+    public async JushuitanPage<UploadSuppliersDatasItem> UploadSuppliersAsync(string accessToken, JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         JushuitanResponse raw = await this.client.CallAsync("/open/supplier/upload", request.ToJsonValue(), accessToken);
-        return UploadSuppliersResponse.Bind(raw);
+        return JushuitanPage<UploadSuppliersDatasItem>.Bind(raw, "datas");
     }
 
     // 供应商查询（文档 29）
-    public async QuerySuppliersResponse QuerySuppliersAsync(JushuitanRequest request) {
+    public async JushuitanPage<QuerySuppliersDatasItem> QuerySuppliersAsync(JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         JushuitanResponse raw = await this.client.CallAsync("/open/supplier/query", request.ToJsonValue());
-        return QuerySuppliersResponse.Bind(raw);
+        return JushuitanPage<QuerySuppliersDatasItem>.Bind(raw, "datas");
     }
 
-    public async QuerySuppliersResponse QuerySuppliersAsync(string accessToken, JushuitanRequest request) {
+    public async JushuitanPage<QuerySuppliersDatasItem> QuerySuppliersAsync(string accessToken, JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         JushuitanResponse raw = await this.client.CallAsync("/open/supplier/query", request.ToJsonValue(), accessToken);
-        return QuerySuppliersResponse.Bind(raw);
+        return JushuitanPage<QuerySuppliersDatasItem>.Bind(raw, "datas");
     }
 
     // 加工单查询（文档 52）
