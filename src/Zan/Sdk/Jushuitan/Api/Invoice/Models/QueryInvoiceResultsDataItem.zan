@@ -47,5 +47,5 @@ public class QueryInvoiceResultsDataItem {
     public string cancel_reason;
     public bool red_status;
     public List<QueryInvoiceResultsDataItemInvoiceDetailsItem> invoice_details;
-    public List<QueryInvoiceResultsDataItemOriginalInvoiceDetailsItem> original_invoice_details;
+    public List<QueryInvoiceResultsDataItemInvoiceDetailsItem> original_invoice_details;
 }

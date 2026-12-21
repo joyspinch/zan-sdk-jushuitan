@@ -64,18 +64,18 @@ public class CloudWarehouseApi {
     }
 
     // 虚拟仓分配/归还单据创建接口（文档 343）
-    public async CreateVirtualWarehouseAllocationsAndReturnsResponse CreateVirtualWarehouseAllocationsAndReturnsAsync(JushuitanRequest request) {
+    public async CreateVirtualWarehouseTransfersResponse CreateVirtualWarehouseAllocationsAndReturnsAsync(JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("lwh_id");
         JushuitanResponse raw = await this.client.CallAsync("/open/webapi/itemapi/lockwarehouse/lwhoperationcreate", request.ToJsonValue());
-        return CreateVirtualWarehouseAllocationsAndReturnsResponse.Bind(raw);
+        return CreateVirtualWarehouseTransfersResponse.Bind(raw);
     }
 
-    public async CreateVirtualWarehouseAllocationsAndReturnsResponse CreateVirtualWarehouseAllocationsAndReturnsAsync(string accessToken, JushuitanRequest request) {
+    public async CreateVirtualWarehouseTransfersResponse CreateVirtualWarehouseAllocationsAndReturnsAsync(string accessToken, JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("lwh_id");
         JushuitanResponse raw = await this.client.CallAsync("/open/webapi/itemapi/lockwarehouse/lwhoperationcreate", request.ToJsonValue(), accessToken);
-        return CreateVirtualWarehouseAllocationsAndReturnsResponse.Bind(raw);
+        return CreateVirtualWarehouseTransfersResponse.Bind(raw);
     }
 
     // 获取虚拟仓列表（文档 490）

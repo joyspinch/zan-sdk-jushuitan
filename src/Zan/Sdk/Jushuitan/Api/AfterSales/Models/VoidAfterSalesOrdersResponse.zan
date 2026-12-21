@@ -7,7 +7,7 @@ using Zan.Sdk.Jushuitan;
 namespace Zan.Sdk.Jushuitan.Api.AfterSales;
 
 public class VoidAfterSalesOrdersResponse {
-    public List<VoidAfterSalesOrdersSuccessItem> success;
+    public List<VoidAfterSalesOrdersFailItem> success;
     public List<VoidAfterSalesOrdersFailItem> fail;
     public double success_count;
     public double fail_count;

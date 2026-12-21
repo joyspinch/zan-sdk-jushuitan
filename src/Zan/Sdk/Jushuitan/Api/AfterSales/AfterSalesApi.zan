@@ -94,18 +94,18 @@ public class AfterSalesApi {
     }
 
     // 售后单反确认（文档 579）
-    public async UndoAfterSalesConfirmationResponse UndoAfterSalesConfirmationAsync(JushuitanRequest request) {
+    public async VoidAfterSalesOrdersResponse UndoAfterSalesConfirmationAsync(JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("as_ids");
         JushuitanResponse raw = await this.client.CallAsync("/open/webapi/aftersaleapi/open/unconfirm", request.ToJsonValue());
-        return UndoAfterSalesConfirmationResponse.Bind(raw);
+        return VoidAfterSalesOrdersResponse.Bind(raw);
     }
 
-    public async UndoAfterSalesConfirmationResponse UndoAfterSalesConfirmationAsync(string accessToken, JushuitanRequest request) {
+    public async VoidAfterSalesOrdersResponse UndoAfterSalesConfirmationAsync(string accessToken, JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("as_ids");
         JushuitanResponse raw = await this.client.CallAsync("/open/webapi/aftersaleapi/open/unconfirm", request.ToJsonValue(), accessToken);
-        return UndoAfterSalesConfirmationResponse.Bind(raw);
+        return VoidAfterSalesOrdersResponse.Bind(raw);
     }
 
     // 售后-确认收到货物（可分批确认）（文档 272）

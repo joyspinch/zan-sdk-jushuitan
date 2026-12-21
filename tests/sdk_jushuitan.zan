@@ -247,16 +247,17 @@ class Program {
 
             // 3. Top-level JSON Array request + preflight required validation
             LogisticsApi logApi = new LogisticsApi(tenantA);
-            BatchRegisterExpressShipmentsItemParam goodItem = new BatchRegisterExpressShipmentsItemParam().LId("SF123").LName("顺丰");
-            goodItem.Validate();
+            JushuitanRequest goodItem = new JushuitanRequest().SetString("l_id", "SF123").SetString("l_name", "顺丰");
+            goodItem.Require("l_id");
+            goodItem.Require("l_name");
             JushuitanRequest arrReq = JushuitanRequest.Array().AddRawItem(goodItem.ToJsonValue());
             JushuitanResponse arrResp = await logApi.BatchRegisterExpressShipmentsAsync(arrReq);
             JsonValue okVal = arrResp.Data.Get("ok");
             Console.WriteLine("arrBiz=" + lastBiz + " ok=" + Convert.ToString(okVal != null && okVal.AsBool(false)));
 
             try {
-                BatchRegisterExpressShipmentsItemParam badItem = new BatchRegisterExpressShipmentsItemParam().LId("ONLY_LID");
-                badItem.Validate();
+                JushuitanRequest badItem = new JushuitanRequest().SetString("l_id", "ONLY_LID");
+                badItem.Require("l_name");
                 Console.WriteLine("missingParam=NOT_THROWN");
             } catch (JushuitanException e) {
                 Console.WriteLine("missingParam=" + e.Code);
@@ -283,8 +284,7 @@ class Program {
             Console.WriteLine("wms2=" + Convert.ToString(wms2.page_index) + "/" + Convert.ToString(wms2.datas[0].io_id) + "/" + wms2.datas[0].items[0].sku_id);
 
             // 6. Confirmation API without data (362)
-            SetFulfillmentWarehouseItemParam fwItem = new SetFulfillmentWarehouseItemParam().OId(9001).WmsCoId(100);
-            fwItem.Validate();
+            JushuitanRequest fwItem = new JushuitanRequest().SetInt("o_id", 9001).SetInt("wms_co_id", 100);
             JushuitanRequest fwReq = JushuitanRequest.Array().AddRawItem(fwItem.ToJsonValue());
             JushuitanAckResponse fwResp = await orderA.SetFulfillmentWarehouseAsync(fwReq);
             Console.WriteLine("confirm=" + fwResp.code + "/" + fwResp.issuccess + "/" + fwResp.msg);

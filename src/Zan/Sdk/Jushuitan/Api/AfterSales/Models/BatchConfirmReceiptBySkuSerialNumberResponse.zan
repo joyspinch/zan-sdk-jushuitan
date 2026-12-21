@@ -7,7 +7,7 @@ using Zan.Sdk.Jushuitan;
 namespace Zan.Sdk.Jushuitan.Api.AfterSales;
 
 public class BatchConfirmReceiptBySkuSerialNumberResponse {
-    public List<BatchConfirmReceiptBySkuSerialNumberSuccessItem> success;
+    public List<BatchConfirmReceiptBySkuSerialNumberFailItem> success;
     public List<BatchConfirmReceiptBySkuSerialNumberFailItem> fail;
     public double success_count;
     public double fail_count;

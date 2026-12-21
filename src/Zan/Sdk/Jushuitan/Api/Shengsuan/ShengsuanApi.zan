@@ -19,33 +19,33 @@ public class ShengsuanApi {
     }
 
     // 上传多成本（文档 1377）
-    public async UploadMultiCostDataResponse UploadMultiCostDataAsync(JushuitanRequest request) {
+    public async UploadOrderFeesResponse UploadMultiCostDataAsync(JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("task_id");
         JushuitanResponse raw = await this.client.CallAsync("/open/webapi/pfopen/dataaccess/uploadcostpricedata", request.ToJsonValue());
-        return UploadMultiCostDataResponse.Bind(raw);
+        return UploadOrderFeesResponse.Bind(raw);
     }
 
-    public async UploadMultiCostDataResponse UploadMultiCostDataAsync(string accessToken, JushuitanRequest request) {
+    public async UploadOrderFeesResponse UploadMultiCostDataAsync(string accessToken, JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("task_id");
         JushuitanResponse raw = await this.client.CallAsync("/open/webapi/pfopen/dataaccess/uploadcostpricedata", request.ToJsonValue(), accessToken);
-        return UploadMultiCostDataResponse.Bind(raw);
+        return UploadOrderFeesResponse.Bind(raw);
     }
 
     // 上传外采订单成本（文档 1378）
-    public async UploadExternalPurchaseOrderCostsResponse UploadExternalPurchaseOrderCostsAsync(JushuitanRequest request) {
+    public async UploadOrderFeesResponse UploadExternalPurchaseOrderCostsAsync(JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("task_id");
         JushuitanResponse raw = await this.client.CallAsync("/open/webapi/pfopen/dataaccess/uploadordercostpricedata", request.ToJsonValue());
-        return UploadExternalPurchaseOrderCostsResponse.Bind(raw);
+        return UploadOrderFeesResponse.Bind(raw);
     }
 
-    public async UploadExternalPurchaseOrderCostsResponse UploadExternalPurchaseOrderCostsAsync(string accessToken, JushuitanRequest request) {
+    public async UploadOrderFeesResponse UploadExternalPurchaseOrderCostsAsync(string accessToken, JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("task_id");
         JushuitanResponse raw = await this.client.CallAsync("/open/webapi/pfopen/dataaccess/uploadordercostpricedata", request.ToJsonValue(), accessToken);
-        return UploadExternalPurchaseOrderCostsResponse.Bind(raw);
+        return UploadOrderFeesResponse.Bind(raw);
     }
 
     // 获取上传批次号（文档 1379）

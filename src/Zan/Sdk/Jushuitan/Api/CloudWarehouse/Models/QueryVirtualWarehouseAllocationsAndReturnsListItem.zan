@@ -15,7 +15,7 @@ public class QueryVirtualWarehouseAllocationsAndReturnsListItem {
     public string wms_name;
     public string created;
     public string io_date;
-    public List<QueryVirtualWarehouseAllocationsAndReturnsListItemItemsItem> items;
+    public List<QueryVirtualWarehouseTransfersListItemItemsItem> items;
     public string type;
     public string so_id;
 }

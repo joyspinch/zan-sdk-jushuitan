@@ -48,8 +48,9 @@ class Program {
 
         JushuitanRequest shopsReq = new JushuitanRequest().SetInt("page_index", 1).SetInt("page_size", 20);
         JushuitanRequest ordersReq = new JushuitanRequest().SetInt("page_index", 1).SetInt("page_size", 10);
-        BatchRegisterExpressShipmentsItemParam regItem = new BatchRegisterExpressShipmentsItemParam().LId("L1").LName("顺丰");
-        regItem.Validate();
+        JushuitanRequest regItem = new JushuitanRequest().SetString("l_id", "L1").SetString("l_name", "顺丰");
+        regItem.Require("l_id");
+        regItem.Require("l_name");
         JushuitanRequest regReq = JushuitanRequest.Array().AddRawItem(regItem.ToJsonValue());
 
         if (basicApi == null || productApi == null || inventoryApi == null || orderApi == null

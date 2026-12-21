@@ -8,7 +8,7 @@ namespace Zan.Sdk.Jushuitan.Api.Product;
 
 public class QueryHistoricalCostPricesResponse {
     public List<QueryHistoricalCostPricesListItem> list;
-    public QueryHistoricalCostPricesPage page;
+    public QuerySkuOperationHistoryPage page;
     public JushuitanResponse Raw;
 
     public static QueryHistoricalCostPricesResponse Bind(JushuitanResponse raw) {
