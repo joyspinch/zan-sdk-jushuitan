@@ -20,96 +20,56 @@ public class InboundApi {
 
     // 生成采购入库单-支持批量（文档 270）
     public async JushuitanResult<List<BatchCreatePurchaseReceiptsDataItem>> BatchCreatePurchaseReceiptsAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/wmsapi/purchasein/createbatch", request.ToJsonValue());
-        return JushuitanResult<List<BatchCreatePurchaseReceiptsDataItem>>.BindArray(raw, new List<BatchCreatePurchaseReceiptsDataItem>());
+        return await this.client.ExecuteArrayAsync<List<BatchCreatePurchaseReceiptsDataItem>>("/open/webapi/wmsapi/purchasein/createbatch", request, new List<BatchCreatePurchaseReceiptsDataItem>());
     }
 
     public async JushuitanResult<List<BatchCreatePurchaseReceiptsDataItem>> BatchCreatePurchaseReceiptsAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/wmsapi/purchasein/createbatch", request.ToJsonValue(), accessToken);
-        return JushuitanResult<List<BatchCreatePurchaseReceiptsDataItem>>.BindArray(raw, new List<BatchCreatePurchaseReceiptsDataItem>());
+        return await this.client.ExecuteArrayWithTokenAsync<List<BatchCreatePurchaseReceiptsDataItem>>("/open/webapi/wmsapi/purchasein/createbatch", accessToken, request, new List<BatchCreatePurchaseReceiptsDataItem>());
     }
 
     // 采购入库取消（文档 317）
     public async JushuitanAckResponse CancelPurchaseReceiptsAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync(
-            "https://openapi.jushuitan.com", "/open/jushuitan/purchasein/cancel", request.ToJsonValue(),
-            this.client.AccessToken, JushuitanResponseMode.RootEnvelope);
-        return JushuitanAckResponse.Bind(raw);
+        return await this.client.ExecuteAckWithTokenAsync("/open/jushuitan/purchasein/cancel", this.client.AccessToken, request);
     }
 
     public async JushuitanAckResponse CancelPurchaseReceiptsAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync(
-            "https://openapi.jushuitan.com", "/open/jushuitan/purchasein/cancel", request.ToJsonValue(),
-            accessToken, JushuitanResponseMode.RootEnvelope);
-        return JushuitanAckResponse.Bind(raw);
+        return await this.client.ExecuteAckWithTokenAsync("/open/jushuitan/purchasein/cancel", accessToken, request);
     }
 
     // 批量录入唯一码（文档 670）
     public async JushuitanResult<bool> BatchAddSkuSerialNumbersAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("sku_sn_list");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/wmsapi/skusn/batchadd/simple", request.ToJsonValue());
-        return JushuitanResult<bool>.BindKey(raw, "Result", false);
+        return await this.client.ExecuteKeyAsync<bool>("/open/webapi/wmsapi/skusn/batchadd/simple", request, "Result", false, "sku_sn_list");
     }
 
     public async JushuitanResult<bool> BatchAddSkuSerialNumbersAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("sku_sn_list");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/wmsapi/skusn/batchadd/simple", request.ToJsonValue(), accessToken);
-        return JushuitanResult<bool>.BindKey(raw, "Result", false);
+        return await this.client.ExecuteKeyWithTokenAsync<bool>("/open/webapi/wmsapi/skusn/batchadd/simple", accessToken, request, "Result", false, "sku_sn_list");
     }
 
     // 批量录入箱唯一码（文档 671）
     public async JushuitanResult<bool> BatchAddPackSerialNumbersAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("pack_sn_list");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/wmsapi/packsn/batchadd", request.ToJsonValue());
-        return JushuitanResult<bool>.BindKey(raw, "Result", false);
+        return await this.client.ExecuteKeyAsync<bool>("/open/webapi/wmsapi/packsn/batchadd", request, "Result", false, "pack_sn_list");
     }
 
     public async JushuitanResult<bool> BatchAddPackSerialNumbersAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("pack_sn_list");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/wmsapi/packsn/batchadd", request.ToJsonValue(), accessToken);
-        return JushuitanResult<bool>.BindKey(raw, "Result", false);
+        return await this.client.ExecuteKeyWithTokenAsync<bool>("/open/webapi/wmsapi/packsn/batchadd", accessToken, request, "Result", false, "pack_sn_list");
     }
 
     // 采购入库查询（文档 901）
     public async JushuitanPage<QueryPurchaseReceiptsDatasItem> QueryPurchaseReceiptsAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/wmsapi/purchasein/purchaseinquery", request.ToJsonValue());
-        return JushuitanPage<QueryPurchaseReceiptsDatasItem>.Bind(raw, "datas");
+        return await this.client.ExecutePageAsync<QueryPurchaseReceiptsDatasItem>("/open/webapi/wmsapi/purchasein/purchaseinquery", request, "datas");
     }
 
     public async JushuitanPage<QueryPurchaseReceiptsDatasItem> QueryPurchaseReceiptsAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/wmsapi/purchasein/purchaseinquery", request.ToJsonValue(), accessToken);
-        return JushuitanPage<QueryPurchaseReceiptsDatasItem>.Bind(raw, "datas");
+        return await this.client.ExecutePageWithTokenAsync<QueryPurchaseReceiptsDatasItem>("/open/webapi/wmsapi/purchasein/purchaseinquery", accessToken, request, "datas");
     }
 
     // 生产批次管理创建（文档 1137）
     public async JushuitanResult<bool> CreateProductionBatchesAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("items");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/wmsapi/producedbatch/createproducedbatch", request.ToJsonValue());
-        return JushuitanResult<bool>.BindKey(raw, "Result", false);
+        return await this.client.ExecuteKeyAsync<bool>("/open/webapi/wmsapi/producedbatch/createproducedbatch", request, "Result", false, "items");
     }
 
     public async JushuitanResult<bool> CreateProductionBatchesAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("items");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/wmsapi/producedbatch/createproducedbatch", request.ToJsonValue(), accessToken);
-        return JushuitanResult<bool>.BindKey(raw, "Result", false);
+        return await this.client.ExecuteKeyWithTokenAsync<bool>("/open/webapi/wmsapi/producedbatch/createproducedbatch", accessToken, request, "Result", false, "items");
     }
 
 }

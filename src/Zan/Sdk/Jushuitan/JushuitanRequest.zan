@@ -69,4 +69,21 @@ public class JushuitanRequest {
 
     public JsonValue ToJsonValue() { return this.parameters.ToJsonValue(); }
     public string ToJson() { return this.parameters.ToJson(); }
+
+    public static JushuitanRequest RequireValidated(JushuitanRequest request, string requiredCsv = "") {
+        if (request == null) {
+            throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, "");
+        }
+        if (requiredCsv != null && requiredCsv.Length > 0) {
+            int start = 0;
+            while (start < requiredCsv.Length) {
+                int comma = requiredCsv.IndexOf(",", start);
+                string token = comma < 0 ? requiredCsv.Substring(start) : requiredCsv.Substring(start, comma - start);
+                if (token.Length > 0) { request.Require(token); }
+                if (comma < 0) { break; }
+                start = comma + 1;
+            }
+        }
+        return request;
+    }
 }

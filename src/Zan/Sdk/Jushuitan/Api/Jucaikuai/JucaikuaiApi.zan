@@ -20,32 +20,20 @@ public class JucaikuaiApi {
 
     // 智能会计中心\_档案数据\_批量保存（文档 1639）
     public async JushuitanResult<List<BatchSaveAccountingArchiveDataDataItem>> BatchSaveAccountingArchiveDataAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("archive_type_code");
-        JushuitanResponse raw = await this.client.CallAsync("/open/api/ckopen/sac/archivedata/batchsave", request.ToJsonValue());
-        return JushuitanResult<List<BatchSaveAccountingArchiveDataDataItem>>.BindArray(raw, new List<BatchSaveAccountingArchiveDataDataItem>());
+        return await this.client.ExecuteArrayAsync<List<BatchSaveAccountingArchiveDataDataItem>>("/open/api/ckopen/sac/archivedata/batchsave", request, new List<BatchSaveAccountingArchiveDataDataItem>(), "archive_type_code");
     }
 
     public async JushuitanResult<List<BatchSaveAccountingArchiveDataDataItem>> BatchSaveAccountingArchiveDataAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("archive_type_code");
-        JushuitanResponse raw = await this.client.CallAsync("/open/api/ckopen/sac/archivedata/batchsave", request.ToJsonValue(), accessToken);
-        return JushuitanResult<List<BatchSaveAccountingArchiveDataDataItem>>.BindArray(raw, new List<BatchSaveAccountingArchiveDataDataItem>());
+        return await this.client.ExecuteArrayWithTokenAsync<List<BatchSaveAccountingArchiveDataDataItem>>("/open/api/ckopen/sac/archivedata/batchsave", accessToken, request, new List<BatchSaveAccountingArchiveDataDataItem>(), "archive_type_code");
     }
 
     // 智能会计中心\_单据数据\_批量保存（文档 1640）
     public async JushuitanResult<List<BatchSaveAccountingDocumentDataDataItem>> BatchSaveAccountingDocumentDataAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("note_type_code");
-        JushuitanResponse raw = await this.client.CallAsync("/open/api/ckopen/sac/notedata/batchsave", request.ToJsonValue());
-        return JushuitanResult<List<BatchSaveAccountingDocumentDataDataItem>>.BindArray(raw, new List<BatchSaveAccountingDocumentDataDataItem>());
+        return await this.client.ExecuteArrayAsync<List<BatchSaveAccountingDocumentDataDataItem>>("/open/api/ckopen/sac/notedata/batchsave", request, new List<BatchSaveAccountingDocumentDataDataItem>(), "note_type_code");
     }
 
     public async JushuitanResult<List<BatchSaveAccountingDocumentDataDataItem>> BatchSaveAccountingDocumentDataAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("note_type_code");
-        JushuitanResponse raw = await this.client.CallAsync("/open/api/ckopen/sac/notedata/batchsave", request.ToJsonValue(), accessToken);
-        return JushuitanResult<List<BatchSaveAccountingDocumentDataDataItem>>.BindArray(raw, new List<BatchSaveAccountingDocumentDataDataItem>());
+        return await this.client.ExecuteArrayWithTokenAsync<List<BatchSaveAccountingDocumentDataDataItem>>("/open/api/ckopen/sac/notedata/batchsave", accessToken, request, new List<BatchSaveAccountingDocumentDataDataItem>(), "note_type_code");
     }
 
 }

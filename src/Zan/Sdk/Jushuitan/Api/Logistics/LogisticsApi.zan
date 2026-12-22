@@ -20,62 +20,38 @@ public class LogisticsApi {
 
     // 批量快递登记（文档 23）
     public async JushuitanResponse BatchRegisterExpressShipmentsAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/express/register/upload", request.ToJsonValue());
-        return raw;
+        return await this.client.ExecuteRawAsync("/open/express/register/upload", request);
     }
 
     public async JushuitanResponse BatchRegisterExpressShipmentsAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/express/register/upload", request.ToJsonValue(), accessToken);
-        return raw;
+        return await this.client.ExecuteRawWithTokenAsync("/open/express/register/upload", accessToken, request);
     }
 
     // 称重并发货/快递分拣（文档 24）
     public async JushuitanResult<List<WeighAndShipOrdersDatasItem>> WeighAndShipOrdersAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/orders/weight/send/upload", request.ToJsonValue());
-        return JushuitanResult<List<WeighAndShipOrdersDatasItem>>.BindKey(raw, "datas", new List<WeighAndShipOrdersDatasItem>());
+        return await this.client.ExecuteKeyAsync<List<WeighAndShipOrdersDatasItem>>("/open/orders/weight/send/upload", request, "datas", new List<WeighAndShipOrdersDatasItem>());
     }
 
     public async JushuitanResult<List<WeighAndShipOrdersDatasItem>> WeighAndShipOrdersAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/orders/weight/send/upload", request.ToJsonValue(), accessToken);
-        return JushuitanResult<List<WeighAndShipOrdersDatasItem>>.BindKey(raw, "datas", new List<WeighAndShipOrdersDatasItem>());
+        return await this.client.ExecuteKeyWithTokenAsync<List<WeighAndShipOrdersDatasItem>>("/open/orders/weight/send/upload", accessToken, request, "datas", new List<WeighAndShipOrdersDatasItem>());
     }
 
     // 发货信息查询（文档 25）
     public async JushuitanPage<QueryShipmentsOrdersItem> QueryShipmentsAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/logistic/query", request.ToJsonValue());
-        return JushuitanPage<QueryShipmentsOrdersItem>.Bind(raw, "orders");
+        return await this.client.ExecutePageAsync<QueryShipmentsOrdersItem>("/open/logistic/query", request, "orders");
     }
 
     public async JushuitanPage<QueryShipmentsOrdersItem> QueryShipmentsAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/logistic/query", request.ToJsonValue(), accessToken);
-        return JushuitanPage<QueryShipmentsOrdersItem>.Bind(raw, "orders");
+        return await this.client.ExecutePageWithTokenAsync<QueryShipmentsOrdersItem>("/open/logistic/query", accessToken, request, "orders");
     }
 
     // 快递登记查询（文档 1395）
     public async QueryExpressRegistrationsResponse QueryExpressRegistrationsAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("page_index");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/aftersaleapi/getasexpress", request.ToJsonValue());
-        return raw.Bind<QueryExpressRegistrationsResponse>();
+        return await this.client.ExecuteBindAsync<QueryExpressRegistrationsResponse>("/open/webapi/aftersaleapi/getasexpress", request, "page_index");
     }
 
     public async QueryExpressRegistrationsResponse QueryExpressRegistrationsAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("page_index");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/aftersaleapi/getasexpress", request.ToJsonValue(), accessToken);
-        return raw.Bind<QueryExpressRegistrationsResponse>();
+        return await this.client.ExecuteBindWithTokenAsync<QueryExpressRegistrationsResponse>("/open/webapi/aftersaleapi/getasexpress", accessToken, request, "page_index");
     }
 
 }

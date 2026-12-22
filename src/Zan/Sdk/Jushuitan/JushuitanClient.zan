@@ -281,4 +281,80 @@ public partial class JushuitanClient : IDisposable {
             throw new JushuitanException("client.invalidArguments", field + " 不能为空", 0, "");
         }
     }
+
+    public async JushuitanResponse ExecuteRawAsync(string path, JushuitanRequest request, string requiredCsv = "") {
+        JushuitanRequest req = JushuitanRequest.RequireValidated(request, requiredCsv);
+        return await this.CallAsync(path, req.ToJsonValue());
+    }
+
+    public async JushuitanResponse ExecuteRawWithTokenAsync(string path, string accessToken,
+                                                            JushuitanRequest request, string requiredCsv = "") {
+        JushuitanRequest req = JushuitanRequest.RequireValidated(request, requiredCsv);
+        return await this.CallAsync(path, req.ToJsonValue(), accessToken);
+    }
+
+    public async T ExecuteBindAsync<T>(string path, JushuitanRequest request, string requiredCsv = "") {
+        JushuitanResponse raw = await this.ExecuteRawAsync(path, request, requiredCsv);
+        return raw.Bind<T>();
+    }
+
+    public async T ExecuteBindWithTokenAsync<T>(string path, string accessToken,
+                                                JushuitanRequest request, string requiredCsv = "") {
+        JushuitanResponse raw = await this.ExecuteRawWithTokenAsync(path, accessToken, request, requiredCsv);
+        return raw.Bind<T>();
+    }
+
+    public async JushuitanPage<T> ExecutePageAsync<T>(string path, JushuitanRequest request,
+                                                      string listKey = "datas", string requiredCsv = "") {
+        JushuitanResponse raw = await this.ExecuteRawAsync(path, request, requiredCsv);
+        return JushuitanPage<T>.Bind(raw, listKey);
+    }
+
+    public async JushuitanPage<T> ExecutePageWithTokenAsync<T>(string path, string accessToken,
+                                                               JushuitanRequest request, string listKey = "datas",
+                                                               string requiredCsv = "") {
+        JushuitanResponse raw = await this.ExecuteRawWithTokenAsync(path, accessToken, request, requiredCsv);
+        return JushuitanPage<T>.Bind(raw, listKey);
+    }
+
+    public async JushuitanResult<T> ExecuteKeyAsync<T>(string path, JushuitanRequest request,
+                                                       string key, T fallback, string requiredCsv = "") {
+        JushuitanResponse raw = await this.ExecuteRawAsync(path, request, requiredCsv);
+        return JushuitanResult<T>.BindKey(raw, key, fallback);
+    }
+
+    public async JushuitanResult<T> ExecuteKeyWithTokenAsync<T>(string path, string accessToken,
+                                                                JushuitanRequest request, string key, T fallback,
+                                                                string requiredCsv = "") {
+        JushuitanResponse raw = await this.ExecuteRawWithTokenAsync(path, accessToken, request, requiredCsv);
+        return JushuitanResult<T>.BindKey(raw, key, fallback);
+    }
+
+    public async JushuitanResult<T> ExecuteArrayAsync<T>(string path, JushuitanRequest request,
+                                                         T fallback, string requiredCsv = "") {
+        JushuitanResponse raw = await this.ExecuteRawAsync(path, request, requiredCsv);
+        return JushuitanResult<T>.BindArray(raw, fallback);
+    }
+
+    public async JushuitanResult<T> ExecuteArrayWithTokenAsync<T>(string path, string accessToken,
+                                                                  JushuitanRequest request, T fallback,
+                                                                  string requiredCsv = "") {
+        JushuitanResponse raw = await this.ExecuteRawWithTokenAsync(path, accessToken, request, requiredCsv);
+        return JushuitanResult<T>.BindArray(raw, fallback);
+    }
+
+    public async JushuitanAckResponse ExecuteAckAsync(string path, JushuitanRequest request, string requiredCsv = "") {
+        JushuitanRequest req = JushuitanRequest.RequireValidated(request, requiredCsv);
+        JushuitanResponse raw = await this.CallAsync(
+            JushuitanClient.ProductionGateway, path, req.ToJsonValue(), this.accessToken, JushuitanResponseMode.RootEnvelope);
+        return JushuitanAckResponse.Bind(raw);
+    }
+
+    public async JushuitanAckResponse ExecuteAckWithTokenAsync(string path, string accessToken,
+                                                               JushuitanRequest request, string requiredCsv = "") {
+        JushuitanRequest req = JushuitanRequest.RequireValidated(request, requiredCsv);
+        JushuitanResponse raw = await this.CallAsync(
+            JushuitanClient.ProductionGateway, path, req.ToJsonValue(), accessToken, JushuitanResponseMode.RootEnvelope);
+        return JushuitanAckResponse.Bind(raw);
+    }
 }

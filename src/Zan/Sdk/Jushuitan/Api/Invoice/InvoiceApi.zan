@@ -20,62 +20,38 @@ public class InvoiceApi {
 
     // 修改商品基本开票信息（文档 1197）
     public async UpdateProductInvoiceInfoResponse UpdateProductInvoiceInfoAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/itemapi/invoice/openimport", request.ToJsonValue());
-        return raw.Bind<UpdateProductInvoiceInfoResponse>();
+        return await this.client.ExecuteBindAsync<UpdateProductInvoiceInfoResponse>("/open/webapi/itemapi/invoice/openimport", request);
     }
 
     public async UpdateProductInvoiceInfoResponse UpdateProductInvoiceInfoAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/itemapi/invoice/openimport", request.ToJsonValue(), accessToken);
-        return raw.Bind<UpdateProductInvoiceInfoResponse>();
+        return await this.client.ExecuteBindWithTokenAsync<UpdateProductInvoiceInfoResponse>("/open/webapi/itemapi/invoice/openimport", accessToken, request);
     }
 
     // 【收费】发票回调（文档 1261）
     public async JushuitanResponse SubmitInvoiceCallbackAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("invoice_id");
-        JushuitanResponse raw = await this.client.CallAsync("/open/fms/intranet/invoice/callback", request.ToJsonValue());
-        return raw;
+        return await this.client.ExecuteRawAsync("/open/fms/intranet/invoice/callback", request, "invoice_id");
     }
 
     public async JushuitanResponse SubmitInvoiceCallbackAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("invoice_id");
-        JushuitanResponse raw = await this.client.CallAsync("/open/fms/intranet/invoice/callback", request.ToJsonValue(), accessToken);
-        return raw;
+        return await this.client.ExecuteRawWithTokenAsync("/open/fms/intranet/invoice/callback", accessToken, request, "invoice_id");
     }
 
     // 【收费】开票结果查询（文档 1430）
     public async JushuitanResult<List<QueryInvoiceResultsDataItem>> QueryInvoiceResultsAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/fms/intranet/queryinvoiceinfoforopen", request.ToJsonValue());
-        return JushuitanResult<List<QueryInvoiceResultsDataItem>>.BindArray(raw, new List<QueryInvoiceResultsDataItem>());
+        return await this.client.ExecuteArrayAsync<List<QueryInvoiceResultsDataItem>>("/open/fms/intranet/queryinvoiceinfoforopen", request, new List<QueryInvoiceResultsDataItem>());
     }
 
     public async JushuitanResult<List<QueryInvoiceResultsDataItem>> QueryInvoiceResultsAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/fms/intranet/queryinvoiceinfoforopen", request.ToJsonValue(), accessToken);
-        return JushuitanResult<List<QueryInvoiceResultsDataItem>>.BindArray(raw, new List<QueryInvoiceResultsDataItem>());
+        return await this.client.ExecuteArrayWithTokenAsync<List<QueryInvoiceResultsDataItem>>("/open/fms/intranet/queryinvoiceinfoforopen", accessToken, request, new List<QueryInvoiceResultsDataItem>());
     }
 
     // 【收费】导入非订单开票申请（文档 1623）
     public async JushuitanResponse ImportNonOrderInvoiceApplicationsAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/fms/general/apply/manual/import", request.ToJsonValue());
-        return raw;
+        return await this.client.ExecuteRawAsync("/open/fms/general/apply/manual/import", request);
     }
 
     public async JushuitanResponse ImportNonOrderInvoiceApplicationsAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/fms/general/apply/manual/import", request.ToJsonValue(), accessToken);
-        return raw;
+        return await this.client.ExecuteRawWithTokenAsync("/open/fms/general/apply/manual/import", accessToken, request);
     }
 
 }

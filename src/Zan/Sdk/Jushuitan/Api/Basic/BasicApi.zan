@@ -20,77 +20,47 @@ public class BasicApi {
 
     // 店铺查询（文档 1）
     public async QueryShopsResponse QueryShopsAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/shops/query", request.ToJsonValue());
-        return raw.Bind<QueryShopsResponse>();
+        return await this.client.ExecuteBindAsync<QueryShopsResponse>("/open/shops/query", request);
     }
 
     public async QueryShopsResponse QueryShopsAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/shops/query", request.ToJsonValue(), accessToken);
-        return raw.Bind<QueryShopsResponse>();
+        return await this.client.ExecuteBindWithTokenAsync<QueryShopsResponse>("/open/shops/query", accessToken, request);
     }
 
     // 物流公司查询（文档 2）
     public async JushuitanPage<QueryLogisticsCompaniesDatasItem> QueryLogisticsCompaniesAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/logisticscompany/query", request.ToJsonValue());
-        return JushuitanPage<QueryLogisticsCompaniesDatasItem>.Bind(raw, "datas");
+        return await this.client.ExecutePageAsync<QueryLogisticsCompaniesDatasItem>("/open/logisticscompany/query", request, "datas");
     }
 
     public async JushuitanPage<QueryLogisticsCompaniesDatasItem> QueryLogisticsCompaniesAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/logisticscompany/query", request.ToJsonValue(), accessToken);
-        return JushuitanPage<QueryLogisticsCompaniesDatasItem>.Bind(raw, "datas");
+        return await this.client.ExecutePageWithTokenAsync<QueryLogisticsCompaniesDatasItem>("/open/logisticscompany/query", accessToken, request, "datas");
     }
 
     // 仓库查询（文档 3）
     public async JushuitanPage<QueryWarehousesDatasItem> QueryWarehousesAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/wms/partner/query", request.ToJsonValue());
-        return JushuitanPage<QueryWarehousesDatasItem>.Bind(raw, "datas");
+        return await this.client.ExecutePageAsync<QueryWarehousesDatasItem>("/open/wms/partner/query", request, "datas");
     }
 
     public async JushuitanPage<QueryWarehousesDatasItem> QueryWarehousesAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/wms/partner/query", request.ToJsonValue(), accessToken);
-        return JushuitanPage<QueryWarehousesDatasItem>.Bind(raw, "datas");
+        return await this.client.ExecutePageWithTokenAsync<QueryWarehousesDatasItem>("/open/wms/partner/query", accessToken, request, "datas");
     }
 
     // 商家用户信息（文档 611）
     public async GetCompanyUsersResponse GetCompanyUsersAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("current_page");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/userapi/company/getcompanyusers", request.ToJsonValue());
-        return raw.Bind<GetCompanyUsersResponse>();
+        return await this.client.ExecuteBindAsync<GetCompanyUsersResponse>("/open/webapi/userapi/company/getcompanyusers", request, "current_page");
     }
 
     public async GetCompanyUsersResponse GetCompanyUsersAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("current_page");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/userapi/company/getcompanyusers", request.ToJsonValue(), accessToken);
-        return raw.Bind<GetCompanyUsersResponse>();
+        return await this.client.ExecuteBindWithTokenAsync<GetCompanyUsersResponse>("/open/webapi/userapi/company/getcompanyusers", accessToken, request, "current_page");
     }
 
     // 查询我的供应商列表（新）（文档 862）
     public async QueryMySuppliersResponse QueryMySuppliersAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("page_num");
-        JushuitanResponse raw = await this.client.CallAsync("/open/api/drp/inneropen/partner/channel/querymysupplier", request.ToJsonValue());
-        return raw.Bind<QueryMySuppliersResponse>();
+        return await this.client.ExecuteBindAsync<QueryMySuppliersResponse>("/open/api/drp/inneropen/partner/channel/querymysupplier", request, "page_num");
     }
 
     public async QueryMySuppliersResponse QueryMySuppliersAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("page_num");
-        JushuitanResponse raw = await this.client.CallAsync("/open/api/drp/inneropen/partner/channel/querymysupplier", request.ToJsonValue(), accessToken);
-        return raw.Bind<QueryMySuppliersResponse>();
+        return await this.client.ExecuteBindWithTokenAsync<QueryMySuppliersResponse>("/open/api/drp/inneropen/partner/channel/querymysupplier", accessToken, request, "page_num");
     }
 
     // 分销商查询（文档 955）

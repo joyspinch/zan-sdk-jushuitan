@@ -20,152 +20,92 @@ public class CrossBorderApi {
 
     // 获取用户启用的物流列表及渠道（文档 1144）
     public async JushuitanResult<List<QueryEnabledLogisticsChannelsDataItem>> QueryEnabledLogisticsChannelsAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/cblogisticsapi/cbchannels/getuseropenlogisticsinfo", request.ToJsonValue());
-        return JushuitanResult<List<QueryEnabledLogisticsChannelsDataItem>>.BindArray(raw, new List<QueryEnabledLogisticsChannelsDataItem>());
+        return await this.client.ExecuteArrayAsync<List<QueryEnabledLogisticsChannelsDataItem>>("/open/webapi/cblogisticsapi/cbchannels/getuseropenlogisticsinfo", request, new List<QueryEnabledLogisticsChannelsDataItem>());
     }
 
     public async JushuitanResult<List<QueryEnabledLogisticsChannelsDataItem>> QueryEnabledLogisticsChannelsAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/cblogisticsapi/cbchannels/getuseropenlogisticsinfo", request.ToJsonValue(), accessToken);
-        return JushuitanResult<List<QueryEnabledLogisticsChannelsDataItem>>.BindArray(raw, new List<QueryEnabledLogisticsChannelsDataItem>());
+        return await this.client.ExecuteArrayWithTokenAsync<List<QueryEnabledLogisticsChannelsDataItem>>("/open/webapi/cblogisticsapi/cbchannels/getuseropenlogisticsinfo", accessToken, request, new List<QueryEnabledLogisticsChannelsDataItem>());
     }
 
     // 查询商品报关信息（文档 1207）
     public async JushuitanPage<QueryProductCustomsDeclarationsDataItem> QueryProductCustomsDeclarationsAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/cb/cbitem/getdeclares", request.ToJsonValue());
-        return JushuitanPage<QueryProductCustomsDeclarationsDataItem>.Bind(raw, "data");
+        return await this.client.ExecutePageAsync<QueryProductCustomsDeclarationsDataItem>("/open/webapi/cb/cbitem/getdeclares", request, "data");
     }
 
     public async JushuitanPage<QueryProductCustomsDeclarationsDataItem> QueryProductCustomsDeclarationsAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/cb/cbitem/getdeclares", request.ToJsonValue(), accessToken);
-        return JushuitanPage<QueryProductCustomsDeclarationsDataItem>.Bind(raw, "data");
+        return await this.client.ExecutePageWithTokenAsync<QueryProductCustomsDeclarationsDataItem>("/open/webapi/cb/cbitem/getdeclares", accessToken, request, "data");
     }
 
     // 查询调拨单头程费用（文档 1280）
     public async JushuitanResult<List<QueryTransferFirstLegFeesAllocatefeeDetailListItem>> QueryTransferFirstLegFeesAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("modify_end_time");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/wmsapi/allocate/loadallocatefeev2", request.ToJsonValue());
-        return JushuitanResult<List<QueryTransferFirstLegFeesAllocatefeeDetailListItem>>.BindKey(raw, "allocatefee_detail_list", new List<QueryTransferFirstLegFeesAllocatefeeDetailListItem>());
+        return await this.client.ExecuteKeyAsync<List<QueryTransferFirstLegFeesAllocatefeeDetailListItem>>("/open/webapi/wmsapi/allocate/loadallocatefeev2", request, "allocatefee_detail_list", new List<QueryTransferFirstLegFeesAllocatefeeDetailListItem>(), "modify_end_time");
     }
 
     public async JushuitanResult<List<QueryTransferFirstLegFeesAllocatefeeDetailListItem>> QueryTransferFirstLegFeesAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("modify_end_time");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/wmsapi/allocate/loadallocatefeev2", request.ToJsonValue(), accessToken);
-        return JushuitanResult<List<QueryTransferFirstLegFeesAllocatefeeDetailListItem>>.BindKey(raw, "allocatefee_detail_list", new List<QueryTransferFirstLegFeesAllocatefeeDetailListItem>());
+        return await this.client.ExecuteKeyWithTokenAsync<List<QueryTransferFirstLegFeesAllocatefeeDetailListItem>>("/open/webapi/wmsapi/allocate/loadallocatefeev2", accessToken, request, "allocatefee_detail_list", new List<QueryTransferFirstLegFeesAllocatefeeDetailListItem>(), "modify_end_time");
     }
 
     // 跨境售后单查询（文档 1110）
     public async JushuitanPage<QueryAfterSalesOrdersDataItem> QueryAfterSalesOrdersAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("modified_begin");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/cb/cborder/getrefunds", request.ToJsonValue());
-        return JushuitanPage<QueryAfterSalesOrdersDataItem>.Bind(raw, "data");
+        return await this.client.ExecutePageAsync<QueryAfterSalesOrdersDataItem>("/open/webapi/cb/cborder/getrefunds", request, "data", "modified_begin");
     }
 
     public async JushuitanPage<QueryAfterSalesOrdersDataItem> QueryAfterSalesOrdersAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("modified_begin");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/cb/cborder/getrefunds", request.ToJsonValue(), accessToken);
-        return JushuitanPage<QueryAfterSalesOrdersDataItem>.Bind(raw, "data");
+        return await this.client.ExecutePageWithTokenAsync<QueryAfterSalesOrdersDataItem>("/open/webapi/cb/cborder/getrefunds", accessToken, request, "data", "modified_begin");
     }
 
     // 送仓包裹返回仓（文档 1426）
     public async ReturnPackagesToWarehouseResponse ReturnPackagesToWarehouseAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("package_id");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/cbdtwapi/cbdtw/getpackageinfo", request.ToJsonValue());
-        return raw.Bind<ReturnPackagesToWarehouseResponse>();
+        return await this.client.ExecuteBindAsync<ReturnPackagesToWarehouseResponse>("/open/webapi/cbdtwapi/cbdtw/getpackageinfo", request, "package_id");
     }
 
     public async ReturnPackagesToWarehouseResponse ReturnPackagesToWarehouseAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("package_id");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/cbdtwapi/cbdtw/getpackageinfo", request.ToJsonValue(), accessToken);
-        return raw.Bind<ReturnPackagesToWarehouseResponse>();
+        return await this.client.ExecuteBindWithTokenAsync<ReturnPackagesToWarehouseResponse>("/open/webapi/cbdtwapi/cbdtw/getpackageinfo", accessToken, request, "package_id");
     }
 
     // 尾程运费回写接口（文档 489）
     public async JushuitanResult<bool> SaveLastMileShippingFeesAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("order_id");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/cblogisticsapi/cbexpressstatement/savefee", request.ToJsonValue());
-        return JushuitanResult<bool>.BindKey(raw, "Result", false);
+        return await this.client.ExecuteKeyAsync<bool>("/open/webapi/cblogisticsapi/cbexpressstatement/savefee", request, "Result", false, "order_id");
     }
 
     public async JushuitanResult<bool> SaveLastMileShippingFeesAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("order_id");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/cblogisticsapi/cbexpressstatement/savefee", request.ToJsonValue(), accessToken);
-        return JushuitanResult<bool>.BindKey(raw, "Result", false);
+        return await this.client.ExecuteKeyWithTokenAsync<bool>("/open/webapi/cblogisticsapi/cbexpressstatement/savefee", accessToken, request, "Result", false, "order_id");
     }
 
     // 1688商品映射推送（文档 502）
     public async PushSkuMappings1688Response PushSkuMappings1688Async(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/globalapi/skumap/mapping", request.ToJsonValue());
-        return raw.Bind<PushSkuMappings1688Response>();
+        return await this.client.ExecuteBindAsync<PushSkuMappings1688Response>("/open/webapi/globalapi/skumap/mapping", request);
     }
 
     public async PushSkuMappings1688Response PushSkuMappings1688Async(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/globalapi/skumap/mapping", request.ToJsonValue(), accessToken);
-        return raw.Bind<PushSkuMappings1688Response>();
+        return await this.client.ExecuteBindWithTokenAsync<PushSkuMappings1688Response>("/open/webapi/globalapi/skumap/mapping", accessToken, request);
     }
 
     // 更新订单跨境物流信息（文档 71）
     public async JushuitanResult<string> UpdateOrderLogisticsAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("items");
-        JushuitanResponse raw = await this.client.CallAsync("/open/jushuitan/crossborder/forwarder/upload", request.ToJsonValue());
-        return JushuitanResult<string>.BindKey(raw, "Value", "");
+        return await this.client.ExecuteKeyAsync<string>("/open/jushuitan/crossborder/forwarder/upload", request, "Value", "", "items");
     }
 
     public async JushuitanResult<string> UpdateOrderLogisticsAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("items");
-        JushuitanResponse raw = await this.client.CallAsync("/open/jushuitan/crossborder/forwarder/upload", request.ToJsonValue(), accessToken);
-        return JushuitanResult<string>.BindKey(raw, "Value", "");
+        return await this.client.ExecuteKeyWithTokenAsync<string>("/open/jushuitan/crossborder/forwarder/upload", accessToken, request, "Value", "", "items");
     }
 
     // 创建头程单（文档 891）
     public async CreateFirstLegOrdersResponse CreateFirstLegOrdersAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("out_wms");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/cb/cbfirsttrip/createfirsttrip", request.ToJsonValue());
-        return raw.Bind<CreateFirstLegOrdersResponse>();
+        return await this.client.ExecuteBindAsync<CreateFirstLegOrdersResponse>("/open/webapi/cb/cbfirsttrip/createfirsttrip", request, "out_wms");
     }
 
     public async CreateFirstLegOrdersResponse CreateFirstLegOrdersAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("out_wms");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/cb/cbfirsttrip/createfirsttrip", request.ToJsonValue(), accessToken);
-        return raw.Bind<CreateFirstLegOrdersResponse>();
+        return await this.client.ExecuteBindWithTokenAsync<CreateFirstLegOrdersResponse>("/open/webapi/cb/cbfirsttrip/createfirsttrip", accessToken, request, "out_wms");
     }
 
     // 跨境订单查询（文档 1109）
     public async QueryOrdersResponse QueryOrdersAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/cb/cborder/getorders", request.ToJsonValue());
-        return raw.Bind<QueryOrdersResponse>();
+        return await this.client.ExecuteBindAsync<QueryOrdersResponse>("/open/webapi/cb/cborder/getorders", request);
     }
 
     public async QueryOrdersResponse QueryOrdersAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/cb/cborder/getorders", request.ToJsonValue(), accessToken);
-        return raw.Bind<QueryOrdersResponse>();
+        return await this.client.ExecuteBindWithTokenAsync<QueryOrdersResponse>("/open/webapi/cb/cborder/getorders", accessToken, request);
     }
 
 }

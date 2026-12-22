@@ -20,205 +20,119 @@ public class PickingWaveApi {
 
     // 校验播种车的状态是否可用（文档 730）
     public async JushuitanResult<bool> CheckSortingCartAvailabilityAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("carry_ids");
-        JushuitanResponse raw = await this.client.CallAsync("/open/jushuitan/carryid/check", request.ToJsonValue());
-        return JushuitanResult<bool>.BindKey(raw, "Result", false);
+        return await this.client.ExecuteKeyAsync<bool>("/open/jushuitan/carryid/check", request, "Result", false, "carry_ids");
     }
 
     public async JushuitanResult<bool> CheckSortingCartAvailabilityAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("carry_ids");
-        JushuitanResponse raw = await this.client.CallAsync("/open/jushuitan/carryid/check", request.ToJsonValue(), accessToken);
-        return JushuitanResult<bool>.BindKey(raw, "Result", false);
+        return await this.client.ExecuteKeyWithTokenAsync<bool>("/open/jushuitan/carryid/check", accessToken, request, "Result", false, "carry_ids");
     }
 
     // 绑定播种柜号和播种车（文档 729）
     public async JushuitanResult<bool> BindSortingBinAndCartAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("wave_id");
-        JushuitanResponse raw = await this.client.CallAsync("/open/jushuitan/binid/carryid/bind", request.ToJsonValue());
-        return JushuitanResult<bool>.BindKey(raw, "Result", false);
+        return await this.client.ExecuteKeyAsync<bool>("/open/jushuitan/binid/carryid/bind", request, "Result", false, "wave_id");
     }
 
     public async JushuitanResult<bool> BindSortingBinAndCartAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("wave_id");
-        JushuitanResponse raw = await this.client.CallAsync("/open/jushuitan/binid/carryid/bind", request.ToJsonValue(), accessToken);
-        return JushuitanResult<bool>.BindKey(raw, "Result", false);
+        return await this.client.ExecuteKeyWithTokenAsync<bool>("/open/jushuitan/binid/carryid/bind", accessToken, request, "Result", false, "wave_id");
     }
 
     // 解绑批次拣货车/播种车（文档 467）
     public async UnbindWaveCartResponse UnbindWaveCartAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("carry_ids");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/wmsapi/wave/unbindwavecarryid", request.ToJsonValue());
-        return raw.Bind<UnbindWaveCartResponse>();
+        return await this.client.ExecuteBindAsync<UnbindWaveCartResponse>("/open/webapi/wmsapi/wave/unbindwavecarryid", request, "carry_ids");
     }
 
     public async UnbindWaveCartResponse UnbindWaveCartAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("carry_ids");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/wmsapi/wave/unbindwavecarryid", request.ToJsonValue(), accessToken);
-        return raw.Bind<UnbindWaveCartResponse>();
+        return await this.client.ExecuteBindWithTokenAsync<UnbindWaveCartResponse>("/open/webapi/wmsapi/wave/unbindwavecarryid", accessToken, request, "carry_ids");
     }
 
     // 播种回传（不出库）（文档 456）
     public async JushuitanAckResponse ReportSortingWithoutOutboundAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("wave_id");
-        JushuitanResponse raw = await this.client.CallAsync(
-            "https://openapi.jushuitan.com", "/open/jushuitan/seed/return", request.ToJsonValue(),
-            this.client.AccessToken, JushuitanResponseMode.RootEnvelope);
-        return JushuitanAckResponse.Bind(raw);
+        return await this.client.ExecuteAckWithTokenAsync("/open/jushuitan/seed/return", this.client.AccessToken, request, "wave_id");
     }
 
     public async JushuitanAckResponse ReportSortingWithoutOutboundAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("wave_id");
-        JushuitanResponse raw = await this.client.CallAsync(
-            "https://openapi.jushuitan.com", "/open/jushuitan/seed/return", request.ToJsonValue(),
-            accessToken, JushuitanResponseMode.RootEnvelope);
-        return JushuitanAckResponse.Bind(raw);
+        return await this.client.ExecuteAckWithTokenAsync("/open/jushuitan/seed/return", accessToken, request, "wave_id");
     }
 
     // 绑定播种车（文档 111）
     public async JushuitanResult<bool> BindSortingCartAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("io_ids");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/wmsapi/wave/bindbinidcarryid", request.ToJsonValue());
-        return JushuitanResult<bool>.BindKey(raw, "Result", false);
+        return await this.client.ExecuteKeyAsync<bool>("/open/webapi/wmsapi/wave/bindbinidcarryid", request, "Result", false, "io_ids");
     }
 
     public async JushuitanResult<bool> BindSortingCartAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("io_ids");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/wmsapi/wave/bindbinidcarryid", request.ToJsonValue(), accessToken);
-        return JushuitanResult<bool>.BindKey(raw, "Result", false);
+        return await this.client.ExecuteKeyWithTokenAsync<bool>("/open/webapi/wmsapi/wave/bindbinidcarryid", accessToken, request, "Result", false, "io_ids");
     }
 
     // 根据播种车号解绑出库单（文档 232）
     public async JushuitanResult<bool> UnbindOutboundOrderByCartAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("carry_id");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/wmsapi/wave/unbindinoutbycarryid", request.ToJsonValue());
-        return JushuitanResult<bool>.BindKey(raw, "Result", false);
+        return await this.client.ExecuteKeyAsync<bool>("/open/webapi/wmsapi/wave/unbindinoutbycarryid", request, "Result", false, "carry_id");
     }
 
     public async JushuitanResult<bool> UnbindOutboundOrderByCartAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("carry_id");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/wmsapi/wave/unbindinoutbycarryid", request.ToJsonValue(), accessToken);
-        return JushuitanResult<bool>.BindKey(raw, "Result", false);
+        return await this.client.ExecuteKeyWithTokenAsync<bool>("/open/webapi/wmsapi/wave/unbindinoutbycarryid", accessToken, request, "Result", false, "carry_id");
     }
 
     // 播种回传（出库）（文档 194）
     public async JushuitanResult<List<ReportSortingWithOutboundDataItem>> ReportSortingWithOutboundAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("wave_id");
-        JushuitanResponse raw = await this.client.CallAsync("/open/jushuitan/seed/callback", request.ToJsonValue());
-        return JushuitanResult<List<ReportSortingWithOutboundDataItem>>.BindArray(raw, new List<ReportSortingWithOutboundDataItem>());
+        return await this.client.ExecuteArrayAsync<List<ReportSortingWithOutboundDataItem>>("/open/jushuitan/seed/callback", request, new List<ReportSortingWithOutboundDataItem>(), "wave_id");
     }
 
     public async JushuitanResult<List<ReportSortingWithOutboundDataItem>> ReportSortingWithOutboundAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("wave_id");
-        JushuitanResponse raw = await this.client.CallAsync("/open/jushuitan/seed/callback", request.ToJsonValue(), accessToken);
-        return JushuitanResult<List<ReportSortingWithOutboundDataItem>>.BindArray(raw, new List<ReportSortingWithOutboundDataItem>());
+        return await this.client.ExecuteArrayWithTokenAsync<List<ReportSortingWithOutboundDataItem>>("/open/jushuitan/seed/callback", accessToken, request, new List<ReportSortingWithOutboundDataItem>(), "wave_id");
     }
 
     // 获取播种批次信息（支持新版三方仓查询）（文档 188）
     public async GetSortingWavesResponse GetSortingWavesAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("wave_id");
-        JushuitanResponse raw = await this.client.CallAsync("/open/jushuitan/wave/get", request.ToJsonValue());
-        return raw.Bind<GetSortingWavesResponse>();
+        return await this.client.ExecuteBindAsync<GetSortingWavesResponse>("/open/jushuitan/wave/get", request, "wave_id");
     }
 
     public async GetSortingWavesResponse GetSortingWavesAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("wave_id");
-        JushuitanResponse raw = await this.client.CallAsync("/open/jushuitan/wave/get", request.ToJsonValue(), accessToken);
-        return raw.Bind<GetSortingWavesResponse>();
+        return await this.client.ExecuteBindWithTokenAsync<GetSortingWavesResponse>("/open/jushuitan/wave/get", accessToken, request, "wave_id");
     }
 
     // 更新批次拣货状态（文档 180）
     public async JushuitanAckResponse UpdateWavePickingStatusAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("wave_id");
-        JushuitanResponse raw = await this.client.CallAsync(
-            "https://openapi.jushuitan.com", "/open/jushuitan/wavestatus/upload", request.ToJsonValue(),
-            this.client.AccessToken, JushuitanResponseMode.RootEnvelope);
-        return JushuitanAckResponse.Bind(raw);
+        return await this.client.ExecuteAckWithTokenAsync("/open/jushuitan/wavestatus/upload", this.client.AccessToken, request, "wave_id");
     }
 
     public async JushuitanAckResponse UpdateWavePickingStatusAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("wave_id");
-        JushuitanResponse raw = await this.client.CallAsync(
-            "https://openapi.jushuitan.com", "/open/jushuitan/wavestatus/upload", request.ToJsonValue(),
-            accessToken, JushuitanResponseMode.RootEnvelope);
-        return JushuitanAckResponse.Bind(raw);
+        return await this.client.ExecuteAckWithTokenAsync("/open/jushuitan/wavestatus/upload", accessToken, request, "wave_id");
     }
 
     // 指定机器人批次（文档 172）
     public async AssignRobotWaveResponse AssignRobotWaveAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("wave_id");
-        JushuitanResponse raw = await this.client.CallAsync("/open/jushuitan/agv/wave/assign", request.ToJsonValue());
-        return raw.Bind<AssignRobotWaveResponse>();
+        return await this.client.ExecuteBindAsync<AssignRobotWaveResponse>("/open/jushuitan/agv/wave/assign", request, "wave_id");
     }
 
     public async AssignRobotWaveResponse AssignRobotWaveAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("wave_id");
-        JushuitanResponse raw = await this.client.CallAsync("/open/jushuitan/agv/wave/assign", request.ToJsonValue(), accessToken);
-        return raw.Bind<AssignRobotWaveResponse>();
+        return await this.client.ExecuteBindWithTokenAsync<AssignRobotWaveResponse>("/open/jushuitan/agv/wave/assign", accessToken, request, "wave_id");
     }
 
     // 批次预占重算（文档 160）
     public async JushuitanResult<List<RecalculateWaveReservationsDataItem>> RecalculateWaveReservationsAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("wave_ids");
-        JushuitanResponse raw = await this.client.CallAsync("/open/jushuitan/prereducewave/query", request.ToJsonValue());
-        return JushuitanResult<List<RecalculateWaveReservationsDataItem>>.BindArray(raw, new List<RecalculateWaveReservationsDataItem>());
+        return await this.client.ExecuteArrayAsync<List<RecalculateWaveReservationsDataItem>>("/open/jushuitan/prereducewave/query", request, new List<RecalculateWaveReservationsDataItem>(), "wave_ids");
     }
 
     public async JushuitanResult<List<RecalculateWaveReservationsDataItem>> RecalculateWaveReservationsAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("wave_ids");
-        JushuitanResponse raw = await this.client.CallAsync("/open/jushuitan/prereducewave/query", request.ToJsonValue(), accessToken);
-        return JushuitanResult<List<RecalculateWaveReservationsDataItem>>.BindArray(raw, new List<RecalculateWaveReservationsDataItem>());
+        return await this.client.ExecuteArrayWithTokenAsync<List<RecalculateWaveReservationsDataItem>>("/open/jushuitan/prereducewave/query", accessToken, request, new List<RecalculateWaveReservationsDataItem>(), "wave_ids");
     }
 
     // 机器人获取批次（文档 159）
     public async QueryRobotWavesResponse QueryRobotWavesAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("robot_id");
-        JushuitanResponse raw = await this.client.CallAsync("/open/jushuitan/pickwave/query", request.ToJsonValue());
-        return raw.Bind<QueryRobotWavesResponse>();
+        return await this.client.ExecuteBindAsync<QueryRobotWavesResponse>("/open/jushuitan/pickwave/query", request, "robot_id");
     }
 
     public async QueryRobotWavesResponse QueryRobotWavesAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("robot_id");
-        JushuitanResponse raw = await this.client.CallAsync("/open/jushuitan/pickwave/query", request.ToJsonValue(), accessToken);
-        return raw.Bind<QueryRobotWavesResponse>();
+        return await this.client.ExecuteBindWithTokenAsync<QueryRobotWavesResponse>("/open/jushuitan/pickwave/query", accessToken, request, "robot_id");
     }
 
     // 拣货批次管理查询（文档 112）
     public async JushuitanResult<List<QueryPickingWavesDataItem>> QueryPickingWavesAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/wmsapi/wavequery/loadwavesbyfilter", request.ToJsonValue());
-        return JushuitanResult<List<QueryPickingWavesDataItem>>.BindArray(raw, new List<QueryPickingWavesDataItem>());
+        return await this.client.ExecuteArrayAsync<List<QueryPickingWavesDataItem>>("/open/webapi/wmsapi/wavequery/loadwavesbyfilter", request, new List<QueryPickingWavesDataItem>());
     }
 
     public async JushuitanResult<List<QueryPickingWavesDataItem>> QueryPickingWavesAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/wmsapi/wavequery/loadwavesbyfilter", request.ToJsonValue(), accessToken);
-        return JushuitanResult<List<QueryPickingWavesDataItem>>.BindArray(raw, new List<QueryPickingWavesDataItem>());
+        return await this.client.ExecuteArrayWithTokenAsync<List<QueryPickingWavesDataItem>>("/open/webapi/wmsapi/wavequery/loadwavesbyfilter", accessToken, request, new List<QueryPickingWavesDataItem>());
     }
 
 }

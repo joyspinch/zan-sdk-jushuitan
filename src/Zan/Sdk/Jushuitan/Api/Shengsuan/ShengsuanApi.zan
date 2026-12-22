@@ -20,197 +20,119 @@ public class ShengsuanApi {
 
     // 上传多成本（文档 1377）
     public async UploadOrderFeesResponse UploadMultiCostDataAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("task_id");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/pfopen/dataaccess/uploadcostpricedata", request.ToJsonValue());
-        return raw.Bind<UploadOrderFeesResponse>();
+        return await this.client.ExecuteBindAsync<UploadOrderFeesResponse>("/open/webapi/pfopen/dataaccess/uploadcostpricedata", request, "task_id");
     }
 
     public async UploadOrderFeesResponse UploadMultiCostDataAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("task_id");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/pfopen/dataaccess/uploadcostpricedata", request.ToJsonValue(), accessToken);
-        return raw.Bind<UploadOrderFeesResponse>();
+        return await this.client.ExecuteBindWithTokenAsync<UploadOrderFeesResponse>("/open/webapi/pfopen/dataaccess/uploadcostpricedata", accessToken, request, "task_id");
     }
 
     // 上传外采订单成本（文档 1378）
     public async UploadOrderFeesResponse UploadExternalPurchaseOrderCostsAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("task_id");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/pfopen/dataaccess/uploadordercostpricedata", request.ToJsonValue());
-        return raw.Bind<UploadOrderFeesResponse>();
+        return await this.client.ExecuteBindAsync<UploadOrderFeesResponse>("/open/webapi/pfopen/dataaccess/uploadordercostpricedata", request, "task_id");
     }
 
     public async UploadOrderFeesResponse UploadExternalPurchaseOrderCostsAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("task_id");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/pfopen/dataaccess/uploadordercostpricedata", request.ToJsonValue(), accessToken);
-        return raw.Bind<UploadOrderFeesResponse>();
+        return await this.client.ExecuteBindWithTokenAsync<UploadOrderFeesResponse>("/open/webapi/pfopen/dataaccess/uploadordercostpricedata", accessToken, request, "task_id");
     }
 
     // 获取上传批次号（文档 1379）
     public async JushuitanResult<string> CreateUploadBatchNumberAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("task_type");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/pfopen/dataaccess/createuploadbatchnum", request.ToJsonValue());
-        return JushuitanResult<string>.BindKey(raw, "Value", "");
+        return await this.client.ExecuteKeyAsync<string>("/open/webapi/pfopen/dataaccess/createuploadbatchnum", request, "Value", "", "task_type");
     }
 
     public async JushuitanResult<string> CreateUploadBatchNumberAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("task_type");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/pfopen/dataaccess/createuploadbatchnum", request.ToJsonValue(), accessToken);
-        return JushuitanResult<string>.BindKey(raw, "Value", "");
+        return await this.client.ExecuteKeyWithTokenAsync<string>("/open/webapi/pfopen/dataaccess/createuploadbatchnum", accessToken, request, "Value", "", "task_type");
     }
 
     // 获取批次状态信息（文档 1380）
     public async GetUploadBatchStatusResponse GetUploadBatchStatusAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("task_id");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/pfopen/dataaccess/getdataaccessjob", request.ToJsonValue());
-        return raw.Bind<GetUploadBatchStatusResponse>();
+        return await this.client.ExecuteBindAsync<GetUploadBatchStatusResponse>("/open/webapi/pfopen/dataaccess/getdataaccessjob", request, "task_id");
     }
 
     public async GetUploadBatchStatusResponse GetUploadBatchStatusAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("task_id");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/pfopen/dataaccess/getdataaccessjob", request.ToJsonValue(), accessToken);
-        return raw.Bind<GetUploadBatchStatusResponse>();
+        return await this.client.ExecuteBindWithTokenAsync<GetUploadBatchStatusResponse>("/open/webapi/pfopen/dataaccess/getdataaccessjob", accessToken, request, "task_id");
     }
 
     // 批次取消（文档 1381）
     public async JushuitanResult<bool> CancelUploadBatchAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("task_id");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/pfopen/dataaccess/canceljob", request.ToJsonValue());
-        return JushuitanResult<bool>.BindKey(raw, "Result", false);
+        return await this.client.ExecuteKeyAsync<bool>("/open/webapi/pfopen/dataaccess/canceljob", request, "Result", false, "task_id");
     }
 
     public async JushuitanResult<bool> CancelUploadBatchAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("task_id");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/pfopen/dataaccess/canceljob", request.ToJsonValue(), accessToken);
-        return JushuitanResult<bool>.BindKey(raw, "Result", false);
+        return await this.client.ExecuteKeyWithTokenAsync<bool>("/open/webapi/pfopen/dataaccess/canceljob", accessToken, request, "Result", false, "task_id");
     }
 
     // 获取批次异常数据（文档 1382）
     public async QueryUploadBatchErrorsResponse QueryUploadBatchErrorsAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("task_id");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/pfopen/dataaccess/geterrorrecords", request.ToJsonValue());
-        return raw.Bind<QueryUploadBatchErrorsResponse>();
+        return await this.client.ExecuteBindAsync<QueryUploadBatchErrorsResponse>("/open/webapi/pfopen/dataaccess/geterrorrecords", request, "task_id");
     }
 
     public async QueryUploadBatchErrorsResponse QueryUploadBatchErrorsAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("task_id");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/pfopen/dataaccess/geterrorrecords", request.ToJsonValue(), accessToken);
-        return raw.Bind<QueryUploadBatchErrorsResponse>();
+        return await this.client.ExecuteBindWithTokenAsync<QueryUploadBatchErrorsResponse>("/open/webapi/pfopen/dataaccess/geterrorrecords", accessToken, request, "task_id");
     }
 
     // 上传订单费用（文档 1493）
     public async UploadOrderFeesResponse UploadOrderFeesAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("task_id");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/pfopen/dataaccess/uploadorderfeedata", request.ToJsonValue());
-        return raw.Bind<UploadOrderFeesResponse>();
+        return await this.client.ExecuteBindAsync<UploadOrderFeesResponse>("/open/webapi/pfopen/dataaccess/uploadorderfeedata", request, "task_id");
     }
 
     public async UploadOrderFeesResponse UploadOrderFeesAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("task_id");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/pfopen/dataaccess/uploadorderfeedata", request.ToJsonValue(), accessToken);
-        return raw.Bind<UploadOrderFeesResponse>();
+        return await this.client.ExecuteBindWithTokenAsync<UploadOrderFeesResponse>("/open/webapi/pfopen/dataaccess/uploadorderfeedata", accessToken, request, "task_id");
     }
 
     // 获取利润表项目列表（文档 1576）
     public async QueryProfitStatementItemsResponse QueryProfitStatementItemsAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/pfopen/pfopenalifee/getcostsubgrouplist", request.ToJsonValue());
-        return raw.Bind<QueryProfitStatementItemsResponse>();
+        return await this.client.ExecuteBindAsync<QueryProfitStatementItemsResponse>("/open/webapi/pfopen/pfopenalifee/getcostsubgrouplist", request);
     }
 
     public async QueryProfitStatementItemsResponse QueryProfitStatementItemsAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/pfopen/pfopenalifee/getcostsubgrouplist", request.ToJsonValue(), accessToken);
-        return raw.Bind<QueryProfitStatementItemsResponse>();
+        return await this.client.ExecuteBindWithTokenAsync<QueryProfitStatementItemsResponse>("/open/webapi/pfopen/pfopenalifee/getcostsubgrouplist", accessToken, request);
     }
 
     // 【胜算收费接口】获取平台汇总账单列表（文档 1577）
     public async QueryPlatformBillSummariesResponse QueryPlatformBillSummariesAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("start_time");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/pfopen/pfopenalifee/getalipayfeelist", request.ToJsonValue());
-        return raw.Bind<QueryPlatformBillSummariesResponse>();
+        return await this.client.ExecuteBindAsync<QueryPlatformBillSummariesResponse>("/open/webapi/pfopen/pfopenalifee/getalipayfeelist", request, "start_time");
     }
 
     public async QueryPlatformBillSummariesResponse QueryPlatformBillSummariesAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("start_time");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/pfopen/pfopenalifee/getalipayfeelist", request.ToJsonValue(), accessToken);
-        return raw.Bind<QueryPlatformBillSummariesResponse>();
+        return await this.client.ExecuteBindWithTokenAsync<QueryPlatformBillSummariesResponse>("/open/webapi/pfopen/pfopenalifee/getalipayfeelist", accessToken, request, "start_time");
     }
 
     // 【聚核账收费接口】聚核账出入库流水明细（文档 1583）
     public async JushuitanResult<List<QueryStockMovementDetailsDataItem>> QueryStockMovementDetailsAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("page_size");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/pfopen/inoutchecking/getinoutresultdetailopen", request.ToJsonValue());
-        return JushuitanResult<List<QueryStockMovementDetailsDataItem>>.BindKey(raw, "data", new List<QueryStockMovementDetailsDataItem>());
+        return await this.client.ExecuteKeyAsync<List<QueryStockMovementDetailsDataItem>>("/open/webapi/pfopen/inoutchecking/getinoutresultdetailopen", request, "data", new List<QueryStockMovementDetailsDataItem>(), "page_size");
     }
 
     public async JushuitanResult<List<QueryStockMovementDetailsDataItem>> QueryStockMovementDetailsAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("page_size");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/pfopen/inoutchecking/getinoutresultdetailopen", request.ToJsonValue(), accessToken);
-        return JushuitanResult<List<QueryStockMovementDetailsDataItem>>.BindKey(raw, "data", new List<QueryStockMovementDetailsDataItem>());
+        return await this.client.ExecuteKeyWithTokenAsync<List<QueryStockMovementDetailsDataItem>>("/open/webapi/pfopen/inoutchecking/getinoutresultdetailopen", accessToken, request, "data", new List<QueryStockMovementDetailsDataItem>(), "page_size");
     }
 
     // 【胜算/聚核账 收费接口】平台账单（文档 1584）
     public async JushuitanResult<List<QueryPlatformBillsDataItem>> QueryPlatformBillsAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("time_type");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/pfopen/pfopenalifee/getopenalipaylist", request.ToJsonValue());
-        return JushuitanResult<List<QueryPlatformBillsDataItem>>.BindArray(raw, new List<QueryPlatformBillsDataItem>());
+        return await this.client.ExecuteArrayAsync<List<QueryPlatformBillsDataItem>>("/open/webapi/pfopen/pfopenalifee/getopenalipaylist", request, new List<QueryPlatformBillsDataItem>(), "time_type");
     }
 
     public async JushuitanResult<List<QueryPlatformBillsDataItem>> QueryPlatformBillsAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("time_type");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/pfopen/pfopenalifee/getopenalipaylist", request.ToJsonValue(), accessToken);
-        return JushuitanResult<List<QueryPlatformBillsDataItem>>.BindArray(raw, new List<QueryPlatformBillsDataItem>());
+        return await this.client.ExecuteArrayWithTokenAsync<List<QueryPlatformBillsDataItem>>("/open/webapi/pfopen/pfopenalifee/getopenalipaylist", accessToken, request, new List<QueryPlatformBillsDataItem>(), "time_type");
     }
 
     // 【胜算/聚核账 收费接口】获取平台账单分摊后数据（文档 1596）
     public async QueryAllocatedPlatformBillItemsResponse QueryAllocatedPlatformBillItemsAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("start_time");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/pfopen/pfopenalifee/getalipayitems", request.ToJsonValue());
-        return raw.Bind<QueryAllocatedPlatformBillItemsResponse>();
+        return await this.client.ExecuteBindAsync<QueryAllocatedPlatformBillItemsResponse>("/open/webapi/pfopen/pfopenalifee/getalipayitems", request, "start_time");
     }
 
     public async QueryAllocatedPlatformBillItemsResponse QueryAllocatedPlatformBillItemsAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("start_time");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/pfopen/pfopenalifee/getalipayitems", request.ToJsonValue(), accessToken);
-        return raw.Bind<QueryAllocatedPlatformBillItemsResponse>();
+        return await this.client.ExecuteBindWithTokenAsync<QueryAllocatedPlatformBillItemsResponse>("/open/webapi/pfopen/pfopenalifee/getalipayitems", accessToken, request, "start_time");
     }
 
     // 【胜算收费接口】获取胜算店铺级推广费（文档 972）
     public async QueryShopPromotionFeesResponse QueryShopPromotionFeesAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("time_type");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/pfopen/pfopenalifee/getopenalipaypromotionfee", request.ToJsonValue());
-        return raw.Bind<QueryShopPromotionFeesResponse>();
+        return await this.client.ExecuteBindAsync<QueryShopPromotionFeesResponse>("/open/webapi/pfopen/pfopenalifee/getopenalipaypromotionfee", request, "time_type");
     }
 
     public async QueryShopPromotionFeesResponse QueryShopPromotionFeesAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("time_type");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/pfopen/pfopenalifee/getopenalipaypromotionfee", request.ToJsonValue(), accessToken);
-        return raw.Bind<QueryShopPromotionFeesResponse>();
+        return await this.client.ExecuteBindWithTokenAsync<QueryShopPromotionFeesResponse>("/open/webapi/pfopen/pfopenalifee/getopenalipaypromotionfee", accessToken, request, "time_type");
     }
 
     // 【聚核账收费接口】分层获取出入库明细数据（文档 532）
@@ -234,96 +156,56 @@ public class ShengsuanApi {
 
     // 【聚核账收费接口】回写出入库明细推送状态（文档 533）
     public async JushuitanAckResponse UpdateStockMovementDetailPushStatusAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("id");
-        JushuitanResponse raw = await this.client.CallAsync(
-            "https://openapi.jushuitan.com", "/open/webapi/pfapi/openinoutchecking/writebackinoutresultdetailforpush", request.ToJsonValue(),
-            this.client.AccessToken, JushuitanResponseMode.RootEnvelope);
-        return JushuitanAckResponse.Bind(raw);
+        return await this.client.ExecuteAckWithTokenAsync("/open/webapi/pfapi/openinoutchecking/writebackinoutresultdetailforpush", this.client.AccessToken, request, "id");
     }
 
     public async JushuitanAckResponse UpdateStockMovementDetailPushStatusAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("id");
-        JushuitanResponse raw = await this.client.CallAsync(
-            "https://openapi.jushuitan.com", "/open/webapi/pfapi/openinoutchecking/writebackinoutresultdetailforpush", request.ToJsonValue(),
-            accessToken, JushuitanResponseMode.RootEnvelope);
-        return JushuitanAckResponse.Bind(raw);
+        return await this.client.ExecuteAckWithTokenAsync("/open/webapi/pfapi/openinoutchecking/writebackinoutresultdetailforpush", accessToken, request, "id");
     }
 
     // 【聚核账收费接口】获取新出入库流水汇总数据（文档 634）
     public async JushuitanResult<List<QueryStockMovementSummariesDataItem>> QueryStockMovementSummariesAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("data_type");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/pfopen/inoutchecking/getinoutgroupdetail", request.ToJsonValue());
-        return JushuitanResult<List<QueryStockMovementSummariesDataItem>>.BindArray(raw, new List<QueryStockMovementSummariesDataItem>());
+        return await this.client.ExecuteArrayAsync<List<QueryStockMovementSummariesDataItem>>("/open/webapi/pfopen/inoutchecking/getinoutgroupdetail", request, new List<QueryStockMovementSummariesDataItem>(), "data_type");
     }
 
     public async JushuitanResult<List<QueryStockMovementSummariesDataItem>> QueryStockMovementSummariesAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("data_type");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/pfopen/inoutchecking/getinoutgroupdetail", request.ToJsonValue(), accessToken);
-        return JushuitanResult<List<QueryStockMovementSummariesDataItem>>.BindArray(raw, new List<QueryStockMovementSummariesDataItem>());
+        return await this.client.ExecuteArrayWithTokenAsync<List<QueryStockMovementSummariesDataItem>>("/open/webapi/pfopen/inoutchecking/getinoutgroupdetail", accessToken, request, new List<QueryStockMovementSummariesDataItem>(), "data_type");
     }
 
     // 【聚核账收费接口】汇总推送状态回写（文档 635）
     public async UpdateStockMovementSummaryPushStatusResponse UpdateStockMovementSummaryPushStatusAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("data_type");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/pfopen/inoutchecking/pushinoutgroupdetailresult", request.ToJsonValue());
-        return raw.Bind<UpdateStockMovementSummaryPushStatusResponse>();
+        return await this.client.ExecuteBindAsync<UpdateStockMovementSummaryPushStatusResponse>("/open/webapi/pfopen/inoutchecking/pushinoutgroupdetailresult", request, "data_type");
     }
 
     public async UpdateStockMovementSummaryPushStatusResponse UpdateStockMovementSummaryPushStatusAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("data_type");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/pfopen/inoutchecking/pushinoutgroupdetailresult", request.ToJsonValue(), accessToken);
-        return raw.Bind<UpdateStockMovementSummaryPushStatusResponse>();
+        return await this.client.ExecuteBindWithTokenAsync<UpdateStockMovementSummaryPushStatusResponse>("/open/webapi/pfopen/inoutchecking/pushinoutgroupdetailresult", accessToken, request, "data_type");
     }
 
     // 【胜算收费接口】获取胜算日常记账数据（文档 970）
     public async QueryDailyBookkeepingEntriesResponse QueryDailyBookkeepingEntriesAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("time_type");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/pfopen/pfopenorderfee/getopenfeeflowing", request.ToJsonValue());
-        return raw.Bind<QueryDailyBookkeepingEntriesResponse>();
+        return await this.client.ExecuteBindAsync<QueryDailyBookkeepingEntriesResponse>("/open/webapi/pfopen/pfopenorderfee/getopenfeeflowing", request, "time_type");
     }
 
     public async QueryDailyBookkeepingEntriesResponse QueryDailyBookkeepingEntriesAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("time_type");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/pfopen/pfopenorderfee/getopenfeeflowing", request.ToJsonValue(), accessToken);
-        return raw.Bind<QueryDailyBookkeepingEntriesResponse>();
+        return await this.client.ExecuteBindWithTokenAsync<QueryDailyBookkeepingEntriesResponse>("/open/webapi/pfopen/pfopenorderfee/getopenfeeflowing", accessToken, request, "time_type");
     }
 
     // 【胜算收费接口】获取胜算链接级推广费数据（文档 971）
     public async QueryListingPromotionFeesResponse QueryListingPromotionFeesAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("time_type");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/pfopen/pfopenalifee/getopenpfpromotionshopitem", request.ToJsonValue());
-        return raw.Bind<QueryListingPromotionFeesResponse>();
+        return await this.client.ExecuteBindAsync<QueryListingPromotionFeesResponse>("/open/webapi/pfopen/pfopenalifee/getopenpfpromotionshopitem", request, "time_type");
     }
 
     public async QueryListingPromotionFeesResponse QueryListingPromotionFeesAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("time_type");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/pfopen/pfopenalifee/getopenpfpromotionshopitem", request.ToJsonValue(), accessToken);
-        return raw.Bind<QueryListingPromotionFeesResponse>();
+        return await this.client.ExecuteBindWithTokenAsync<QueryListingPromotionFeesResponse>("/open/webapi/pfopen/pfopenalifee/getopenpfpromotionshopitem", accessToken, request, "time_type");
     }
 
     // 【胜算收费接口】获取胜算平台原始账单（文档 973）
     public async QueryRawPlatformBillsResponse QueryRawPlatformBillsAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("time_type");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/pfopen/pfopenalifee/getopenalipaybillrecords", request.ToJsonValue());
-        return raw.Bind<QueryRawPlatformBillsResponse>();
+        return await this.client.ExecuteBindAsync<QueryRawPlatformBillsResponse>("/open/webapi/pfopen/pfopenalifee/getopenalipaybillrecords", request, "time_type");
     }
 
     public async QueryRawPlatformBillsResponse QueryRawPlatformBillsAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("time_type");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/pfopen/pfopenalifee/getopenalipaybillrecords", request.ToJsonValue(), accessToken);
-        return raw.Bind<QueryRawPlatformBillsResponse>();
+        return await this.client.ExecuteBindWithTokenAsync<QueryRawPlatformBillsResponse>("/open/webapi/pfopen/pfopenalifee/getopenalipaybillrecords", accessToken, request, "time_type");
     }
 
 }

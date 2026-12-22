@@ -58,17 +58,11 @@ public class FinanceApi {
 
     // 【收费】台账数据查询（文档 1320）
     public async JushuitanResult<List<QueryLedgerEntriesDataItem>> QueryLedgerEntriesAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("auto_id");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/fms/standingbook/getlistbybatch", request.ToJsonValue());
-        return JushuitanResult<List<QueryLedgerEntriesDataItem>>.BindArray(raw, new List<QueryLedgerEntriesDataItem>());
+        return await this.client.ExecuteArrayAsync<List<QueryLedgerEntriesDataItem>>("/open/webapi/fms/standingbook/getlistbybatch", request, new List<QueryLedgerEntriesDataItem>(), "auto_id");
     }
 
     public async JushuitanResult<List<QueryLedgerEntriesDataItem>> QueryLedgerEntriesAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("auto_id");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/fms/standingbook/getlistbybatch", request.ToJsonValue(), accessToken);
-        return JushuitanResult<List<QueryLedgerEntriesDataItem>>.BindArray(raw, new List<QueryLedgerEntriesDataItem>());
+        return await this.client.ExecuteArrayWithTokenAsync<List<QueryLedgerEntriesDataItem>>("/open/webapi/fms/standingbook/getlistbybatch", accessToken, request, new List<QueryLedgerEntriesDataItem>(), "auto_id");
     }
 
     // 业务费用列表查询（文档 1414）

@@ -20,92 +20,56 @@ public class InventoryApi {
 
     // 商品库存查询（文档 15）
     public async QueryInventoryResponse QueryInventoryAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("page_index");
-        JushuitanResponse raw = await this.client.CallAsync("/open/inventory/query", request.ToJsonValue());
-        return raw.Bind<QueryInventoryResponse>();
+        return await this.client.ExecuteBindAsync<QueryInventoryResponse>("/open/inventory/query", request, "page_index");
     }
 
     public async QueryInventoryResponse QueryInventoryAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("page_index");
-        JushuitanResponse raw = await this.client.CallAsync("/open/inventory/query", request.ToJsonValue(), accessToken);
-        return raw.Bind<QueryInventoryResponse>();
+        return await this.client.ExecuteBindWithTokenAsync<QueryInventoryResponse>("/open/inventory/query", accessToken, request, "page_index");
     }
 
     // 库存盘点查询（文档 16）
     public async JushuitanPage<QueryInventoryCountsDatasItem> QueryInventoryCountsAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/inventory/count/query", request.ToJsonValue());
-        return JushuitanPage<QueryInventoryCountsDatasItem>.Bind(raw, "datas");
+        return await this.client.ExecutePageAsync<QueryInventoryCountsDatasItem>("/open/inventory/count/query", request, "datas");
     }
 
     public async JushuitanPage<QueryInventoryCountsDatasItem> QueryInventoryCountsAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/inventory/count/query", request.ToJsonValue(), accessToken);
-        return JushuitanPage<QueryInventoryCountsDatasItem>.Bind(raw, "datas");
+        return await this.client.ExecutePageWithTokenAsync<QueryInventoryCountsDatasItem>("/open/inventory/count/query", accessToken, request, "datas");
     }
 
     // 库存盘点-修改库存（文档 85）
     public async JushuitanResult<UpdateInventoryCountsData> UpdateInventoryCountsAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("so_id");
-        JushuitanResponse raw = await this.client.CallAsync("/open/jushuitan/inventoryv2/upload", request.ToJsonValue());
-        return JushuitanResult<UpdateInventoryCountsData>.BindKey(raw, "data", null);
+        return await this.client.ExecuteKeyAsync<UpdateInventoryCountsData>("/open/jushuitan/inventoryv2/upload", request, "data", null, "so_id");
     }
 
     public async JushuitanResult<UpdateInventoryCountsData> UpdateInventoryCountsAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("so_id");
-        JushuitanResponse raw = await this.client.CallAsync("/open/jushuitan/inventoryv2/upload", request.ToJsonValue(), accessToken);
-        return JushuitanResult<UpdateInventoryCountsData>.BindKey(raw, "data", null);
+        return await this.client.ExecuteKeyWithTokenAsync<UpdateInventoryCountsData>("/open/jushuitan/inventoryv2/upload", accessToken, request, "data", null, "so_id");
     }
 
     // 导入/更新虚拟库存（文档 631）
     public async JushuitanResult<string> BatchUpdateVirtualInventoryAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("wms_co_id");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/itemapi/iteminventory/batchupdatewmsvirtualqtys", request.ToJsonValue());
-        return JushuitanResult<string>.BindKey(raw, "Value", "");
+        return await this.client.ExecuteKeyAsync<string>("/open/webapi/itemapi/iteminventory/batchupdatewmsvirtualqtys", request, "Value", "", "wms_co_id");
     }
 
     public async JushuitanResult<string> BatchUpdateVirtualInventoryAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("wms_co_id");
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/itemapi/iteminventory/batchupdatewmsvirtualqtys", request.ToJsonValue(), accessToken);
-        return JushuitanResult<string>.BindKey(raw, "Value", "");
+        return await this.client.ExecuteKeyWithTokenAsync<string>("/open/webapi/itemapi/iteminventory/batchupdatewmsvirtualqtys", accessToken, request, "Value", "", "wms_co_id");
     }
 
     // 箱及仓位库存批量查询（文档 1125）
     public async JushuitanPage<QueryPackAndBinInventoryDataItem> QueryPackAndBinInventoryAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/wmsapi/pack/pagequerypackanditems", request.ToJsonValue());
-        return JushuitanPage<QueryPackAndBinInventoryDataItem>.Bind(raw, "data");
+        return await this.client.ExecutePageAsync<QueryPackAndBinInventoryDataItem>("/open/webapi/wmsapi/pack/pagequerypackanditems", request, "data");
     }
 
     public async JushuitanPage<QueryPackAndBinInventoryDataItem> QueryPackAndBinInventoryAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/wmsapi/pack/pagequerypackanditems", request.ToJsonValue(), accessToken);
-        return JushuitanPage<QueryPackAndBinInventoryDataItem>.Bind(raw, "data");
+        return await this.client.ExecutePageWithTokenAsync<QueryPackAndBinInventoryDataItem>("/open/webapi/wmsapi/pack/pagequerypackanditems", accessToken, request, "data");
     }
 
     // 唯一码库存查询（文档 1645）
     public async QuerySkuSerialInventoryResponse QuerySkuSerialInventoryAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/wmsapi/skusn/queryskusnstocks", request.ToJsonValue());
-        return raw.Bind<QuerySkuSerialInventoryResponse>();
+        return await this.client.ExecuteBindAsync<QuerySkuSerialInventoryResponse>("/open/webapi/wmsapi/skusn/queryskusnstocks", request);
     }
 
     public async QuerySkuSerialInventoryResponse QuerySkuSerialInventoryAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/webapi/wmsapi/skusn/queryskusnstocks", request.ToJsonValue(), accessToken);
-        return raw.Bind<QuerySkuSerialInventoryResponse>();
+        return await this.client.ExecuteBindWithTokenAsync<QuerySkuSerialInventoryResponse>("/open/webapi/wmsapi/skusn/queryskusnstocks", accessToken, request);
     }
 
 }

@@ -20,47 +20,29 @@ public class WorkOrderApi {
 
     // 【收费】更新工单数据（文档 1011）
     public async UpdateWorkOrdersResponse UpdateWorkOrdersAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("data");
-        JushuitanResponse raw = await this.client.CallAsync("/open/api/gd/open/workorder/updateworkorder", request.ToJsonValue());
-        return raw.Bind<UpdateWorkOrdersResponse>();
+        return await this.client.ExecuteBindAsync<UpdateWorkOrdersResponse>("/open/api/gd/open/workorder/updateworkorder", request, "data");
     }
 
     public async UpdateWorkOrdersResponse UpdateWorkOrdersAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("data");
-        JushuitanResponse raw = await this.client.CallAsync("/open/api/gd/open/workorder/updateworkorder", request.ToJsonValue(), accessToken);
-        return raw.Bind<UpdateWorkOrdersResponse>();
+        return await this.client.ExecuteBindWithTokenAsync<UpdateWorkOrdersResponse>("/open/api/gd/open/workorder/updateworkorder", accessToken, request, "data");
     }
 
     // 【收费】添加工单数据（文档 1127）
     public async JushuitanResult<AddWorkOrdersData> AddWorkOrdersAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("data");
-        JushuitanResponse raw = await this.client.CallAsync("/open/api/gd/open/workorder/addworkorder", request.ToJsonValue());
-        return JushuitanResult<AddWorkOrdersData>.BindKey(raw, "data", null);
+        return await this.client.ExecuteKeyAsync<AddWorkOrdersData>("/open/api/gd/open/workorder/addworkorder", request, "data", null, "data");
     }
 
     public async JushuitanResult<AddWorkOrdersData> AddWorkOrdersAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("data");
-        JushuitanResponse raw = await this.client.CallAsync("/open/api/gd/open/workorder/addworkorder", request.ToJsonValue(), accessToken);
-        return JushuitanResult<AddWorkOrdersData>.BindKey(raw, "data", null);
+        return await this.client.ExecuteKeyWithTokenAsync<AddWorkOrdersData>("/open/api/gd/open/workorder/addworkorder", accessToken, request, "data", null, "data");
     }
 
     // 【收费】查询所有工单类型列表（文档 1130）
     public async QueryWorkOrderTypesResponse QueryWorkOrderTypesAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/api/gd/open/workordertype/queryallworkordertype", request.ToJsonValue());
-        return raw.Bind<QueryWorkOrderTypesResponse>();
+        return await this.client.ExecuteBindAsync<QueryWorkOrderTypesResponse>("/open/api/gd/open/workordertype/queryallworkordertype", request);
     }
 
     public async QueryWorkOrderTypesResponse QueryWorkOrderTypesAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/api/gd/open/workordertype/queryallworkordertype", request.ToJsonValue(), accessToken);
-        return raw.Bind<QueryWorkOrderTypesResponse>();
+        return await this.client.ExecuteBindWithTokenAsync<QueryWorkOrderTypesResponse>("/open/api/gd/open/workordertype/queryallworkordertype", accessToken, request);
     }
 
 }

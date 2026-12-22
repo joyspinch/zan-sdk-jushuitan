@@ -20,100 +20,56 @@ public class TransferApi {
 
     // 调拨单查询（文档 47）
     public async JushuitanPage<QueryTransferOrdersDatasItem> QueryTransferOrdersAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/allocate/query", request.ToJsonValue());
-        return JushuitanPage<QueryTransferOrdersDatasItem>.Bind(raw, "datas");
+        return await this.client.ExecutePageAsync<QueryTransferOrdersDatasItem>("/open/allocate/query", request, "datas");
     }
 
     public async JushuitanPage<QueryTransferOrdersDatasItem> QueryTransferOrdersAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/allocate/query", request.ToJsonValue(), accessToken);
-        return JushuitanPage<QueryTransferOrdersDatasItem>.Bind(raw, "datas");
+        return await this.client.ExecutePageWithTokenAsync<QueryTransferOrdersDatasItem>("/open/allocate/query", accessToken, request, "datas");
     }
 
     // 库存调拨上传（跨仓调拨）（文档 48）
     public async JushuitanResult<List<UploadInterWarehouseTransfersDatasItem>> UploadInterWarehouseTransfersAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/allocate/kc/upload", request.ToJsonValue());
-        return JushuitanResult<List<UploadInterWarehouseTransfersDatasItem>>.BindKey(raw, "datas", new List<UploadInterWarehouseTransfersDatasItem>());
+        return await this.client.ExecuteKeyAsync<List<UploadInterWarehouseTransfersDatasItem>>("/open/allocate/kc/upload", request, "datas", new List<UploadInterWarehouseTransfersDatasItem>());
     }
 
     public async JushuitanResult<List<UploadInterWarehouseTransfersDatasItem>> UploadInterWarehouseTransfersAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        
-        JushuitanResponse raw = await this.client.CallAsync("/open/allocate/kc/upload", request.ToJsonValue(), accessToken);
-        return JushuitanResult<List<UploadInterWarehouseTransfersDatasItem>>.BindKey(raw, "datas", new List<UploadInterWarehouseTransfersDatasItem>());
+        return await this.client.ExecuteKeyWithTokenAsync<List<UploadInterWarehouseTransfersDatasItem>>("/open/allocate/kc/upload", accessToken, request, "datas", new List<UploadInterWarehouseTransfersDatasItem>());
     }
 
     // 库存调拨上传（仓内调拨）（文档 49）
     public async JushuitanResult<UploadIntraWarehouseTransfersData> UploadIntraWarehouseTransfersAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("io_date");
-        JushuitanResponse raw = await this.client.CallAsync("/open/jushuitan/allocate/in/upload", request.ToJsonValue());
-        return JushuitanResult<UploadIntraWarehouseTransfersData>.BindKey(raw, "data", null);
+        return await this.client.ExecuteKeyAsync<UploadIntraWarehouseTransfersData>("/open/jushuitan/allocate/in/upload", request, "data", null, "io_date");
     }
 
     public async JushuitanResult<UploadIntraWarehouseTransfersData> UploadIntraWarehouseTransfersAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("io_date");
-        JushuitanResponse raw = await this.client.CallAsync("/open/jushuitan/allocate/in/upload", request.ToJsonValue(), accessToken);
-        return JushuitanResult<UploadIntraWarehouseTransfersData>.BindKey(raw, "data", null);
+        return await this.client.ExecuteKeyWithTokenAsync<UploadIntraWarehouseTransfersData>("/open/jushuitan/allocate/in/upload", accessToken, request, "data", null, "io_date");
     }
 
     // 调拨单确认（文档 64）
     public async JushuitanAckResponse ConfirmTransferOrdersAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("io_id");
-        JushuitanResponse raw = await this.client.CallAsync(
-            "https://openapi.jushuitan.com", "/open/jushuitan/allocate/confirm", request.ToJsonValue(),
-            this.client.AccessToken, JushuitanResponseMode.RootEnvelope);
-        return JushuitanAckResponse.Bind(raw);
+        return await this.client.ExecuteAckWithTokenAsync("/open/jushuitan/allocate/confirm", this.client.AccessToken, request, "io_id");
     }
 
     public async JushuitanAckResponse ConfirmTransferOrdersAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("io_id");
-        JushuitanResponse raw = await this.client.CallAsync(
-            "https://openapi.jushuitan.com", "/open/jushuitan/allocate/confirm", request.ToJsonValue(),
-            accessToken, JushuitanResponseMode.RootEnvelope);
-        return JushuitanAckResponse.Bind(raw);
+        return await this.client.ExecuteAckWithTokenAsync("/open/jushuitan/allocate/confirm", accessToken, request, "io_id");
     }
 
     // 调拨单取消（文档 266）
     public async JushuitanAckResponse CancelTransferOrdersAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("io_id");
-        JushuitanResponse raw = await this.client.CallAsync(
-            "https://openapi.jushuitan.com", "/open/jushuitan/allocate/cancel/v2", request.ToJsonValue(),
-            this.client.AccessToken, JushuitanResponseMode.RootEnvelope);
-        return JushuitanAckResponse.Bind(raw);
+        return await this.client.ExecuteAckWithTokenAsync("/open/jushuitan/allocate/cancel/v2", this.client.AccessToken, request, "io_id");
     }
 
     public async JushuitanAckResponse CancelTransferOrdersAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("io_id");
-        JushuitanResponse raw = await this.client.CallAsync(
-            "https://openapi.jushuitan.com", "/open/jushuitan/allocate/cancel/v2", request.ToJsonValue(),
-            accessToken, JushuitanResponseMode.RootEnvelope);
-        return JushuitanAckResponse.Bind(raw);
+        return await this.client.ExecuteAckWithTokenAsync("/open/jushuitan/allocate/cancel/v2", accessToken, request, "io_id");
     }
 
     // 创建调拨差异单（文档 357）
     public async JushuitanResult<List<CreateTransferDiscrepancyOrdersDataItem>> CreateTransferDiscrepancyOrdersAsync(JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("io_id");
-        JushuitanResponse raw = await this.client.CallAsync("/open/jushuitan/diffallocate/create", request.ToJsonValue());
-        return JushuitanResult<List<CreateTransferDiscrepancyOrdersDataItem>>.BindArray(raw, new List<CreateTransferDiscrepancyOrdersDataItem>());
+        return await this.client.ExecuteArrayAsync<List<CreateTransferDiscrepancyOrdersDataItem>>("/open/jushuitan/diffallocate/create", request, new List<CreateTransferDiscrepancyOrdersDataItem>(), "io_id");
     }
 
     public async JushuitanResult<List<CreateTransferDiscrepancyOrdersDataItem>> CreateTransferDiscrepancyOrdersAsync(string accessToken, JushuitanRequest request) {
-        if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
-        request.Require("io_id");
-        JushuitanResponse raw = await this.client.CallAsync("/open/jushuitan/diffallocate/create", request.ToJsonValue(), accessToken);
-        return JushuitanResult<List<CreateTransferDiscrepancyOrdersDataItem>>.BindArray(raw, new List<CreateTransferDiscrepancyOrdersDataItem>());
+        return await this.client.ExecuteArrayWithTokenAsync<List<CreateTransferDiscrepancyOrdersDataItem>>("/open/jushuitan/diffallocate/create", accessToken, request, new List<CreateTransferDiscrepancyOrdersDataItem>(), "io_id");
     }
 
 }
