@@ -16,12 +16,4 @@ public class QueryStockMovementDetailsByLevelResponse {
     public JsonValue msg;
     public List<QueryStockMovementDetailsByLevelLevelDataItem> level_data;
     public JushuitanResponse Raw;
-
-    public static QueryStockMovementDetailsByLevelResponse Bind(JushuitanResponse raw) {
-        QueryStockMovementDetailsByLevelResponse result = (raw != null && raw.Data != null && raw.Data.IsObject())
-            ? Json.Deserialize<QueryStockMovementDetailsByLevelResponse>(raw.DataJson)
-            : new QueryStockMovementDetailsByLevelResponse();
-        result.Raw = raw;
-        return result;
-    }
 }

@@ -1010,29 +1010,13 @@ def render_response_files(module_ns, stem, resp_tree):
     bind_lines = []
 
     if mode == "RootEnvelope":
-        body_lines = emit_dto_fields(stem, resp_tree.children, reserved=("Raw", "Bind"))
-        bind_lines = [
-            f"    public static {resp_cls} Bind(JushuitanResponse raw) {{",
-            f"        {resp_cls} result = (raw != null && raw.Data != null && raw.Data.IsObject())",
-            f"            ? Json.Deserialize<{resp_cls}>(raw.DataJson)",
-            f"            : new {resp_cls}();",
-            "        result.Raw = raw;",
-            "        return result;",
-            "    }",
-        ]
+        body_lines = emit_dto_fields(stem, resp_tree.children, reserved=("Raw",))
+        bind_lines = []
     else:
         data_node = resp_tree.children["data"]
         if has_object_fields(data_node):
-            body_lines = emit_dto_fields(stem, data_node.children, reserved=("Raw", "Bind"))
-            bind_lines = [
-                f"    public static {resp_cls} Bind(JushuitanResponse raw) {{",
-                f"        {resp_cls} result = (raw != null && raw.Data != null && raw.Data.IsObject())",
-                f"            ? Json.Deserialize<{resp_cls}>(raw.DataJson)",
-                f"            : new {resp_cls}();",
-                "        result.Raw = raw;",
-                "        return result;",
-                "    }",
-            ]
+            body_lines = emit_dto_fields(stem, data_node.children, reserved=("Raw",))
+            bind_lines = []
         elif has_array_item_fields(data_node):
             item_cls = alloc_class_name(stem, "DataItem", used_classes)
             emit_dto_class(item_cls, data_node.item_children)
@@ -1102,8 +1086,7 @@ def render_response_files(module_ns, stem, resp_tree):
         f"public class {resp_cls} {{",
         *body_lines,
         "    public JushuitanResponse Raw;",
-        "",
-        *bind_lines,
+        *(["", *bind_lines] if bind_lines else []),
         "}",
     ]
     out_files = {resp_cls: render_jushuitan_unit(module_ns, resp_lines)}
@@ -1148,14 +1131,14 @@ def render_module_api(module_name, title, endpoints_info):
                 "        if (request == null) { throw new JushuitanException(\"client.invalidArguments\", \"request 不能为空\", 0, \"\"); }",
                 "        request.Validate();",
                 f"        JushuitanResponse raw = await this.client.CallAsync({zan_string(entry.path)}, request.ToJsonValue());",
-                f"        return {resp_cls}.Bind(raw);",
+                f"        return raw.Bind<{resp_cls}>();",
                 "    }",
                 "",
                 f"    public async {resp_cls} {stem}Async(string accessToken, {req_cls} request) {{",
                 "        if (request == null) { throw new JushuitanException(\"client.invalidArguments\", \"request 不能为空\", 0, \"\"); }",
                 "        request.Validate();",
                 f"        JushuitanResponse raw = await this.client.CallAsync({zan_string(entry.path)}, request.ToJsonValue(), accessToken);",
-                f"        return {resp_cls}.Bind(raw);",
+                f"        return raw.Bind<{resp_cls}>();",
                 "    }",
                 "",
             ]
@@ -1167,7 +1150,7 @@ def render_module_api(module_name, title, endpoints_info):
                 f"        JushuitanResponse raw = await this.client.CallAsync(",
                 f"            {zan_string(gateway)}, {zan_string(entry.path)}, request.ToJsonValue(),",
                 f"            this.client.AccessToken, JushuitanResponseMode.{resp_mode});",
-                f"        return {resp_cls}.Bind(raw);",
+                f"        return raw.Bind<{resp_cls}>();",
                 "    }",
                 "",
                 f"    public async {resp_cls} {stem}Async(string accessToken, {req_cls} request) {{",
@@ -1176,7 +1159,7 @@ def render_module_api(module_name, title, endpoints_info):
                 f"        JushuitanResponse raw = await this.client.CallAsync(",
                 f"            {zan_string(gateway)}, {zan_string(entry.path)}, request.ToJsonValue(),",
                 f"            accessToken, JushuitanResponseMode.{resp_mode});",
-                f"        return {resp_cls}.Bind(raw);",
+                f"        return raw.Bind<{resp_cls}>();",
                 "    }",
                 "",
             ]

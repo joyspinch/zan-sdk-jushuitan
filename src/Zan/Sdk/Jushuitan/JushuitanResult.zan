@@ -1,8 +1,8 @@
-using Zan.Json;
+using Zan.Sdk.Core;
 
 namespace Zan.Sdk.Jushuitan;
 
-// 聚水潭单字段/顶层数组响应统一泛型信封。
+// 聚水潭单字段/顶层数组响应统一泛型信封（直读 JsonDoc Tape 槽位零重序列化绑定）。
 public class JushuitanResult<T> {
     public T Data;
     public JushuitanResponse Raw;
@@ -10,22 +10,19 @@ public class JushuitanResult<T> {
     public static JushuitanResult<T> BindKey(JushuitanResponse raw, string key, T fallback) {
         JushuitanResult<T> res = new JushuitanResult<T>();
         res.Raw = raw;
-        res.Data = fallback;
-        if (raw != null && raw.Data != null && raw.Data.IsObject()) {
-            JsonValue inner = raw.Data.Get(key);
-            if (inner != null && !inner.IsNull()) {
-                res.Data = Json.Deserialize<T>(inner.ToJson());
-            }
-        }
+        res.Data = raw != null ? SdkEnvelope.BindKey<T>(raw.Data, key, fallback) : fallback;
         return res;
     }
 
     public static JushuitanResult<T> BindArray(JushuitanResponse raw, T fallback) {
         JushuitanResult<T> res = new JushuitanResult<T>();
         res.Raw = raw;
-        res.Data = (raw != null && raw.Data != null && raw.Data.IsArray())
-            ? Json.Deserialize<T>(raw.DataJson)
-            : fallback;
+        if (raw != null && raw.Data != null && raw.Data.IsArray()) {
+            T parsed = SdkEnvelope.Bind<T>(raw.Data);
+            res.Data = (object)parsed != null ? parsed : fallback;
+        } else {
+            res.Data = fallback;
+        }
         return res;
     }
 }

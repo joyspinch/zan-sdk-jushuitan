@@ -23,14 +23,14 @@ public class WorkOrderApi {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("data");
         JushuitanResponse raw = await this.client.CallAsync("/open/api/gd/open/workorder/updateworkorder", request.ToJsonValue());
-        return UpdateWorkOrdersResponse.Bind(raw);
+        return raw.Bind<UpdateWorkOrdersResponse>();
     }
 
     public async UpdateWorkOrdersResponse UpdateWorkOrdersAsync(string accessToken, JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("data");
         JushuitanResponse raw = await this.client.CallAsync("/open/api/gd/open/workorder/updateworkorder", request.ToJsonValue(), accessToken);
-        return UpdateWorkOrdersResponse.Bind(raw);
+        return raw.Bind<UpdateWorkOrdersResponse>();
     }
 
     // 【收费】添加工单数据（文档 1127）
@@ -53,14 +53,14 @@ public class WorkOrderApi {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         JushuitanResponse raw = await this.client.CallAsync("/open/api/gd/open/workordertype/queryallworkordertype", request.ToJsonValue());
-        return QueryWorkOrderTypesResponse.Bind(raw);
+        return raw.Bind<QueryWorkOrderTypesResponse>();
     }
 
     public async QueryWorkOrderTypesResponse QueryWorkOrderTypesAsync(string accessToken, JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         JushuitanResponse raw = await this.client.CallAsync("/open/api/gd/open/workordertype/queryallworkordertype", request.ToJsonValue(), accessToken);
-        return QueryWorkOrderTypesResponse.Bind(raw);
+        return raw.Bind<QueryWorkOrderTypesResponse>();
     }
 
 }

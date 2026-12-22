@@ -23,14 +23,14 @@ public class InvoiceApi {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         JushuitanResponse raw = await this.client.CallAsync("/open/webapi/itemapi/invoice/openimport", request.ToJsonValue());
-        return UpdateProductInvoiceInfoResponse.Bind(raw);
+        return raw.Bind<UpdateProductInvoiceInfoResponse>();
     }
 
     public async UpdateProductInvoiceInfoResponse UpdateProductInvoiceInfoAsync(string accessToken, JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         JushuitanResponse raw = await this.client.CallAsync("/open/webapi/itemapi/invoice/openimport", request.ToJsonValue(), accessToken);
-        return UpdateProductInvoiceInfoResponse.Bind(raw);
+        return raw.Bind<UpdateProductInvoiceInfoResponse>();
     }
 
     // 【收费】发票回调（文档 1261）

@@ -1,10 +1,11 @@
 using System;
 using Zan.Json;
+using Zan.Sdk.Core;
 using Zan.Sdk.Jushuitan;
 
 namespace Zan.Sdk.Jushuitan.Messages;
 
-// 已通过新版消息回调验签的报文。
+// 已通过新版消息回调验签的报文（直接从已解析的 Payload Tape 槽位零重解析绑定业务模型）。
 public class JushuitanMessage {
     public string AppKey;
     public string ActionCode;
@@ -30,27 +31,30 @@ public class JushuitanMessage {
     }
 
     public T Bind<T>() {
-        return Json.Deserialize<T>(this.RawPayloadJson);
+        if (this.Payload != null) {
+            return SdkEnvelope.Bind<T>(this.Payload);
+        }
+        return Json.Bind<T>(this.RawPayloadJson);
     }
 
     public ShipmentPushMessage AsShipment() {
         this.RequireAction(JushuitanMessageCallback.Shipment);
-        return Json.Deserialize<ShipmentPushMessage>(this.RawPayloadJson);
+        return this.Bind<ShipmentPushMessage>();
     }
 
     public InventoryPushMessage AsInventory() {
         this.RequireAction(JushuitanMessageCallback.Inventory);
-        return Json.Deserialize<InventoryPushMessage>(this.RawPayloadJson);
+        return this.Bind<InventoryPushMessage>();
     }
 
     public AfterSalePushMessage AsAfterSale() {
         this.RequireAction(JushuitanMessageCallback.AfterSale);
-        return Json.Deserialize<AfterSalePushMessage>(this.RawPayloadJson);
+        return this.Bind<AfterSalePushMessage>();
     }
 
     public ReceiptPushMessage AsReceipt() {
         this.RequireAction(JushuitanMessageCallback.Receipt);
-        return Json.Deserialize<ReceiptPushMessage>(this.RawPayloadJson);
+        return this.Bind<ReceiptPushMessage>();
     }
 
     private void RequireAction(string expectedAction) {

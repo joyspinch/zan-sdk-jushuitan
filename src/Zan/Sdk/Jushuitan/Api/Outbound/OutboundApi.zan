@@ -23,14 +23,14 @@ public class OutboundApi {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         JushuitanResponse raw = await this.client.CallAsync("/open/orders/out/simple/query", request.ToJsonValue());
-        return QuerySalesShipmentsResponse.Bind(raw);
+        return raw.Bind<QuerySalesShipmentsResponse>();
     }
 
     public async QuerySalesShipmentsResponse QuerySalesShipmentsAsync(string accessToken, JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         JushuitanResponse raw = await this.client.CallAsync("/open/orders/out/simple/query", request.ToJsonValue(), accessToken);
-        return QuerySalesShipmentsResponse.Bind(raw);
+        return raw.Bind<QuerySalesShipmentsResponse>();
     }
 
     // 出库发货（文档 35）

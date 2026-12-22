@@ -11,12 +11,4 @@ public class UpdateWorkOrdersResponse {
     public JsonValue page;
     public double now;
     public JushuitanResponse Raw;
-
-    public static UpdateWorkOrdersResponse Bind(JushuitanResponse raw) {
-        UpdateWorkOrdersResponse result = (raw != null && raw.Data != null && raw.Data.IsObject())
-            ? Json.Deserialize<UpdateWorkOrdersResponse>(raw.DataJson)
-            : new UpdateWorkOrdersResponse();
-        result.Raw = raw;
-        return result;
-    }
 }

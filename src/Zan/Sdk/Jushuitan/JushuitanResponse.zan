@@ -1,5 +1,6 @@
 using System;
 using Zan.Json;
+using Zan.Sdk.Core;
 
 namespace Zan.Sdk.Jushuitan;
 
@@ -18,9 +19,14 @@ public class JushuitanResponse {
         this.RawBody = rawBody;
     }
 
-    // 返回可直接传给 Json.Deserialize<T> 的有效载荷 JSON 文本。
+    // 兼容旧调用方的按需 JSON 文本属性（内部强类型绑定已走 Bind<T> 直读 Tape 零二次序列化）。
     public string DataJson {
         get { return this.Data == null ? "null" : this.Data.ToJson(); }
+    }
+
+    // 零二次序列化直接从 Tape 槽位绑定响应模型并自动回填 Raw 信封引用。
+    public T Bind<T>() {
+        return SdkEnvelope.BindObjectWithRaw<T, JushuitanResponse>(this.Data, this);
     }
 
     public static JushuitanResponse Parse(int statusCode, string body) {

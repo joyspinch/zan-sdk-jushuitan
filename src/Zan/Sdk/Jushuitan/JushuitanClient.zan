@@ -1,14 +1,14 @@
 using System;
+using System.Collections.Generic;
 using Zan.Json;
 using Zan.Net.External;
-using Zan.Net.Http;
-using Zan.Net.Http.Client;
-using System.Threading;
+using Zan.Sdk.Core;
 using Zan.Sdk.Core.Http;
 
 namespace Zan.Sdk.Jushuitan;
 
-// 聚水潭开放平台客户端（单实例或 WithAccessToken 多租户会话，内置连接池复用）。
+// 聚水潭开放平台客户端：构建在 Zan.Sdk.Core.Http.SdkTransport 统一管道之上，
+// 原生具备多租户共享热连接池（写时分离）、限流退避重试（199/200）、令牌过期（100）单次自动刷新重放与请求级耗时追踪能力。
 public partial class JushuitanClient : IDisposable {
     public static const string ProductionGateway = "https://openapi.jushuitan.com";
     public static const string HangzhouGateway = "https://openapi-hz.jushuitan.com";
@@ -18,12 +18,7 @@ public partial class JushuitanClient : IDisposable {
     private string appSecret;
     private string accessToken;
     private ExternalTarget gatewayOverride;
-    private ExternalCallPolicy policy;
-    private int timeoutMs;
-    private bool timeoutCustomized;
-    private int maxRetries;
-    private bool plainHttp;
-    private SdkHttpPool httpPool;
+    private SdkTransport transport;
 
     public JushuitanClient(string appKey, string appSecret)
         : this(appKey, appSecret, "", ExternalCallPolicy.Default()) {}
@@ -34,23 +29,33 @@ public partial class JushuitanClient : IDisposable {
         this.appKey = appKey;
         this.appSecret = appSecret;
         this.accessToken = "";
-        this.timeoutMs = 30000;
-        this.timeoutCustomized = false;
-        this.maxRetries = 2;
-        this.plainHttp = false;
-        this.httpPool = new SdkHttpPool();
+        this.gatewayOverride = null;
+        this.transport = new SdkTransport("openapi.jushuitan.com", 443, true, 30000, 2, 500);
         this.WithCallPolicy(policy);
         if (gateway != null && gateway.Length > 0) {
             this.Server(gateway);
         }
     }
 
+    private JushuitanClient(string appKey, string appSecret, string accessToken,
+                            ExternalTarget gatewayOverride, SdkTransport forked) {
+        this.appKey = appKey;
+        this.appSecret = appSecret;
+        this.accessToken = accessToken;
+        this.gatewayOverride = gatewayOverride;
+        this.transport = forked;
+    }
+
     public void Dispose() {
-        this.httpPool.Dispose();
+        this.transport.Dispose();
     }
 
     public string AccessToken {
         get { return this.accessToken; }
+    }
+
+    public SdkHttpPool ConnectionPool {
+        get { return this.transport.Pool; }
     }
 
     public JushuitanClient SetAccessToken(string token) {
@@ -58,24 +63,17 @@ public partial class JushuitanClient : IDisposable {
         return this;
     }
 
-    // 派生携带独立 access_token 的轻量会话实例，共享底层应用配置与策略。
+    // 派生携带独立 access_token 的多租户轻量会话实例（默认共享父级连接池复用 keep-alive 连接，修改网关/超时/策略时自动写时分离）。
     public JushuitanClient WithAccessToken(string token) {
         JushuitanClient.RequireValue(token, "access_token");
-        JushuitanClient session = new JushuitanClient(this.appKey, this.appSecret);
-        session.gatewayOverride = this.gatewayOverride;
-        session.policy = this.policy;
-        session.timeoutMs = this.timeoutMs;
-        session.timeoutCustomized = this.timeoutCustomized;
-        session.maxRetries = this.maxRetries;
-        session.plainHttp = this.plainHttp;
-        session.accessToken = token;
-        return session;
+        return new JushuitanClient(
+            this.appKey, this.appSecret, token, this.gatewayOverride, this.transport.ForkSession());
     }
 
     public JushuitanClient Server(string gateway) {
         if (gateway == null || gateway.Length == 0) {
             this.gatewayOverride = null;
-            this.httpPool.Invalidate();
+            this.transport.SetEndpoint("openapi.jushuitan.com", 443, true);
             return this;
         }
         ExternalTarget target = ExternalTarget.Parse(gateway);
@@ -86,7 +84,7 @@ public partial class JushuitanClient : IDisposable {
             throw new JushuitanException("client.invalidGateway", "非环回地址必须使用 HTTPS 网关", 0, "");
         }
         this.gatewayOverride = target;
-        this.httpPool.Invalidate();
+        this.transport.SetEndpoint(target.Host(), target.Port(), target.IsTls());
         return this;
     }
 
@@ -95,33 +93,39 @@ public partial class JushuitanClient : IDisposable {
     }
 
     public JushuitanClient Timeout(int ms) {
-        if (ms > 0) {
-            this.timeoutMs = ms;
-            this.timeoutCustomized = true;
-            this.httpPool.Invalidate();
-        }
+        this.transport.SetTimeout(ms);
         return this;
     }
 
     // 聚水潭限流错误码（199/200）最大重试次数，默认 2；设 0 关闭重试。
     public JushuitanClient MaxRetries(int count) {
-        this.maxRetries = count < 0 ? 0 : count;
+        this.transport.SetMaxRetries(count);
         return this;
     }
 
     public JushuitanClient PlainHttpMode() {
-        this.plainHttp = true;
-        this.httpPool.Invalidate();
+        this.transport.SetPlainHttp(true);
         return this;
     }
 
     public JushuitanClient WithCallPolicy(ExternalCallPolicy callPolicy) {
         ExternalCallPolicy next = callPolicy == null ? ExternalCallPolicy.Default() : callPolicy;
-        if (next.MaxRedirects() != 0 || next.RetryAttempts() != 0) {
+        if (!SdkTransport.IsSignedCallPolicyValid(next)) {
             throw new JushuitanException("client.invalidPolicy", "聚水潭请求需要关闭重定向和传输层自动重试", 0, "");
         }
-        this.policy = next;
-        this.httpPool.Invalidate();
+        this.transport.SetCallPolicy(next);
+        return this;
+    }
+
+    // 注册令牌过期（错误码 100）单次自动刷新与重放插槽。
+    public JushuitanClient WithTokenRefresher(SdkTokenRefresher refresher) {
+        this.transport.SetTokenRefresher(refresher);
+        return this;
+    }
+
+    // 注册请求级可观测性追踪钩子。
+    public JushuitanClient WithTrace(SdkRequestTraceFn traceFn) {
+        this.transport.SetTrace(traceFn);
         return this;
     }
 
@@ -156,6 +160,33 @@ public partial class JushuitanClient : IDisposable {
         return await this.PostFormWithRetryAsync(gateway, path, bizFields, mode);
     }
 
+    // 统一泛型响应绑定辅助入口（直读 Tape 槽位零二次序列化）。
+    public async T CallModelAsync<T>(string path, JsonValue biz) {
+        JushuitanResponse raw = await this.CallAsync(path, biz);
+        return raw.Bind<T>();
+    }
+
+    public async JushuitanPage<T> CallPageAsync<T>(string path, JsonValue biz, string listKey = "datas") {
+        JushuitanResponse raw = await this.CallAsync(path, biz);
+        return JushuitanPage<T>.Bind(raw, listKey);
+    }
+
+    public async JushuitanResult<T> CallResultKeyAsync<T>(string path, JsonValue biz, string key, T fallback) {
+        JushuitanResponse raw = await this.CallAsync(path, biz);
+        return JushuitanResult<T>.BindKey(raw, key, fallback);
+    }
+
+    public async JushuitanResult<T> CallResultArrayAsync<T>(string path, JsonValue biz, T fallback) {
+        JushuitanResponse raw = await this.CallAsync(path, biz);
+        return JushuitanResult<T>.BindArray(raw, fallback);
+    }
+
+    public async JushuitanAckResponse CallAckAsync(string path, JsonValue biz) {
+        JushuitanResponse raw = await this.CallAsync(
+            JushuitanClient.ProductionGateway, path, biz, this.accessToken, JushuitanResponseMode.RootEnvelope);
+        return JushuitanAckResponse.Bind(raw);
+    }
+
     private Dictionary<string, string> CommonFields() {
         Dictionary<string, string> fields = new Dictionary<string, string>();
         fields.Add("app_key", this.appKey);
@@ -167,7 +198,8 @@ public partial class JushuitanClient : IDisposable {
     private async JushuitanResponse PostFormWithRetryAsync(string gateway, string path,
                                                             Dictionary<string, string> extraFields,
                                                             JushuitanResponseMode mode) {
-        if (this.policy.MaxRedirects() != 0 || this.policy.RetryAttempts() != 0) {
+        ExternalCallPolicy pol = this.transport.CallPolicy;
+        if (!SdkTransport.IsSignedCallPolicyValid(pol)) {
             throw new JushuitanException("client.invalidPolicy", "聚水潭请求需要关闭重定向和传输层自动重试", 0, "");
         }
         if (!JushuitanClient.IsSafePath(path)) {
@@ -178,59 +210,65 @@ public partial class JushuitanClient : IDisposable {
             || ExternalTarget.Parse(target.Canonical() + path.Substring(1)) == null) {
             throw new JushuitanException("client.invalidGateway", "聚水潭网关地址格式无效", 0, "");
         }
-        bool effectiveTls = target.IsTls() && !this.plainHttp;
-        if (!effectiveTls && (!target.IsLoopback() || !this.policy.AllowsLoopback() || (!this.plainHttp && !this.policy.AllowsHttp()))) {
+        bool effectiveTls = target.IsTls() && !this.transport.IsPlainHttp;
+        if (!effectiveTls && (!target.IsLoopback() || !pol.AllowsLoopback() || (!this.transport.IsPlainHttp && !pol.AllowsHttp()))) {
             throw new JushuitanException("client.invalidGateway", "请提供 HTTPS 网关地址，或使用 PlainHttpMode 并放行环回策略", 0, "");
         }
-        ExternalCallPolicy effectivePolicy = this.timeoutCustomized
-            ? SdkHttpPolicy.CloneWithTimeout(this.policy, this.timeoutMs)
-            : this.policy;
 
         int attempt = 0;
+        bool tokenRefreshed = false;
         while (true) {
             Dictionary<string, string> fields = this.CommonFields();
             if (extraFields != null) {
-                List<string> extraKeys = extraFields.Keys;
-                for (int i = 0; i < extraKeys.Count; i = i + 1) {
-                    fields.Add(extraKeys[i], extraFields[extraKeys[i]]);
+                foreach (string ek in extraFields) {
+                    string ev = "";
+                    if (extraFields.TryGetValue(ek, out ev)) {
+                        fields.Add(ek, ev);
+                    }
                 }
             }
             fields.Add("sign", JushuitanSign.Compute(fields, this.appSecret));
             string body = JushuitanSign.FormEncode(fields);
 
+            int sc = 0;
+            string rb = "";
+            long elapsedMs = 0L;
+            string netError = "";
+            bool sent = await this.transport.TrySendOnceAsync(
+                target.Host(), target.Port(), effectiveTls,
+                "POST", path, JushuitanClient.FormContentType, body,
+                out sc, out rb, out elapsedMs, out netError);
+            if (!sent) {
+                this.transport.EmitTrace("POST", path, sc, elapsedMs, attempt, "client.networkError");
+                throw new JushuitanException("client.networkError", netError, 0, "");
+            }
+
             try {
-                using (SdkHttpLease lease = this.httpPool.Acquire(target.Host(), target.Port(),
-                    effectiveTls, this.timeoutMs, effectivePolicy)) {
-                    HttpClient http = lease.Client;
-                    http.SetHeader("Content-Type", JushuitanClient.FormContentType);
-                    HttpResponse response;
-                    try {
-                        response = await http.SendAsync("POST", path, body);
-                    } catch (Exception e) {
-                        throw new JushuitanException("client.networkError", e.Message, 0, "");
-                    }
-                    if (response == null) {
-                        throw new JushuitanException("client.networkError", "聚水潭未返回 HTTP 响应", 0, "");
-                    }
-                    int sc = 0;
-                    string rb = "";
-                    using (response) {
-                        sc = response.statusCode;
-                        rb = response.body;
-                    }
-                    if (sc == 0) {
-                        throw new JushuitanException("client.networkError", "聚水潭未返回 HTTP 响应", 0, "");
-                    }
-                    lease.MarkHealthy();
-                    return JushuitanResponse.Parse(sc, rb, mode);
-                }
+                JushuitanResponse parsed = JushuitanResponse.Parse(sc, rb, mode);
+                this.transport.EmitTrace("POST", path, sc, elapsedMs, attempt, "");
+                return parsed;
             } catch (JushuitanException e) {
-                if (!e.IsRateLimited || attempt >= this.maxRetries) {
+                this.transport.EmitTrace("POST", path, sc, elapsedMs, attempt, e.Code);
+                if (!tokenRefreshed && e.IsTokenExpired && extraFields != null) {
+                    string curTok = "";
+                    if (extraFields.TryGetValue("access_token", out curTok) && curTok != null && curTok.Length > 0) {
+                        string fresh = await this.transport.TryRefreshTokenOnceAsync(curTok);
+                        if (fresh.Length > 0) {
+                            extraFields["access_token"] = fresh;
+                            if (this.accessToken == curTok) {
+                                this.accessToken = fresh;
+                            }
+                            tokenRefreshed = true;
+                            continue;
+                        }
+                    }
+                }
+                if (!e.IsRateLimited || attempt >= this.transport.MaxRetries) {
                     throw e;
                 }
             }
             attempt = attempt + 1;
-            await Task.Delay(attempt * 500);
+            await this.transport.DelayBackoffAsync(attempt);
         }
     }
 

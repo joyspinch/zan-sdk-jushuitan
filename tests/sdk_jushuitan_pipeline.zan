@@ -1,0 +1,82 @@
+using System;
+using System.Collections.Generic;
+using Zan.Net.Http;
+using Zan.Sdk.Jushuitan;
+using Zan.Sdk.Jushuitan.Api.Basic;
+using Zan.Sdk.Jushuitan.Api.Order;
+using Zan.Sdk.Jushuitan.Messages;
+
+namespace JushuitanPipelineTest;
+
+class LenientJstDto {
+    public long OrderId;
+    public bool IsCod;
+    public List<string> LabelNames;
+    public JushuitanResponse Raw;
+}
+
+class Program {
+    static void Main() {
+        // 1. 多租户 WithAccessToken 共享连接池与写时分离
+        JushuitanClient root = new JushuitanClient("jst_ak", "jst_sec");
+        JushuitanClient shopA = root.WithAccessToken("tok_shop_a");
+        JushuitanClient shopB = root.WithAccessToken("tok_shop_b");
+        Console.WriteLine("shared_pool=" + Convert.ToString(
+            root.ConnectionPool == shopA.ConnectionPool && root.ConnectionPool == shopB.ConnectionPool));
+        shopB.Timeout(8000);
+        Console.WriteLine("cow_detached=" + Convert.ToString(
+            root.ConnectionPool == shopA.ConnectionPool && root.ConnectionPool != shopB.ConnectionPool));
+        shopB.Dispose();
+        shopA.Dispose();
+        root.Dispose();
+
+        // 2. 零二次序列化 Bind<T> + snake_case/camelCase 宽容映射 + 内嵌 JSON 字符串解包 + Raw 引用回填
+        string body = "{\"code\":0,\"msg\":\"ok\",\"data\":{\"order_id\":\"9001234567890\",\"is_cod\":\"true\",\"label_names\":\"[\\\"urgent\\\",\\\"vip\\\"]\"}}";
+        JushuitanResponse raw = JushuitanResponse.Parse(200, body);
+        LenientJstDto dto = raw.Bind<LenientJstDto>();
+        Console.WriteLine("dto=" + Convert.ToString(dto.OrderId) + "/" + Convert.ToString(dto.IsCod)
+            + "/" + Convert.ToString(dto.LabelNames.Count) + ":" + dto.LabelNames[0]
+            + "/raw=" + Convert.ToString(dto.Raw == raw));
+
+        // 3. 淘汰手写 Bind 后的 69 个领域响应模型直绑校验（QueryOrdersResponse）
+        string orderBody = "{\"code\":0,\"msg\":\"ok\",\"data\":{\"page_index\":1,\"page_size\":20,\"orders\":[{\"o_id\":8801,\"so_id\":\"SO-88\",\"items\":[{\"sku_id\":\"SKU-X\",\"qty\":2}]}]}}";
+        JushuitanResponse orderRaw = JushuitanResponse.Parse(200, orderBody);
+        QueryOrdersResponse orderDto = orderRaw.Bind<QueryOrdersResponse>();
+        Console.WriteLine("order_bind=" + Convert.ToString(orderDto.orders.Count) + "/" + orderDto.orders[0].so_id
+            + "/raw=" + Convert.ToString(orderDto.Raw == orderRaw));
+
+        // 4. JushuitanPage<T> / JushuitanResult<T> / JushuitanAckResponse 零二次序列化解包
+        string pageBody = "{\"code\":0,\"msg\":\"ok\",\"data\":{\"page_index\":2,\"page_size\":10,\"data_count\":25,\"page_count\":3,\"has_next\":true,\"datas\":[{\"wms_co_id\":101,\"name\":\"华东仓\"}]}}";
+        JushuitanPage<QueryWarehousesDatasItem> page = JushuitanPage<QueryWarehousesDatasItem>.Bind(
+            JushuitanResponse.Parse(200, pageBody), "datas");
+        Console.WriteLine("page=" + Convert.ToString(page.page_index) + "/" + Convert.ToString(page.has_next)
+            + "/" + page.datas[0].name);
+
+        string resBody = "{\"code\":0,\"msg\":\"ok\",\"data\":{\"batch_id\":\"B-2026\"}}";
+        JushuitanResult<string> resKey = JushuitanResult<string>.BindKey(
+            JushuitanResponse.Parse(200, resBody), "batch_id", "");
+        Console.WriteLine("res_key=" + resKey.Data);
+
+        string ackBody = "{\"code\":0,\"issuccess\":\"true\",\"msg\":\"done\"}";
+        JushuitanAckResponse ack = JushuitanAckResponse.Bind(
+            JushuitanResponse.Parse(200, ackBody, JushuitanResponseMode.RootEnvelope));
+        Console.WriteLine("ack=" + ack.code + "/" + ack.issuccess + "/" + ack.msg + "/raw=" + Convert.ToString(ack.Raw != null));
+
+        // 5. 消息回调零二次解析绑定（同时兼容 camelCase/snake_case）
+        Dictionary<string, string> cb = new Dictionary<string, string>();
+        cb.Add("app_key", "jst_ak");
+        cb.Add("action_code", JushuitanMessageCallback.Inventory);
+        cb.Add("timestamp", "1764300000");
+        cb.Add("version", "2");
+        cb.Add("charset", "utf-8");
+        cb.Add("biz", "{\"sku_id\":\"SKU-CAMEL-TEST\",\"qty\":\"66\",\"coid\":10086}");
+        cb.Add("sign", JushuitanSign.Compute(cb, "jst_sec"));
+        HttpRequest httpReq = new HttpRequest();
+        httpReq.method = "POST";
+        httpReq.path = "/cb";
+        httpReq.contentType = "application/x-www-form-urlencoded";
+        httpReq.body = JushuitanSign.FormEncode(cb);
+        InventoryPushMessage inv = JushuitanMessageCallback.Parse(httpReq, "jst_ak", "jst_sec").AsInventory();
+        Console.WriteLine("cb_inv=" + inv.skuId + "/" + Convert.ToString(inv.qty) + "/" + Convert.ToString(inv.coid));
+    }
+}

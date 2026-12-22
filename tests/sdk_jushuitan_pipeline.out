@@ -1,0 +1,8 @@
+shared_pool=true
+cow_detached=true
+dto=9001234567890/true/2:urgent/raw=true
+order_bind=1/SO-88/raw=true
+page=2/true/华东仓
+res_key=B-2026
+ack=0/true/done/raw=true
+cb_inv=SKU-CAMEL-TEST/66/10086

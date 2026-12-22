@@ -2,7 +2,6 @@
 
 using Zan.Sdk.Jushuitan.Api.Product;
 using System;
-using Zan.Json;
 using Zan.Sdk.Jushuitan;
 
 namespace Zan.Sdk.Jushuitan.Api.CloudWarehouse;
@@ -11,12 +10,4 @@ public class QueryVirtualWarehouseTransfersResponse {
     public QuerySkuOperationHistoryPage page;
     public List<QueryVirtualWarehouseTransfersListItem> list;
     public JushuitanResponse Raw;
-
-    public static QueryVirtualWarehouseTransfersResponse Bind(JushuitanResponse raw) {
-        QueryVirtualWarehouseTransfersResponse result = (raw != null && raw.Data != null && raw.Data.IsObject())
-            ? Json.Deserialize<QueryVirtualWarehouseTransfersResponse>(raw.DataJson)
-            : new QueryVirtualWarehouseTransfersResponse();
-        result.Raw = raw;
-        return result;
-    }
 }

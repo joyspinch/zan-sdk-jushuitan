@@ -24,14 +24,14 @@ public class AfterSalesApi {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("as_ids");
         JushuitanResponse raw = await this.client.CallAsync("/open/webapi/aftersaleapi/setaslabels", request.ToJsonValue());
-        return SetAfterSalesLabelsResponse.Bind(raw);
+        return raw.Bind<SetAfterSalesLabelsResponse>();
     }
 
     public async SetAfterSalesLabelsResponse SetAfterSalesLabelsAsync(string accessToken, JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("as_ids");
         JushuitanResponse raw = await this.client.CallAsync("/open/webapi/aftersaleapi/setaslabels", request.ToJsonValue(), accessToken);
-        return SetAfterSalesLabelsResponse.Bind(raw);
+        return raw.Bind<SetAfterSalesLabelsResponse>();
     }
 
     // 唯一码批量确认收货（文档 743）
@@ -39,14 +39,14 @@ public class AfterSalesApi {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         JushuitanResponse raw = await this.client.CallAsync("/open/webapi/aftersaleapi/confirmgoodsbyskusns", request.ToJsonValue());
-        return BatchConfirmReceiptBySkuSerialNumberResponse.Bind(raw);
+        return raw.Bind<BatchConfirmReceiptBySkuSerialNumberResponse>();
     }
 
     public async BatchConfirmReceiptBySkuSerialNumberResponse BatchConfirmReceiptBySkuSerialNumberAsync(string accessToken, JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         JushuitanResponse raw = await this.client.CallAsync("/open/webapi/aftersaleapi/confirmgoodsbyskusns", request.ToJsonValue(), accessToken);
-        return BatchConfirmReceiptBySkuSerialNumberResponse.Bind(raw);
+        return raw.Bind<BatchConfirmReceiptBySkuSerialNumberResponse>();
     }
 
     // 售后单作废（文档 582）
@@ -54,14 +54,14 @@ public class AfterSalesApi {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("as_ids");
         JushuitanResponse raw = await this.client.CallAsync("/open/webapi/aftersaleapi/open/cancel", request.ToJsonValue());
-        return VoidAfterSalesOrdersResponse.Bind(raw);
+        return raw.Bind<VoidAfterSalesOrdersResponse>();
     }
 
     public async VoidAfterSalesOrdersResponse VoidAfterSalesOrdersAsync(string accessToken, JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("as_ids");
         JushuitanResponse raw = await this.client.CallAsync("/open/webapi/aftersaleapi/open/cancel", request.ToJsonValue(), accessToken);
-        return VoidAfterSalesOrdersResponse.Bind(raw);
+        return raw.Bind<VoidAfterSalesOrdersResponse>();
     }
 
     // 售后单确认（文档 581）
@@ -69,14 +69,14 @@ public class AfterSalesApi {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("as_ids");
         JushuitanResponse raw = await this.client.CallAsync("/open/webapi/aftersaleapi/open/confirm", request.ToJsonValue());
-        return ConfirmAfterSalesOrdersResponse.Bind(raw);
+        return raw.Bind<ConfirmAfterSalesOrdersResponse>();
     }
 
     public async ConfirmAfterSalesOrdersResponse ConfirmAfterSalesOrdersAsync(string accessToken, JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("as_ids");
         JushuitanResponse raw = await this.client.CallAsync("/open/webapi/aftersaleapi/open/confirm", request.ToJsonValue(), accessToken);
-        return ConfirmAfterSalesOrdersResponse.Bind(raw);
+        return raw.Bind<ConfirmAfterSalesOrdersResponse>();
     }
 
     // 售后(退货退款)查询（文档 38）
@@ -99,14 +99,14 @@ public class AfterSalesApi {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("as_ids");
         JushuitanResponse raw = await this.client.CallAsync("/open/webapi/aftersaleapi/open/unconfirm", request.ToJsonValue());
-        return VoidAfterSalesOrdersResponse.Bind(raw);
+        return raw.Bind<VoidAfterSalesOrdersResponse>();
     }
 
     public async VoidAfterSalesOrdersResponse UndoAfterSalesConfirmationAsync(string accessToken, JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("as_ids");
         JushuitanResponse raw = await this.client.CallAsync("/open/webapi/aftersaleapi/open/unconfirm", request.ToJsonValue(), accessToken);
-        return VoidAfterSalesOrdersResponse.Bind(raw);
+        return raw.Bind<VoidAfterSalesOrdersResponse>();
     }
 
     // 售后-确认收到货物（可分批确认）（文档 272）
@@ -114,14 +114,14 @@ public class AfterSalesApi {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         JushuitanResponse raw = await this.client.CallAsync("/open/webapi/aftersaleapi/confirmgoods", request.ToJsonValue());
-        return ConfirmReturnedGoodsReceiptResponse.Bind(raw);
+        return raw.Bind<ConfirmReturnedGoodsReceiptResponse>();
     }
 
     public async ConfirmReturnedGoodsReceiptResponse ConfirmReturnedGoodsReceiptAsync(string accessToken, JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         JushuitanResponse raw = await this.client.CallAsync("/open/webapi/aftersaleapi/confirmgoods", request.ToJsonValue(), accessToken);
-        return ConfirmReturnedGoodsReceiptResponse.Bind(raw);
+        return raw.Bind<ConfirmReturnedGoodsReceiptResponse>();
     }
 
     // 售后上传（无信息件)（文档 124）

@@ -25,7 +25,7 @@ public class FinanceApi {
         JushuitanResponse raw = await this.client.CallAsync(
             "https://openapi.jushuitan.com", "/open/api/fmsopen/querypayment", request.ToJsonValue(),
             this.client.AccessToken, JushuitanResponseMode.RootEnvelope);
-        return QueryPaymentsResponse.Bind(raw);
+        return raw.Bind<QueryPaymentsResponse>();
     }
 
     public async QueryPaymentsResponse QueryPaymentsAsync(string accessToken, JushuitanRequest request) {
@@ -34,7 +34,7 @@ public class FinanceApi {
         JushuitanResponse raw = await this.client.CallAsync(
             "https://openapi.jushuitan.com", "/open/api/fmsopen/querypayment", request.ToJsonValue(),
             accessToken, JushuitanResponseMode.RootEnvelope);
-        return QueryPaymentsResponse.Bind(raw);
+        return raw.Bind<QueryPaymentsResponse>();
     }
 
     // 应付单列表查询（文档 1247）
@@ -44,7 +44,7 @@ public class FinanceApi {
         JushuitanResponse raw = await this.client.CallAsync(
             "https://openapi.jushuitan.com", "/open/api/fmsopen/querypayable", request.ToJsonValue(),
             this.client.AccessToken, JushuitanResponseMode.RootEnvelope);
-        return QueryPayablesResponse.Bind(raw);
+        return raw.Bind<QueryPayablesResponse>();
     }
 
     public async QueryPayablesResponse QueryPayablesAsync(string accessToken, JushuitanRequest request) {
@@ -53,7 +53,7 @@ public class FinanceApi {
         JushuitanResponse raw = await this.client.CallAsync(
             "https://openapi.jushuitan.com", "/open/api/fmsopen/querypayable", request.ToJsonValue(),
             accessToken, JushuitanResponseMode.RootEnvelope);
-        return QueryPayablesResponse.Bind(raw);
+        return raw.Bind<QueryPayablesResponse>();
     }
 
     // 【收费】台账数据查询（文档 1320）
@@ -78,7 +78,7 @@ public class FinanceApi {
         JushuitanResponse raw = await this.client.CallAsync(
             "https://openapi.jushuitan.com", "/open/api/fmsopen/queryoperatingfee", request.ToJsonValue(),
             this.client.AccessToken, JushuitanResponseMode.RootEnvelope);
-        return QueryOperatingFeesResponse.Bind(raw);
+        return raw.Bind<QueryOperatingFeesResponse>();
     }
 
     public async QueryOperatingFeesResponse QueryOperatingFeesAsync(string accessToken, JushuitanRequest request) {
@@ -87,7 +87,7 @@ public class FinanceApi {
         JushuitanResponse raw = await this.client.CallAsync(
             "https://openapi.jushuitan.com", "/open/api/fmsopen/queryoperatingfee", request.ToJsonValue(),
             accessToken, JushuitanResponseMode.RootEnvelope);
-        return QueryOperatingFeesResponse.Bind(raw);
+        return raw.Bind<QueryOperatingFeesResponse>();
     }
 
     // 费用项目查询（文档 1437）
@@ -97,7 +97,7 @@ public class FinanceApi {
         JushuitanResponse raw = await this.client.CallAsync(
             "https://openapi.jushuitan.com", "/open/api/fmsopen/queryfinanceproject", request.ToJsonValue(),
             this.client.AccessToken, JushuitanResponseMode.RootEnvelope);
-        return QueryExpenseProjectsResponse.Bind(raw);
+        return raw.Bind<QueryExpenseProjectsResponse>();
     }
 
     public async QueryExpenseProjectsResponse QueryExpenseProjectsAsync(string accessToken, JushuitanRequest request) {
@@ -106,7 +106,7 @@ public class FinanceApi {
         JushuitanResponse raw = await this.client.CallAsync(
             "https://openapi.jushuitan.com", "/open/api/fmsopen/queryfinanceproject", request.ToJsonValue(),
             accessToken, JushuitanResponseMode.RootEnvelope);
-        return QueryExpenseProjectsResponse.Bind(raw);
+        return raw.Bind<QueryExpenseProjectsResponse>();
     }
 
 }

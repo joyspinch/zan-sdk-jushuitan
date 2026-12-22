@@ -1,12 +1,14 @@
 using System;
+using System.Collections.Generic;
+using System.Text;
 using Zan.Json;
 using Zan.Net.Http;
-using System.Text;
+using Zan.Sdk.Core;
 using Zan.Sdk.Jushuitan;
 
 namespace Zan.Sdk.Jushuitan.Messages;
 
-// 聚水潭开放平台新版消息接收协议（官方文档 28）。
+// 聚水潭开放平台新版消息接收协议（官方文档 28，复用 SdkFormUrlCodec.DecodeFormSlice 与 SdkSign.FixedTimeEquals）。
 public static class JushuitanMessageCallback {
     public const string SubscriptionCheck = "epaas_subscribe";
     public const string Shipment = "sync_shipped";
@@ -15,7 +17,6 @@ public static class JushuitanMessageCallback {
     public const string Receipt = "receipt_action";
 
     private const string FormMediaType = "application/x-www-form-urlencoded";
-    private const string Utf8 = "utf-8";
     private const string ProtocolVersion = "2";
     private const int TimestampDigits = 10;
     private const int MaxCallbackFields = 256;
@@ -64,43 +65,6 @@ public static class JushuitanMessageCallback {
             && (charset[4] & 255) == 56;
     }
 
-    // 单遍解码切片：无 '%'/ '+' 时直接 Substring，否则直写解码字节缓冲（免先 Substring 再 UrlDecode）。
-    private static string DecodeFormSlice(string s, int start, int end, bool hasSpecial) {
-        int len = end - start;
-        if (len <= 0) { return ""; }
-        if (!hasSpecial) {
-            return s.Substring(start, len);
-        }
-        byte[] buf = new byte[len];
-        int di = 0;
-        int i = start;
-        while (i < end) {
-            int c = s[i] & 255;
-            if (c == 43) { // '+'
-                buf[di] = 32;
-                di = di + 1;
-                i = i + 1;
-            } else if (c == 37 && i + 2 < end) {
-                int hi = Encoding.HexDigit(s[i + 1] & 255);
-                int lo = Encoding.HexDigit(s[i + 2] & 255);
-                if (hi >= 0 && lo >= 0) {
-                    buf[di] = (byte)((hi << 4) | lo);
-                    di = di + 1;
-                    i = i + 3;
-                } else {
-                    buf[di] = 37;
-                    di = di + 1;
-                    i = i + 1;
-                }
-            } else {
-                buf[di] = (byte)c;
-                di = di + 1;
-                i = i + 1;
-            }
-        }
-        return Buffer.GetString(buf, 0, di);
-    }
-
     public static JushuitanMessage Parse(HttpRequest request, string appKey, string appSecret) {
         return JushuitanMessageCallback.Parse(request, appKey, appSecret, 0L);
     }
@@ -121,8 +85,6 @@ public static class JushuitanMessageCallback {
             throw new JushuitanException("callback.invalidForm", "消息回调缺少表单", 0, "");
         }
 
-        // 单遍融合校验 + URL 解码 + 重复键检测 + 必填字段提取（仅 2 数组、零 Dictionary 分配与二次扫描），
-        // 并保持与原 ValidateForm → GetFormFields → ParseFields 完全一致的异常优先级。
         int len = body.Length;
         int cap = 8;
         string[] signKeys = new string[cap];
@@ -148,7 +110,7 @@ public static class JushuitanMessageCallback {
             bool valSpecial = false;
             while (pos < len) {
                 int c = body[pos] & 255;
-                if (c == 37) { // '%'
+                if (c == 37) {
                     if (len - pos < 3 || Encoding.HexDigit(body[pos + 1] & 255) < 0
                         || Encoding.HexDigit(body[pos + 2] & 255) < 0) {
                         throw new JushuitanException("callback.invalidForm", "消息回调表单含有非法百分号转义", 0, "");
@@ -157,13 +119,13 @@ public static class JushuitanMessageCallback {
                     pos = pos + 3;
                     continue;
                 }
-                if (c == 38) { break; } // '&'
+                if (c == 38) { break; }
                 if (c == 61 && eq < 0) { eq = pos; }
                 else if (c == 43) { if (eq < 0) { keySpecial = true; } else { valSpecial = true; } }
                 pos = pos + 1;
             }
             int pairEnd = pos;
-            if (pos < len) { pos = pos + 1; } // skip '&'
+            if (pos < len) { pos = pos + 1; }
 
             if (eq <= pairStart) {
                 missingEq = true;
@@ -173,10 +135,10 @@ public static class JushuitanMessageCallback {
                 continue;
             }
 
-            string k = JushuitanMessageCallback.DecodeFormSlice(body, pairStart, eq, keySpecial);
+            string k = SdkFormUrlCodec.DecodeFormSlice(body, pairStart, eq, keySpecial);
             if (k == JushuitanMessageCallback.SignField) {
                 if (actualSign != null) { hasDuplicate = true; continue; }
-                actualSign = JushuitanMessageCallback.DecodeFormSlice(body, eq + 1, pairEnd, valSpecial);
+                actualSign = SdkFormUrlCodec.DecodeFormSlice(body, eq + 1, pairEnd, valSpecial);
                 continue;
             }
             for (int d = 0; d < signCnt; d = d + 1) {
@@ -184,7 +146,7 @@ public static class JushuitanMessageCallback {
             }
             if (hasDuplicate) { continue; }
 
-            string v = JushuitanMessageCallback.DecodeFormSlice(body, eq + 1, pairEnd, valSpecial);
+            string v = SdkFormUrlCodec.DecodeFormSlice(body, eq + 1, pairEnd, valSpecial);
             if (signCnt >= JushuitanMessageCallback.MaxCallbackFields) {
                 throw new JushuitanException("callback.invalidForm", "消息回调表单字段数量超出上限", 0, "");
             }
@@ -224,7 +186,7 @@ public static class JushuitanMessageCallback {
         JushuitanMessageCallback.EnsurePresent(biz, JushuitanMessageCallback.BizField);
         JushuitanMessageCallback.EnsurePresent(actualSign, JushuitanMessageCallback.SignField);
 
-        if (!JushuitanMessageCallback.FixedEquals(receivedAppKey, appKey)) {
+        if (!SdkSign.FixedTimeEquals(receivedAppKey, appKey)) {
             throw new JushuitanException("callback.invalidAppKey", "消息回调 app_key 与当前应用不一致", 0, "");
         }
         if (version != JushuitanMessageCallback.ProtocolVersion || !JushuitanMessageCallback.IsUtf8(charset)) {
@@ -244,15 +206,10 @@ public static class JushuitanMessageCallback {
                 throw new JushuitanException("callback.expiredTimestamp", "消息回调 timestamp 超出允许时间窗口", 0, "");
             }
         }
-        if (actualSign.Length != 32) {
-            throw new JushuitanException("callback.invalidSignature", "消息回调签名无效", 0, "");
-        }
-        string expected = JushuitanSign.ComputeFromArrays(signKeys, signVals, signCnt, signPayloadLen, appSecret);
-        int difference = 0;
-        for (int i = 0; i < 32; i = i + 1) {
-            difference = difference | ((expected[i] & 255) ^ (actualSign[i] & 255));
-        }
-        if (difference != 0) {
+        if (actualSign.Length != 32
+            || !SdkSign.FixedTimeEquals(
+                JushuitanSign.ComputeFromArrays(signKeys, signVals, signCnt, signPayloadLen, appSecret),
+                actualSign)) {
             throw new JushuitanException("callback.invalidSignature", "消息回调签名无效", 0, "");
         }
         JsonValue payload;
@@ -287,7 +244,7 @@ public static class JushuitanMessageCallback {
         string charset = JushuitanMessageCallback.RequireField(fields, JushuitanMessageCallback.CharsetField);
         string biz = JushuitanMessageCallback.RequireField(fields, JushuitanMessageCallback.BizField);
         JushuitanMessageCallback.RequireField(fields, JushuitanMessageCallback.SignField);
-        if (!JushuitanMessageCallback.FixedEquals(receivedAppKey, appKey)) {
+        if (!SdkSign.FixedTimeEquals(receivedAppKey, appKey)) {
             throw new JushuitanException("callback.invalidAppKey", "消息回调 app_key 与当前应用不一致", 0, "");
         }
         if (version != JushuitanMessageCallback.ProtocolVersion || !JushuitanMessageCallback.IsUtf8(charset)) {
@@ -307,7 +264,6 @@ public static class JushuitanMessageCallback {
                 throw new JushuitanException("callback.expiredTimestamp", "消息回调 timestamp 超出允许时间窗口", 0, "");
             }
         }
-        // 签名覆盖全部实际字段。biz 的空白、字段顺序和转义形式都参与验签。
         if (!JushuitanSign.Verify(fields, appSecret)) {
             throw new JushuitanException("callback.invalidSignature", "消息回调签名无效", 0, "");
         }
@@ -326,16 +282,6 @@ public static class JushuitanMessageCallback {
 
     public static string FailureResponse() {
         return JushuitanMessageCallback.FailureJson;
-    }
-
-    private static bool FixedEquals(string a, string b) {
-        if (a == null || b == null) { return false; }
-        int diff = a.Length ^ b.Length;
-        int n = a.Length < b.Length ? a.Length : b.Length;
-        for (int i = 0; i < n; i = i + 1) {
-            diff = diff | ((a[i] & 255) ^ (b[i] & 255));
-        }
-        return diff == 0;
     }
 
     private static bool IsBlank(string value) {

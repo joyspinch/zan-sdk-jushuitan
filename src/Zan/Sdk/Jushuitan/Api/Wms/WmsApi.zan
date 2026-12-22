@@ -53,14 +53,14 @@ public class WmsApi {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("io_id");
         JushuitanResponse raw = await this.client.CallAsync("/open/webapi/wmsapi/shippingpack/addshippingpack", request.ToJsonValue());
-        return AddShippingPackResponse.Bind(raw);
+        return raw.Bind<AddShippingPackResponse>();
     }
 
     public async AddShippingPackResponse AddShippingPackAsync(string accessToken, JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("io_id");
         JushuitanResponse raw = await this.client.CallAsync("/open/webapi/wmsapi/shippingpack/addshippingpack", request.ToJsonValue(), accessToken);
-        return AddShippingPackResponse.Bind(raw);
+        return raw.Bind<AddShippingPackResponse>();
     }
 
     // 唯一码进出流水查询（文档 996）
@@ -98,14 +98,14 @@ public class WmsApi {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("items");
         JushuitanResponse raw = await this.client.CallAsync("/open/webapi/wmsapi/checkoutopen/singleorderconfirms", request.ToJsonValue());
-        return ForceApproveOutOfStockSingleItemOrdersForShippingResponse.Bind(raw);
+        return raw.Bind<ForceApproveOutOfStockSingleItemOrdersForShippingResponse>();
     }
 
     public async ForceApproveOutOfStockSingleItemOrdersForShippingResponse ForceApproveOutOfStockSingleItemOrdersForShippingAsync(string accessToken, JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("items");
         JushuitanResponse raw = await this.client.CallAsync("/open/webapi/wmsapi/checkoutopen/singleorderconfirms", request.ToJsonValue(), accessToken);
-        return ForceApproveOutOfStockSingleItemOrdersForShippingResponse.Bind(raw);
+        return raw.Bind<ForceApproveOutOfStockSingleItemOrdersForShippingResponse>();
     }
 
     // 查询极速发货订单数V2（文档 1319）
@@ -113,14 +113,14 @@ public class WmsApi {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("sku_id");
         JushuitanResponse raw = await this.client.CallAsync("/open/webapi/wmsapi/checkout/getfastdeliveryordercountv2", request.ToJsonValue());
-        return QueryFastDeliveryOrderCountV2Response.Bind(raw);
+        return raw.Bind<QueryFastDeliveryOrderCountV2Response>();
     }
 
     public async QueryFastDeliveryOrderCountV2Response QueryFastDeliveryOrderCountV2Async(string accessToken, JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("sku_id");
         JushuitanResponse raw = await this.client.CallAsync("/open/webapi/wmsapi/checkout/getfastdeliveryordercountv2", request.ToJsonValue(), accessToken);
-        return QueryFastDeliveryOrderCountV2Response.Bind(raw);
+        return raw.Bind<QueryFastDeliveryOrderCountV2Response>();
     }
 
     // 查询商品的推荐仓位（文档 1503）
@@ -128,14 +128,14 @@ public class WmsApi {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("sku_id");
         JushuitanResponse raw = await this.client.CallAsync("/open/webapi/wmsapi/openskubinquery/recommendskubin", request.ToJsonValue());
-        return QueryRecommendedSkuBinsResponse.Bind(raw);
+        return raw.Bind<QueryRecommendedSkuBinsResponse>();
     }
 
     public async QueryRecommendedSkuBinsResponse QueryRecommendedSkuBinsAsync(string accessToken, JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("sku_id");
         JushuitanResponse raw = await this.client.CallAsync("/open/webapi/wmsapi/openskubinquery/recommendskubin", request.ToJsonValue(), accessToken);
-        return QueryRecommendedSkuBinsResponse.Bind(raw);
+        return raw.Bind<QueryRecommendedSkuBinsResponse>();
     }
 
     // 生成快销标签（文档 322）
@@ -143,14 +143,14 @@ public class WmsApi {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("order_ids");
         JushuitanResponse raw = await this.client.CallAsync("/open/webapi/wmsapi/openp2dskusn/createskusn", request.ToJsonValue());
-        return CreateQuickSaleLabelsResponse.Bind(raw);
+        return raw.Bind<CreateQuickSaleLabelsResponse>();
     }
 
     public async CreateQuickSaleLabelsResponse CreateQuickSaleLabelsAsync(string accessToken, JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("order_ids");
         JushuitanResponse raw = await this.client.CallAsync("/open/webapi/wmsapi/openp2dskusn/createskusn", request.ToJsonValue(), accessToken);
-        return CreateQuickSaleLabelsResponse.Bind(raw);
+        return raw.Bind<CreateQuickSaleLabelsResponse>();
     }
 
     // 强制审核单件商品缺货订单并入库（文档 73）
@@ -188,14 +188,14 @@ public class WmsApi {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("packer");
         JushuitanResponse raw = await this.client.CallAsync("/open/webapi/wmsapi/worklog/workloadappend", request.ToJsonValue());
-        return AppendWorkloadResponse.Bind(raw);
+        return raw.Bind<AppendWorkloadResponse>();
     }
 
     public async AppendWorkloadResponse AppendWorkloadAsync(string accessToken, JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("packer");
         JushuitanResponse raw = await this.client.CallAsync("/open/webapi/wmsapi/worklog/workloadappend", request.ToJsonValue(), accessToken);
-        return AppendWorkloadResponse.Bind(raw);
+        return raw.Bind<AppendWorkloadResponse>();
     }
 
     // 查询快销唯一码信息（文档 173）
@@ -203,14 +203,14 @@ public class WmsApi {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("page_index");
         JushuitanResponse raw = await this.client.CallAsync("/open/jushuitan/skusn/load", request.ToJsonValue());
-        return GetQuickSaleSkuSerialInfoResponse.Bind(raw);
+        return raw.Bind<GetQuickSaleSkuSerialInfoResponse>();
     }
 
     public async GetQuickSaleSkuSerialInfoResponse GetQuickSaleSkuSerialInfoAsync(string accessToken, JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("page_index");
         JushuitanResponse raw = await this.client.CallAsync("/open/jushuitan/skusn/load", request.ToJsonValue(), accessToken);
-        return GetQuickSaleSkuSerialInfoResponse.Bind(raw);
+        return raw.Bind<GetQuickSaleSkuSerialInfoResponse>();
     }
 
     // 跟踪信息查询（文档 252）
@@ -235,7 +235,7 @@ public class WmsApi {
         JushuitanResponse raw = await this.client.CallAsync(
             "https://openapi.jushuitan.com", "/open/jushuitan/inout/water/query", request.ToJsonValue(),
             this.client.AccessToken, JushuitanResponseMode.RootEnvelope);
-        return QueryWarehouseMovementsResponse.Bind(raw);
+        return raw.Bind<QueryWarehouseMovementsResponse>();
     }
 
     public async QueryWarehouseMovementsResponse QueryWarehouseMovementsAsync(string accessToken, JushuitanRequest request) {
@@ -244,7 +244,7 @@ public class WmsApi {
         JushuitanResponse raw = await this.client.CallAsync(
             "https://openapi.jushuitan.com", "/open/jushuitan/inout/water/query", request.ToJsonValue(),
             accessToken, JushuitanResponseMode.RootEnvelope);
-        return QueryWarehouseMovementsResponse.Bind(raw);
+        return raw.Bind<QueryWarehouseMovementsResponse>();
     }
 
     // 快销到货（文档 436）
@@ -252,14 +252,14 @@ public class WmsApi {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("sku_sn");
         JushuitanResponse raw = await this.client.CallAsync("/open/jushuitan/quicksale/arrival", request.ToJsonValue());
-        return ReceiveQuickSaleGoodsResponse.Bind(raw);
+        return raw.Bind<ReceiveQuickSaleGoodsResponse>();
     }
 
     public async ReceiveQuickSaleGoodsResponse ReceiveQuickSaleGoodsAsync(string accessToken, JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("sku_sn");
         JushuitanResponse raw = await this.client.CallAsync("/open/jushuitan/quicksale/arrival", request.ToJsonValue(), accessToken);
-        return ReceiveQuickSaleGoodsResponse.Bind(raw);
+        return raw.Bind<ReceiveQuickSaleGoodsResponse>();
     }
 
     // 根据箱号查询箱内商品推荐仓位（文档 450）

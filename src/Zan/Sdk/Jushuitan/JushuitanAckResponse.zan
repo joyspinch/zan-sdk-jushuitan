@@ -1,5 +1,3 @@
-using Zan.Json;
-
 namespace Zan.Sdk.Jushuitan;
 
 // 聚水潭无 data 确认型接口统一响应模型。
@@ -10,10 +8,6 @@ public class JushuitanAckResponse {
     public JushuitanResponse Raw;
 
     public static JushuitanAckResponse Bind(JushuitanResponse raw) {
-        JushuitanAckResponse result = (raw != null && raw.Data != null && raw.Data.IsObject())
-            ? Json.Deserialize<JushuitanAckResponse>(raw.DataJson)
-            : new JushuitanAckResponse();
-        result.Raw = raw;
-        return result;
+        return raw != null ? raw.Bind<JushuitanAckResponse>() : new JushuitanAckResponse();
     }
 }

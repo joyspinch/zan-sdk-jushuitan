@@ -11,12 +11,4 @@ public class PushSkuMappings1688Response {
     public string msg;
     public JsonValue data;
     public JushuitanResponse Raw;
-
-    public static PushSkuMappings1688Response Bind(JushuitanResponse raw) {
-        PushSkuMappings1688Response result = (raw != null && raw.Data != null && raw.Data.IsObject())
-            ? Json.Deserialize<PushSkuMappings1688Response>(raw.DataJson)
-            : new PushSkuMappings1688Response();
-        result.Raw = raw;
-        return result;
-    }
 }

@@ -38,14 +38,14 @@ public class OrderApi {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("o_id");
         JushuitanResponse raw = await this.client.CallAsync("/open/jushuitan/orderaddress/update", request.ToJsonValue());
-        return UpdateOrderAddressResponse.Bind(raw);
+        return raw.Bind<UpdateOrderAddressResponse>();
     }
 
     public async UpdateOrderAddressResponse UpdateOrderAddressAsync(string accessToken, JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("o_id");
         JushuitanResponse raw = await this.client.CallAsync("/open/jushuitan/orderaddress/update", request.ToJsonValue(), accessToken);
-        return UpdateOrderAddressResponse.Bind(raw);
+        return raw.Bind<UpdateOrderAddressResponse>();
     }
 
     // 修改发票信息（文档 1396）
@@ -132,14 +132,14 @@ public class OrderApi {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("question_type");
         JushuitanResponse raw = await this.client.CallAsync("/open/webapi/orderapi/questionorder/questions", request.ToJsonValue());
-        return MarkOrdersAsExceptionsResponse.Bind(raw);
+        return raw.Bind<MarkOrdersAsExceptionsResponse>();
     }
 
     public async MarkOrdersAsExceptionsResponse MarkOrdersAsExceptionsAsync(string accessToken, JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         request.Require("question_type");
         JushuitanResponse raw = await this.client.CallAsync("/open/webapi/orderapi/questionorder/questions", request.ToJsonValue(), accessToken);
-        return MarkOrdersAsExceptionsResponse.Bind(raw);
+        return raw.Bind<MarkOrdersAsExceptionsResponse>();
     }
 
     // 订单拆分（文档 233）
@@ -249,14 +249,14 @@ public class OrderApi {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         JushuitanResponse raw = await this.client.CallAsync("/open/orders/single/query", request.ToJsonValue());
-        return QueryOrdersResponse.Bind(raw);
+        return raw.Bind<QueryOrdersResponse>();
     }
 
     public async QueryOrdersResponse QueryOrdersAsync(string accessToken, JushuitanRequest request) {
         if (request == null) { throw new JushuitanException("client.invalidArguments", "request 不能为空", 0, ""); }
         
         JushuitanResponse raw = await this.client.CallAsync("/open/orders/single/query", request.ToJsonValue(), accessToken);
-        return QueryOrdersResponse.Bind(raw);
+        return raw.Bind<QueryOrdersResponse>();
     }
 
     // 订单取消-按内部单号取消（文档 19）

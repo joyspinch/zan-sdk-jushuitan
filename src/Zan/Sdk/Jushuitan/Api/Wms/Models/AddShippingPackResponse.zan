@@ -19,12 +19,4 @@ public class AddShippingPackResponse {
     public double co_id;
     public string error;
     public JushuitanResponse Raw;
-
-    public static AddShippingPackResponse Bind(JushuitanResponse raw) {
-        AddShippingPackResponse result = (raw != null && raw.Data != null && raw.Data.IsObject())
-            ? Json.Deserialize<AddShippingPackResponse>(raw.DataJson)
-            : new AddShippingPackResponse();
-        result.Raw = raw;
-        return result;
-    }
 }

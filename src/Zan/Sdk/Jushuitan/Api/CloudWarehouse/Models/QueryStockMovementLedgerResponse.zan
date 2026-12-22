@@ -2,7 +2,6 @@
 
 using Zan.Sdk.Jushuitan.Api.Product;
 using System;
-using Zan.Json;
 using Zan.Sdk.Jushuitan;
 
 namespace Zan.Sdk.Jushuitan.Api.CloudWarehouse;
@@ -11,12 +10,4 @@ public class QueryStockMovementLedgerResponse {
     public List<QueryStockMovementLedgerListItem> list;
     public QuerySkuOperationHistoryPage page;
     public JushuitanResponse Raw;
-
-    public static QueryStockMovementLedgerResponse Bind(JushuitanResponse raw) {
-        QueryStockMovementLedgerResponse result = (raw != null && raw.Data != null && raw.Data.IsObject())
-            ? Json.Deserialize<QueryStockMovementLedgerResponse>(raw.DataJson)
-            : new QueryStockMovementLedgerResponse();
-        result.Raw = raw;
-        return result;
-    }
 }
