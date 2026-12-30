@@ -76,7 +76,7 @@ public partial class JushuitanClient : IDisposable {
             this.transport.SetEndpoint("openapi.jushuitan.com", 443, true);
             return this;
         }
-        ExternalTarget target = ExternalTarget.Parse(gateway);
+        ExternalTarget? target = ExternalTarget.Parse(gateway);
         if (target == null || target.Path() != "/" || target.Query() != "") {
             throw new JushuitanException("client.invalidGateway", "聚水潭网关地址格式无效", 0, "");
         }
