@@ -5,6 +5,6 @@ using System;
 namespace Zan.Sdk.Jushuitan.Api.CloudWarehouse;
 
 public class QueryVirtualWarehouseInventoryDataItem {
-    public string sku_id;
-    public List<QueryVirtualWarehouseInventoryDataItemStocksItem> stocks;
+    public string sku_id = "";
+    public List<QueryVirtualWarehouseInventoryDataItemStocksItem> stocks = new List<QueryVirtualWarehouseInventoryDataItemStocksItem>();
 }

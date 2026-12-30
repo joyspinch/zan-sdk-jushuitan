@@ -3,7 +3,7 @@
 namespace Zan.Sdk.Jushuitan.Api.Inventory;
 
 public class QueryInventoryCountsDatasItemSnsItem {
-    public string sku_id;
-    public string sn;
+    public string sku_id = "";
+    public string sn = "";
     public double qty;
 }

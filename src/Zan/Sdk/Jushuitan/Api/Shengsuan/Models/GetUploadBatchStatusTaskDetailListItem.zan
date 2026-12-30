@@ -3,8 +3,8 @@
 namespace Zan.Sdk.Jushuitan.Api.Shengsuan;
 
 public class GetUploadBatchStatusTaskDetailListItem {
-    public string task_detail_id;
-    public string co_id;
-    public string status;
-    public string err_msg;
+    public string task_detail_id = "";
+    public string co_id = "";
+    public string status = "";
+    public string err_msg = "";
 }

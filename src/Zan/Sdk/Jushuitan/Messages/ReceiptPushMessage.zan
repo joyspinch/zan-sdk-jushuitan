@@ -4,9 +4,9 @@ namespace Zan.Sdk.Jushuitan.Messages;
 
 // 票聚消息（action_code = receipt_action，含蓝票与红票冲红字段）
 public class ReceiptPushMessage {
-    public string invoiceid;
-    public string type;
-    public string direct;
+    public string invoiceid = "";
+    public string type = "";
+    public string direct = "";
     public bool naturalperson;
     public bool jysstdywsdqy;
     public bool showbuyerbank;
@@ -16,18 +16,18 @@ public class ReceiptPushMessage {
     public bool checkbuyer;
     public bool showbuyerinfo;
     public long coid;
-    public string soid;
-    public ReceiptSeller seller;
-    public ReceiptBuyer buyer;
-    public string titletype;
+    public string soid = "";
+    public ReceiptSeller? seller;
+    public ReceiptBuyer? buyer;
+    public string titletype = "";
     public double amount;
     public double taxamount;
     public double totalamount;
-    public string comment;
-    public List<ReceiptDetailItem> details;
+    public string comment = "";
+    public List<ReceiptDetailItem> details = new List<ReceiptDetailItem>();
     // 红票推送专用字段
-    public string taxnumber;
-    public string relateinvoiceid;
-    public string relateinvoiceno;
-    public string reasoncode;
+    public string taxnumber = "";
+    public string relateinvoiceid = "";
+    public string relateinvoiceno = "";
+    public string reasoncode = "";
 }

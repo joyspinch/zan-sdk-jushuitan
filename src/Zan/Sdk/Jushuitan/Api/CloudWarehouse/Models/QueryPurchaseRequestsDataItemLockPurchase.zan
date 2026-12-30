@@ -4,15 +4,15 @@ namespace Zan.Sdk.Jushuitan.Api.CloudWarehouse;
 
 public class QueryPurchaseRequestsDataItemLockPurchase {
     public double lp_id;
-    public string type;
-    public string lwh_id;
-    public string lwh_name;
+    public string type = "";
+    public string lwh_id = "";
+    public string lwh_name = "";
     public double wms_co_id;
-    public string status;
-    public string remark;
-    public string creator_name;
-    public string modified;
-    public string modifier_name;
-    public string confirmed;
-    public string confirmer_name;
+    public string status = "";
+    public string remark = "";
+    public string creator_name = "";
+    public string modified = "";
+    public string modifier_name = "";
+    public string confirmed = "";
+    public string confirmer_name = "";
 }

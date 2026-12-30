@@ -3,12 +3,12 @@
 namespace Zan.Sdk.Jushuitan.Api.Inventory;
 
 public class QueryInventoryCountsDatasItemBatchsItem {
-    public string batch_no;
-    public string sku_id;
+    public string batch_no = "";
+    public string sku_id = "";
     public long qty;
-    public string product_date;
+    public string product_date = "";
     public long supplier_id;
-    public string supplier_name;
-    public string expiration_date;
-    public string ioi_id;
+    public string supplier_name = "";
+    public string expiration_date = "";
+    public string ioi_id = "";
 }

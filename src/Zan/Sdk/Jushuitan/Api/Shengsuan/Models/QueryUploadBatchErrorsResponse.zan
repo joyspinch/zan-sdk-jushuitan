@@ -6,9 +6,9 @@ using Zan.Sdk.Jushuitan;
 namespace Zan.Sdk.Jushuitan.Api.Shengsuan;
 
 public class QueryUploadBatchErrorsResponse {
-    public string task_id;
-    public string status;
-    public string err_msg;
-    public string error_url;
-    public JushuitanResponse Raw;
+    public string task_id = "";
+    public string status = "";
+    public string err_msg = "";
+    public string error_url = "";
+    public JushuitanResponse? Raw;
 }

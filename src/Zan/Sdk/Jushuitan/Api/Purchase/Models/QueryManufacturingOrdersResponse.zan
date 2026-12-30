@@ -11,9 +11,9 @@ public class QueryManufacturingOrdersResponse {
     public bool has_next;
     public long page_count;
     public long data_count;
-    public List<QueryManufacturingOrdersDatasItem> datas;
+    public List<QueryManufacturingOrdersDatasItem> datas = new List<QueryManufacturingOrdersDatasItem>();
     public long code;
     public bool issuccess;
-    public string msg;
-    public JushuitanResponse Raw;
+    public string msg = "";
+    public JushuitanResponse? Raw;
 }

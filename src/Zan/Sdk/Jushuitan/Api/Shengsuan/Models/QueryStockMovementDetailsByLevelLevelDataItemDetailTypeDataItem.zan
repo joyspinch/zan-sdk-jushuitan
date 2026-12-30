@@ -6,5 +6,5 @@ namespace Zan.Sdk.Jushuitan.Api.Shengsuan;
 
 public class QueryStockMovementDetailsByLevelLevelDataItemDetailTypeDataItem {
     public double every_serial_type;
-    public List<QueryStockMovementDetailsByLevelLevelDataItemDetailTypeDataItemInoutResultDetaiDataItem> inout_result_detai_data;
+    public List<QueryStockMovementDetailsByLevelLevelDataItemDetailTypeDataItemInoutResultDetaiDataItem> inout_result_detai_data = new List<QueryStockMovementDetailsByLevelLevelDataItemDetailTypeDataItemInoutResultDetaiDataItem>();
 }

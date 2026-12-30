@@ -6,8 +6,8 @@ using Zan.Sdk.Jushuitan;
 namespace Zan.Sdk.Jushuitan.Api.Shengsuan;
 
 public class QueryProfitStatementItemsResponse {
-    public string trance_id;
+    public string trance_id = "";
     public bool has_next;
-    public List<QueryProfitStatementItemsDatasItem> datas;
-    public JushuitanResponse Raw;
+    public List<QueryProfitStatementItemsDatasItem> datas = new List<QueryProfitStatementItemsDatasItem>();
+    public JushuitanResponse? Raw;
 }

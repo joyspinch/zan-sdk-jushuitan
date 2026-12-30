@@ -3,6 +3,6 @@
 namespace Zan.Sdk.Jushuitan.Api.Wms;
 
 public class QueryRecommendedSkuBinsByPackNumberDataItem {
-    public string sku_id;
-    public string bin;
+    public string sku_id = "";
+    public string bin = "";
 }

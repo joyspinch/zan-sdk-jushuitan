@@ -6,7 +6,7 @@ using Zan.Sdk.Jushuitan;
 namespace Zan.Sdk.Jushuitan.Api.Wms;
 
 public class QueryRecommendedSkuBinsResponse {
-    public string sku_id;
-    public string bin;
-    public JushuitanResponse Raw;
+    public string sku_id = "";
+    public string bin = "";
+    public JushuitanResponse? Raw;
 }

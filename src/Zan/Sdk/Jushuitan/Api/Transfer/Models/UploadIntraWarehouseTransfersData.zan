@@ -4,5 +4,5 @@ namespace Zan.Sdk.Jushuitan.Api.Transfer;
 
 public class UploadIntraWarehouseTransfersData {
     public long io_id;
-    public string so_id;
+    public string so_id = "";
 }

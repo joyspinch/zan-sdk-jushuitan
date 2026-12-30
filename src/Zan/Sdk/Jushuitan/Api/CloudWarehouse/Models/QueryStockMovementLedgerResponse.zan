@@ -7,7 +7,7 @@ using Zan.Sdk.Jushuitan;
 namespace Zan.Sdk.Jushuitan.Api.CloudWarehouse;
 
 public class QueryStockMovementLedgerResponse {
-    public List<QueryStockMovementLedgerListItem> list;
-    public QuerySkuOperationHistoryPage page;
-    public JushuitanResponse Raw;
+    public List<QueryStockMovementLedgerListItem> list = new List<QueryStockMovementLedgerListItem>();
+    public QuerySkuOperationHistoryPage? page;
+    public JushuitanResponse? Raw;
 }

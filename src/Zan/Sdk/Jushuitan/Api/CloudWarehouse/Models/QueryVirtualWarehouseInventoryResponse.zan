@@ -10,6 +10,6 @@ public class QueryVirtualWarehouseInventoryResponse {
     public double page_size;
     public double data_count;
     public bool has_next;
-    public List<QueryVirtualWarehouseInventoryDataItem> data;
-    public JushuitanResponse Raw;
+    public List<QueryVirtualWarehouseInventoryDataItem> data = new List<QueryVirtualWarehouseInventoryDataItem>();
+    public JushuitanResponse? Raw;
 }

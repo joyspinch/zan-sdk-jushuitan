@@ -3,7 +3,7 @@
 namespace Zan.Sdk.Jushuitan.Api.Transfer;
 
 public class UploadInterWarehouseTransfersDatasItem {
-    public string so_id;
-    public string io_id;
-    public string allocateIn_io_id;
+    public string so_id = "";
+    public string io_id = "";
+    public string allocateIn_io_id = "";
 }

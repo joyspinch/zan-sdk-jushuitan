@@ -6,7 +6,7 @@ using Zan.Sdk.Jushuitan;
 namespace Zan.Sdk.Jushuitan.Api.Product;
 
 public class QuerySkuSuppliersResponse {
-    public QuerySkuSuppliersPage page;
-    public List<QuerySkuSuppliersListItem> list;
-    public JushuitanResponse Raw;
+    public QuerySkuSuppliersPage? page;
+    public List<QuerySkuSuppliersListItem> list = new List<QuerySkuSuppliersListItem>();
+    public JushuitanResponse? Raw;
 }

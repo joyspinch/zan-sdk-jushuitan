@@ -6,13 +6,13 @@ using Zan.Sdk.Jushuitan;
 namespace Zan.Sdk.Jushuitan.Api.Shengsuan;
 
 public class GetUploadBatchStatusResponse {
-    public string task_id;
-    public string name;
+    public string task_id = "";
+    public string name = "";
     public long co_id;
-    public string upload_start_time;
-    public string upload_end_time;
-    public string status;
-    public string err_msg;
-    public List<GetUploadBatchStatusTaskDetailListItem> task_detail_list;
-    public JushuitanResponse Raw;
+    public string upload_start_time = "";
+    public string upload_end_time = "";
+    public string status = "";
+    public string err_msg = "";
+    public List<GetUploadBatchStatusTaskDetailListItem> task_detail_list = new List<GetUploadBatchStatusTaskDetailListItem>();
+    public JushuitanResponse? Raw;
 }

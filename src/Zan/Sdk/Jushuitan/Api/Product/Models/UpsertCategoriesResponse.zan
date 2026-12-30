@@ -8,5 +8,5 @@ namespace Zan.Sdk.Jushuitan.Api.Product;
 public class UpsertCategoriesResponse {
     public double c_id;
     public double parent_c_id;
-    public JushuitanResponse Raw;
+    public JushuitanResponse? Raw;
 }

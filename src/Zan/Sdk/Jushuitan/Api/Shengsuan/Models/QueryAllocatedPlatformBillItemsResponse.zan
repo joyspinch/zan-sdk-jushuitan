@@ -6,11 +6,11 @@ using Zan.Sdk.Jushuitan;
 namespace Zan.Sdk.Jushuitan.Api.Shengsuan;
 
 public class QueryAllocatedPlatformBillItemsResponse {
-    public string trance_id;
-    public string message;
-    public string cursor;
-    public string page_size;
+    public string trance_id = "";
+    public string message = "";
+    public string cursor = "";
+    public string page_size = "";
     public bool has_next;
-    public List<QueryAllocatedPlatformBillItemsDatasItem> datas;
-    public JushuitanResponse Raw;
+    public List<QueryAllocatedPlatformBillItemsDatasItem> datas = new List<QueryAllocatedPlatformBillItemsDatasItem>();
+    public JushuitanResponse? Raw;
 }

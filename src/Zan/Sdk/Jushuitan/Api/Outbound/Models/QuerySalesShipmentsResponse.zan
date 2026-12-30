@@ -12,6 +12,6 @@ public class QuerySalesShipmentsResponse {
     public long page_count;
     public bool has_next;
     public long max_ts;
-    public List<QuerySalesShipmentsDatasItem> datas;
-    public JushuitanResponse Raw;
+    public List<QuerySalesShipmentsDatasItem> datas = new List<QuerySalesShipmentsDatasItem>();
+    public JushuitanResponse? Raw;
 }

@@ -3,5 +3,5 @@
 namespace Zan.Sdk.Jushuitan.Api.Shengsuan;
 
 public class QueryStockMovementDetailsDataItemSnsItem {
-    public string sn;
+    public string sn = "";
 }

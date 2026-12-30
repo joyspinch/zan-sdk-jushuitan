@@ -6,9 +6,9 @@ using Zan.Json;
 namespace Zan.Sdk.Jushuitan.Api.WorkOrder;
 
 public class QueryWorkOrderTypesDataItem {
-    public string id;
-    public string name;
-    public string description;
-    public JsonValue sub_category;
-    public List<QueryWorkOrderTypesDataItemBusinessFieldListItem> business_field_list;
+    public string id = "";
+    public string name = "";
+    public string description = "";
+    public JsonValue? sub_category;
+    public List<QueryWorkOrderTypesDataItemBusinessFieldListItem> business_field_list = new List<QueryWorkOrderTypesDataItemBusinessFieldListItem>();
 }

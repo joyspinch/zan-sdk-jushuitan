@@ -6,9 +6,9 @@ using Zan.Sdk.Jushuitan;
 namespace Zan.Sdk.Jushuitan.Api.Shengsuan;
 
 public class QueryRawPlatformBillsResponse {
-    public string trance_id;
+    public string trance_id = "";
     public double cursor;
     public bool has_next;
-    public List<QueryRawPlatformBillsDataItem> data;
-    public JushuitanResponse Raw;
+    public List<QueryRawPlatformBillsDataItem> data = new List<QueryRawPlatformBillsDataItem>();
+    public JushuitanResponse? Raw;
 }

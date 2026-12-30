@@ -4,5 +4,5 @@ namespace Zan.Sdk.Jushuitan.Api.Order;
 
 public class MarkOrdersAsExceptionsMessageItem {
     public double id;
-    public string msg;
+    public string msg = "";
 }

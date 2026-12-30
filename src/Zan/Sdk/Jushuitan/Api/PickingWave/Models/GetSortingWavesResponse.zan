@@ -10,9 +10,9 @@ public class GetSortingWavesResponse {
     public long order_count;
     public long sku_count;
     public long sku_qty;
-    public string status;
-    public string created;
-    public string remark;
-    public List<GetSortingWavesInoutsItem> Inouts;
-    public JushuitanResponse Raw;
+    public string status = "";
+    public string created = "";
+    public string remark = "";
+    public List<GetSortingWavesInoutsItem> Inouts = new List<GetSortingWavesInoutsItem>();
+    public JushuitanResponse? Raw;
 }

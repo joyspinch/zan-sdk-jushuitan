@@ -5,10 +5,10 @@ using System;
 namespace Zan.Sdk.Jushuitan.Api.Product;
 
 public class QuerySkuBomList {
-    public string sku_id;
-    public string i_id;
-    public List<QuerySkuBomListBomsItem> boms;
-    public string modifier_name;
-    public string modified;
-    public List<QuerySkuBomListBomMinorsItem> bom_minors;
+    public string sku_id = "";
+    public string i_id = "";
+    public List<QuerySkuBomListBomsItem> boms = new List<QuerySkuBomListBomsItem>();
+    public string modifier_name = "";
+    public string modified = "";
+    public List<QuerySkuBomListBomMinorsItem> bom_minors = new List<QuerySkuBomListBomMinorsItem>();
 }

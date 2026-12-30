@@ -5,19 +5,19 @@ namespace Zan.Sdk.Jushuitan.Messages;
 // 售后消息（action_code = trade_after_sale）
 public class AfterSalePushMessage {
     public long asId;
-    public string soId;
-    public string created;
+    public string soId = "";
+    public string created = "";
     public long coId;
-    public string remark;
+    public string remark = "";
     public long oId;
-    public string type;
-    public string outerAsId;
-    public string shopStatus;
-    public string goodStatus;
-    public string modified;
+    public string type = "";
+    public string outerAsId = "";
+    public string shopStatus = "";
+    public string goodStatus = "";
+    public string modified = "";
     public long shopId;
-    public string asDate;
+    public string asDate = "";
     public long wmsCoId;
     public int action;
-    public List<AfterSalePushItem> items;
+    public List<AfterSalePushItem> items = new List<AfterSalePushItem>();
 }

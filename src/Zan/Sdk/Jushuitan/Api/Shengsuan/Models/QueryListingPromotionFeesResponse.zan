@@ -6,9 +6,9 @@ using Zan.Sdk.Jushuitan;
 namespace Zan.Sdk.Jushuitan.Api.Shengsuan;
 
 public class QueryListingPromotionFeesResponse {
-    public string trance_id;
+    public string trance_id = "";
     public double cursor;
     public bool has_next;
-    public List<QueryListingPromotionFeesDataItem> data;
-    public JushuitanResponse Raw;
+    public List<QueryListingPromotionFeesDataItem> data = new List<QueryListingPromotionFeesDataItem>();
+    public JushuitanResponse? Raw;
 }

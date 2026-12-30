@@ -9,6 +9,6 @@ public class QueryInventoryResponse {
     public long page_size;
     public long page_index;
     public bool has_next;
-    public List<QueryInventoryInventorysItem> inventorys;
-    public JushuitanResponse Raw;
+    public List<QueryInventoryInventorysItem> inventorys = new List<QueryInventoryInventorysItem>();
+    public JushuitanResponse? Raw;
 }

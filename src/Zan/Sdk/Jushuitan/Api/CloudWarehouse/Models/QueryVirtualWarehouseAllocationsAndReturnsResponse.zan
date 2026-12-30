@@ -7,7 +7,7 @@ using Zan.Sdk.Jushuitan;
 namespace Zan.Sdk.Jushuitan.Api.CloudWarehouse;
 
 public class QueryVirtualWarehouseAllocationsAndReturnsResponse {
-    public QuerySkuOperationHistoryPage page;
-    public List<QueryVirtualWarehouseAllocationsAndReturnsListItem> list;
-    public JushuitanResponse Raw;
+    public QuerySkuOperationHistoryPage? page;
+    public List<QueryVirtualWarehouseAllocationsAndReturnsListItem> list = new List<QueryVirtualWarehouseAllocationsAndReturnsListItem>();
+    public JushuitanResponse? Raw;
 }

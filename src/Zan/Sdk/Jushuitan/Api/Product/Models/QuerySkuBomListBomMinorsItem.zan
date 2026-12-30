@@ -4,8 +4,8 @@ namespace Zan.Sdk.Jushuitan.Api.Product;
 
 public class QuerySkuBomListBomMinorsItem {
     public double sku_id;
-    public string outer_sku_id;
-    public string name;
-    public string properties_value;
+    public string outer_sku_id = "";
+    public string name = "";
+    public string properties_value = "";
     public double qty;
 }

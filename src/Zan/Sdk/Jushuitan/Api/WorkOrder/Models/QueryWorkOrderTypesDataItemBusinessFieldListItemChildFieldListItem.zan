@@ -5,8 +5,8 @@ using Zan.Json;
 namespace Zan.Sdk.Jushuitan.Api.WorkOrder;
 
 public class QueryWorkOrderTypesDataItemBusinessFieldListItemChildFieldListItem {
-    public string field_id;
-    public string label;
-    public string type;
-    public JsonValue child_field_list;
+    public string field_id = "";
+    public string label = "";
+    public string type = "";
+    public JsonValue? child_field_list;
 }

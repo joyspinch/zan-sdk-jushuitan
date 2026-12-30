@@ -6,8 +6,8 @@ using Zan.Sdk.Jushuitan;
 namespace Zan.Sdk.Jushuitan.Api.CloudWarehouse;
 
 public class UpsertVirtualWarehousePurchaseRequestsResponse {
-    public string lp_id;
+    public string lp_id = "";
     public bool is_success;
-    public string msg;
-    public JushuitanResponse Raw;
+    public string msg = "";
+    public JushuitanResponse? Raw;
 }

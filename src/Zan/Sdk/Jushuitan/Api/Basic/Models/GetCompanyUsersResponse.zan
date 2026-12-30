@@ -6,10 +6,10 @@ using Zan.Sdk.Jushuitan;
 namespace Zan.Sdk.Jushuitan.Api.Basic;
 
 public class GetCompanyUsersResponse {
-    public string current_page;
-    public string page_size;
-    public string count;
-    public string pages;
-    public List<GetCompanyUsersDatasItem> datas;
-    public JushuitanResponse Raw;
+    public string current_page = "";
+    public string page_size = "";
+    public string count = "";
+    public string pages = "";
+    public List<GetCompanyUsersDatasItem> datas = new List<GetCompanyUsersDatasItem>();
+    public JushuitanResponse? Raw;
 }

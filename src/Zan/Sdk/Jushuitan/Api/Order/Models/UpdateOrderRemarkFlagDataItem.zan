@@ -3,8 +3,8 @@
 namespace Zan.Sdk.Jushuitan.Api.Order;
 
 public class UpdateOrderRemarkFlagDataItem {
-    public string order_id;
-    public string flag;
-    public string message;
-    public string exception;
+    public string order_id = "";
+    public string flag = "";
+    public string message = "";
+    public string exception = "";
 }

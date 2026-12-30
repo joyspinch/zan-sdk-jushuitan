@@ -13,7 +13,7 @@ public class QueryStockMovementDetailsByLevelResponse {
     public double page_count;
     public bool has_next;
     public bool issuccess;
-    public JsonValue msg;
-    public List<QueryStockMovementDetailsByLevelLevelDataItem> level_data;
-    public JushuitanResponse Raw;
+    public JsonValue? msg;
+    public List<QueryStockMovementDetailsByLevelLevelDataItem> level_data = new List<QueryStockMovementDetailsByLevelLevelDataItem>();
+    public JushuitanResponse? Raw;
 }

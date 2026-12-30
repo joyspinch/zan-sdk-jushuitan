@@ -9,14 +9,14 @@ namespace Zan.Sdk.Jushuitan.Api.Wms;
 public class AddShippingPackResponse {
     public double io_id;
     public double o_id;
-    public string lc_l_id;
-    public string logistics_company;
+    public string lc_l_id = "";
+    public string logistics_company = "";
     public double inout_qty;
     public double shop_id;
-    public JsonValue shop_buyer_id;
+    public JsonValue? shop_buyer_id;
     public double total_packed_qty;
-    public List<string> pack_ids;
+    public List<string> pack_ids = new List<string>();
     public double co_id;
-    public string error;
-    public JushuitanResponse Raw;
+    public string error = "";
+    public JushuitanResponse? Raw;
 }

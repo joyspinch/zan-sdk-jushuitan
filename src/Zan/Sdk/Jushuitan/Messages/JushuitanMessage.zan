@@ -7,20 +7,20 @@ namespace Zan.Sdk.Jushuitan.Messages;
 
 // 已通过新版消息回调验签的报文（直接从已解析的 Payload Tape 槽位零重解析绑定业务模型）。
 public class JushuitanMessage {
-    public string AppKey;
-    public string ActionCode;
-    public string Timestamp;
-    public string Version;
+    public string? AppKey;
+    public string? ActionCode;
+    public string? Timestamp;
+    public string? Version;
     public string Charset;
     public JsonValue Payload;
-    public string RawPayloadJson;
+    public string? RawPayloadJson;
 
     public bool IsSubscriptionCheck {
         get { return this.ActionCode == JushuitanMessageCallback.SubscriptionCheck; }
     }
 
-    internal JushuitanMessage(string appKey, string actionCode, string timestamp, string version,
-                              string charset, JsonValue payload, string rawPayloadJson) {
+    internal JushuitanMessage(string? appKey, string? actionCode, string? timestamp, string? version,
+                              string charset, JsonValue payload, string? rawPayloadJson) {
         this.AppKey = appKey;
         this.ActionCode = actionCode;
         this.Timestamp = timestamp;

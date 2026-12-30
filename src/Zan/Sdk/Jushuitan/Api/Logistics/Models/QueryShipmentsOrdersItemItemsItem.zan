@@ -3,11 +3,11 @@
 namespace Zan.Sdk.Jushuitan.Api.Logistics;
 
 public class QueryShipmentsOrdersItemItemsItem {
-    public string sku_id;
+    public string sku_id = "";
     public long qty;
-    public string outer_oi_id;
-    public string raw_so_id;
-    public string o_id;
-    public string refund_status;
-    public string sku_type;
+    public string outer_oi_id = "";
+    public string raw_so_id = "";
+    public string o_id = "";
+    public string refund_status = "";
+    public string sku_type = "";
 }

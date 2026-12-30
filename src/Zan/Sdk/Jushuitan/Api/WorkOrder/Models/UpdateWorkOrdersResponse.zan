@@ -7,8 +7,8 @@ using Zan.Sdk.Jushuitan;
 namespace Zan.Sdk.Jushuitan.Api.WorkOrder;
 
 public class UpdateWorkOrdersResponse {
-    public JsonValue data;
-    public JsonValue page;
+    public JsonValue? data;
+    public JsonValue? page;
     public double now;
-    public JushuitanResponse Raw;
+    public JushuitanResponse? Raw;
 }

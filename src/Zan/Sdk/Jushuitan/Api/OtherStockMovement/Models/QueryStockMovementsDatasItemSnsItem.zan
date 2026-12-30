@@ -3,6 +3,6 @@
 namespace Zan.Sdk.Jushuitan.Api.OtherStockMovement;
 
 public class QueryStockMovementsDatasItemSnsItem {
-    public string sku_id;
-    public string sn;
+    public string sku_id = "";
+    public string sn = "";
 }

@@ -4,5 +4,5 @@ namespace Zan.Sdk.Jushuitan.Api.CloudWarehouse;
 
 public class QueryVirtualWarehousesDataItemBindWmsItem {
     public double wms_co_id;
-    public string wms_name;
+    public string wms_name = "";
 }

@@ -6,9 +6,9 @@ using Zan.Sdk.Jushuitan;
 namespace Zan.Sdk.Jushuitan.Api.AfterSales;
 
 public class SetAfterSalesLabelsResponse {
-    public List<SetAfterSalesLabelsSuccessItem> success;
-    public List<SetAfterSalesLabelsFailItem> fail;
+    public List<SetAfterSalesLabelsSuccessItem> success = new List<SetAfterSalesLabelsSuccessItem>();
+    public List<SetAfterSalesLabelsFailItem> fail = new List<SetAfterSalesLabelsFailItem>();
     public double success_count;
     public double fail_count;
-    public JushuitanResponse Raw;
+    public JushuitanResponse? Raw;
 }

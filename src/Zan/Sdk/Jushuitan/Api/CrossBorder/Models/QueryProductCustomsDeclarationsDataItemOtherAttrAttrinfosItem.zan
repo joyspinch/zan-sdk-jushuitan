@@ -6,8 +6,8 @@ using Zan.Json;
 namespace Zan.Sdk.Jushuitan.Api.CrossBorder;
 
 public class QueryProductCustomsDeclarationsDataItemOtherAttrAttrinfosItem {
-    public string name;
-    public string code;
-    public List<JsonValue> childrens;
-    public string ischecked;
+    public string name = "";
+    public string code = "";
+    public List<JsonValue> childrens = new List<JsonValue>();
+    public string ischecked = "";
 }

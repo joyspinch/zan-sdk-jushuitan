@@ -10,5 +10,5 @@ public class UpdateStockMovementSummaryPushStatusResponse {
     public double page_size;
     public double count;
     public double index;
-    public JushuitanResponse Raw;
+    public JushuitanResponse? Raw;
 }

@@ -5,7 +5,7 @@ namespace Zan.Sdk.Jushuitan;
 // 聚水潭单字段/顶层数组响应统一泛型信封（直读 JsonDoc Tape 槽位零重序列化绑定）。
 public class JushuitanResult<T> {
     public T Data;
-    public JushuitanResponse Raw;
+    public JushuitanResponse? Raw;
 
     public static JushuitanResult<T> BindKey(JushuitanResponse raw, string key, T fallback) {
         JushuitanResult<T> res = new JushuitanResult<T>();

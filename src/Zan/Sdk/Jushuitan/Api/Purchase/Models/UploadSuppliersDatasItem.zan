@@ -5,7 +5,7 @@ namespace Zan.Sdk.Jushuitan.Api.Purchase;
 public class UploadSuppliersDatasItem {
     public long id;
     public bool issuccess;
-    public string msg;
-    public string name;
-    public string supplier_code;
+    public string msg = "";
+    public string name = "";
+    public string supplier_code = "";
 }

@@ -7,6 +7,6 @@ namespace Zan.Sdk.Jushuitan.Api.Purchase;
 
 public class EditPurchaseOrdersResponse {
     public bool success;
-    public string message;
-    public JushuitanResponse Raw;
+    public string message = "";
+    public JushuitanResponse? Raw;
 }

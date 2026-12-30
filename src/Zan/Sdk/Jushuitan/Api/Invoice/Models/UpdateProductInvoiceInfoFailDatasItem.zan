@@ -3,7 +3,7 @@
 namespace Zan.Sdk.Jushuitan.Api.Invoice;
 
 public class UpdateProductInvoiceInfoFailDatasItem {
-    public string sku_id;
-    public string error_type;
-    public string error_message;
+    public string sku_id = "";
+    public string error_type = "";
+    public string error_message = "";
 }

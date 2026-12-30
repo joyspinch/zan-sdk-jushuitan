@@ -8,6 +8,6 @@ namespace Zan.Sdk.Jushuitan.Api.Wms;
 public class CreateQuickSaleLabelsResponse {
     public double status;
     public double sku_sn_num;
-    public string messages;
-    public JushuitanResponse Raw;
+    public string messages = "";
+    public JushuitanResponse? Raw;
 }

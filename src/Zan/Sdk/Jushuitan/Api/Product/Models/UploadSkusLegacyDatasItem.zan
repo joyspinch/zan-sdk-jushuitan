@@ -3,7 +3,7 @@
 namespace Zan.Sdk.Jushuitan.Api.Product;
 
 public class UploadSkusLegacyDatasItem {
-    public string is_success;
-    public string sku_id;
-    public string msg;
+    public string is_success = "";
+    public string sku_id = "";
+    public string msg = "";
 }

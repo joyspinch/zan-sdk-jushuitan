@@ -5,8 +5,8 @@ using Zan.Sdk.Jushuitan;
 namespace Zan.Sdk.Jushuitan.Api.Wms;
 
 public class ForceApproveOutOfStockSingleItemOrdersForShippingResponse {
-    public string success;
-    public string message;
-    public ForceApproveOutOfStockSingleItemOrdersForShippingSkuData sku_data;
-    public JushuitanResponse Raw;
+    public string success = "";
+    public string message = "";
+    public ForceApproveOutOfStockSingleItemOrdersForShippingSkuData? sku_data;
+    public JushuitanResponse? Raw;
 }

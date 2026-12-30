@@ -6,9 +6,9 @@ using Zan.Sdk.Jushuitan;
 namespace Zan.Sdk.Jushuitan.Api.Purchase;
 
 public class ChangePurchaseOrderStatusResponse {
-    public string code;
-    public string issuccess;
-    public string msg;
-    public List<ChangePurchaseOrderStatusResultItem> result;
-    public JushuitanResponse Raw;
+    public string code = "";
+    public string issuccess = "";
+    public string msg = "";
+    public List<ChangePurchaseOrderStatusResultItem> result = new List<ChangePurchaseOrderStatusResultItem>();
+    public JushuitanResponse? Raw;
 }

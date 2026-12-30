@@ -13,13 +13,13 @@ public class InventoryPushMessage {
     public double inQty;
     public double defectiveQty;
     public double qty;
-    public string name;
-    public string modified;
+    public string name = "";
+    public string modified = "";
     public double orderLock;
     public double maxQty;
-    public string skuId;
+    public string skuId = "";
     public double virtualQty;
     public long coid;
-    public string iId;
+    public string iId = "";
     public long wmscoid;
 }

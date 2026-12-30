@@ -3,10 +3,10 @@
 namespace Zan.Sdk.Jushuitan.Api.Purchase;
 
 public class QueryManufacturingOrdersDatasItemRawsItem {
-    public string pic;
-    public string sku_id;
-    public string name;
-    public string properties_value;
+    public string pic = "";
+    public string sku_id = "";
+    public string name = "";
+    public string properties_value = "";
     public long qty;
-    public string remark;
+    public string remark = "";
 }

@@ -6,6 +6,6 @@ public class QueryPayablesDatasItemFreeItemsItem {
     public double pay_id;
     public double pinv_id;
     public double amount;
-    public string remark;
-    public string seller;
+    public string remark = "";
+    public string seller = "";
 }

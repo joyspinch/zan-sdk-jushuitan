@@ -3,11 +3,11 @@
 namespace Zan.Sdk.Jushuitan.Api.Basic;
 
 public class QueryWarehousesDatasItem {
-    public string name;
+    public string name = "";
     public long co_id;
     public long wms_co_id;
     public bool is_main;
-    public string status;
-    public string remark1;
-    public string remark2;
+    public string status = "";
+    public string remark1 = "";
+    public string remark2 = "";
 }

@@ -6,8 +6,8 @@ using Zan.Sdk.Jushuitan;
 namespace Zan.Sdk.Jushuitan.Api.Product;
 
 public class SaveSkuSuppliersResponse {
-    public string code;
-    public string msg;
-    public string request_id;
-    public JushuitanResponse Raw;
+    public string code = "";
+    public string msg = "";
+    public string request_id = "";
+    public JushuitanResponse? Raw;
 }

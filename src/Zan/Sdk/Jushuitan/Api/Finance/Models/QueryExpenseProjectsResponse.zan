@@ -13,7 +13,7 @@ public class QueryExpenseProjectsResponse {
     public double pages;
     public double code;
     public bool is_success;
-    public string msg;
-    public List<QueryExpenseProjectsDatasItem> datas;
-    public JushuitanResponse Raw;
+    public string msg = "";
+    public List<QueryExpenseProjectsDatasItem> datas = new List<QueryExpenseProjectsDatasItem>();
+    public JushuitanResponse? Raw;
 }

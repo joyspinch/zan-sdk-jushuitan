@@ -17,7 +17,7 @@ public partial class JushuitanClient : IDisposable {
     private string appKey;
     private string appSecret;
     private string accessToken;
-    private ExternalTarget gatewayOverride;
+    private ExternalTarget? gatewayOverride;
     private SdkTransport transport;
 
     public JushuitanClient(string appKey, string appSecret)
@@ -67,7 +67,7 @@ public partial class JushuitanClient : IDisposable {
     public JushuitanClient WithAccessToken(string token) {
         JushuitanClient.RequireValue(token, "access_token");
         return new JushuitanClient(
-            this.appKey, this.appSecret, token, this.gatewayOverride, this.transport.ForkSession());
+            this.appKey, this.appSecret, token, this.gatewayOverride!, this.transport.ForkSession());
     }
 
     public JushuitanClient Server(string gateway) {
@@ -205,7 +205,7 @@ public partial class JushuitanClient : IDisposable {
         if (!JushuitanClient.IsSafePath(path)) {
             throw new JushuitanException("client.invalidEndpoint", "聚水潭请求路径格式无效", 0, "");
         }
-        ExternalTarget target = this.gatewayOverride != null ? this.gatewayOverride : ExternalTarget.Parse(gateway);
+        ExternalTarget? target = this.gatewayOverride != null ? this.gatewayOverride : ExternalTarget.Parse(gateway);
         if (target == null || target.Path() != "/" || target.Query() != ""
             || ExternalTarget.Parse(target.Canonical() + path.Substring(1)) == null) {
             throw new JushuitanException("client.invalidGateway", "聚水潭网关地址格式无效", 0, "");

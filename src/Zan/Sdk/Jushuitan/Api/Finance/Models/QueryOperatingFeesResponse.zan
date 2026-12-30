@@ -13,7 +13,7 @@ public class QueryOperatingFeesResponse {
     public double pages;
     public double code;
     public bool is_success;
-    public string msg;
-    public List<QueryOperatingFeesDatasItem> datas;
-    public JushuitanResponse Raw;
+    public string msg = "";
+    public List<QueryOperatingFeesDatasItem> datas = new List<QueryOperatingFeesDatasItem>();
+    public JushuitanResponse? Raw;
 }

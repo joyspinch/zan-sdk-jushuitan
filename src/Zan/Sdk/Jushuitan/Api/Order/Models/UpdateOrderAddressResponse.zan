@@ -9,6 +9,6 @@ public class UpdateOrderAddressResponse {
     public bool data;
     public double code;
     public bool issuccess;
-    public string msg;
-    public JushuitanResponse Raw;
+    public string msg = "";
+    public JushuitanResponse? Raw;
 }

@@ -7,6 +7,6 @@ namespace Zan.Sdk.Jushuitan.Api.Basic;
 
 public class QueryMySuppliersResponse {
     public double total;
-    public List<QueryMySuppliersSupplierVosItem> supplier_vos;
-    public JushuitanResponse Raw;
+    public List<QueryMySuppliersSupplierVosItem> supplier_vos = new List<QueryMySuppliersSupplierVosItem>();
+    public JushuitanResponse? Raw;
 }

@@ -5,7 +5,7 @@ public class JushuitanAckResponse {
     public string code = "";
     public string issuccess = "";
     public string msg = "";
-    public JushuitanResponse Raw;
+    public JushuitanResponse? Raw;
 
     public static JushuitanAckResponse Bind(JushuitanResponse raw) {
         return raw != null ? raw.Bind<JushuitanAckResponse>() : new JushuitanAckResponse();

@@ -8,10 +8,10 @@ public class GetSortingWavesInoutsItem {
     public long io_id;
     public long o_id;
     public long idx;
-    public string l_international_id;
-    public string l_id;
-    public string lc_id;
-    public string logistics_company;
-    public string status;
-    public List<GetSortingWavesInoutsItemItemsItem> items;
+    public string l_international_id = "";
+    public string l_id = "";
+    public string lc_id = "";
+    public string logistics_company = "";
+    public string status = "";
+    public List<GetSortingWavesInoutsItemItemsItem> items = new List<GetSortingWavesInoutsItemItemsItem>();
 }

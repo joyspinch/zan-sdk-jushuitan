@@ -8,7 +8,7 @@ namespace Zan.Sdk.Jushuitan.Api.CrossBorder;
 
 public class PushSkuMappings1688Response {
     public double code;
-    public string msg;
-    public JsonValue data;
-    public JushuitanResponse Raw;
+    public string msg = "";
+    public JsonValue? data;
+    public JushuitanResponse? Raw;
 }

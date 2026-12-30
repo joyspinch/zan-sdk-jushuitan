@@ -6,8 +6,8 @@ namespace Zan.Sdk.Jushuitan.Api.CloudWarehouse;
 
 public class QueryVirtualWarehousesDataItem {
     public long lwh_id;
-    public string name;
-    public string mnemonic;
-    public string flag;
-    public List<QueryVirtualWarehousesDataItemBindWmsItem> bind_wms;
+    public string name = "";
+    public string mnemonic = "";
+    public string flag = "";
+    public List<QueryVirtualWarehousesDataItemBindWmsItem> bind_wms = new List<QueryVirtualWarehousesDataItemBindWmsItem>();
 }

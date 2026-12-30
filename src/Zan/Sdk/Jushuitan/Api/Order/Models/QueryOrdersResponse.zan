@@ -11,6 +11,6 @@ public class QueryOrdersResponse {
     public long data_count;
     public long page_count;
     public bool has_next;
-    public List<QueryOrdersOrdersItem> orders;
-    public JushuitanResponse Raw;
+    public List<QueryOrdersOrdersItem> orders = new List<QueryOrdersOrdersItem>();
+    public JushuitanResponse? Raw;
 }

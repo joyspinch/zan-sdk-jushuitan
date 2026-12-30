@@ -7,7 +7,7 @@ namespace Zan.Sdk.Jushuitan.Api.CloudWarehouse;
 
 public class CreateVirtualWarehouseTransfersResponse {
     public long io_id;
-    public string msg;
+    public string msg = "";
     public long code;
-    public JushuitanResponse Raw;
+    public JushuitanResponse? Raw;
 }

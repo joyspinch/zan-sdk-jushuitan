@@ -5,9 +5,9 @@ using System;
 namespace Zan.Sdk.Jushuitan.Api.CrossBorder;
 
 public class QueryEnabledLogisticsChannelsDataItemOpenChannelsItem {
-    public string channel_name;
-    public string channel_code;
-    public string shorter_name;
-    public string sorting_code;
-    public List<QueryEnabledLogisticsChannelsDataItemOpenChannelsItemChannelMappingsItem> channel_mappings;
+    public string channel_name = "";
+    public string channel_code = "";
+    public string shorter_name = "";
+    public string sorting_code = "";
+    public List<QueryEnabledLogisticsChannelsDataItemOpenChannelsItemChannelMappingsItem> channel_mappings = new List<QueryEnabledLogisticsChannelsDataItemOpenChannelsItemChannelMappingsItem>();
 }

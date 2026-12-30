@@ -3,6 +3,6 @@
 namespace Zan.Sdk.Jushuitan.Api.Product;
 
 public class BatchUploadSkusDataItem {
-    public string sku_id;
-    public string message;
+    public string sku_id = "";
+    public string message = "";
 }

@@ -3,10 +3,10 @@
 namespace Zan.Sdk.Jushuitan.Api.Product;
 
 public class QueryHistoricalCostPricesListItem {
-    public string sku_id;
+    public string sku_id = "";
     public double cost_price;
-    public string end_date;
+    public string end_date = "";
     public double wms_co_id;
-    public string modified;
-    public string created;
+    public string modified = "";
+    public string created = "";
 }

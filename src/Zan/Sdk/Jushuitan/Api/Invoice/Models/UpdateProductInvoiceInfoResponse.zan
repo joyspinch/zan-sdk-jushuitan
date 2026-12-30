@@ -7,11 +7,11 @@ namespace Zan.Sdk.Jushuitan.Api.Invoice;
 
 public class UpdateProductInvoiceInfoResponse {
     public bool is_new_add_invoice_type;
-    public string error_message;
+    public string error_message = "";
     public bool finish;
     public double success_count;
     public double fail_count;
     public double skip_count;
-    public List<UpdateProductInvoiceInfoFailDatasItem> fail_datas;
-    public JushuitanResponse Raw;
+    public List<UpdateProductInvoiceInfoFailDatasItem> fail_datas = new List<UpdateProductInvoiceInfoFailDatasItem>();
+    public JushuitanResponse? Raw;
 }

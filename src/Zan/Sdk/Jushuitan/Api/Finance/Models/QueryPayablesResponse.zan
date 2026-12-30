@@ -11,6 +11,6 @@ public class QueryPayablesResponse {
     public bool has_next;
     public double count;
     public double pages;
-    public List<QueryPayablesDatasItem> datas;
-    public JushuitanResponse Raw;
+    public List<QueryPayablesDatasItem> datas = new List<QueryPayablesDatasItem>();
+    public JushuitanResponse? Raw;
 }

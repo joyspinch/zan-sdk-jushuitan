@@ -9,7 +9,7 @@ public class QuerySkuSerialInventoryResponse {
     public double page_index;
     public double page_size;
     public bool has_next;
-    public string last_sku_sn;
-    public List<QuerySkuSerialInventoryDatasItem> datas;
-    public JushuitanResponse Raw;
+    public string last_sku_sn = "";
+    public List<QuerySkuSerialInventoryDatasItem> datas = new List<QuerySkuSerialInventoryDatasItem>();
+    public JushuitanResponse? Raw;
 }

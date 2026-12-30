@@ -4,6 +4,6 @@ namespace Zan.Sdk.Jushuitan.Api.PickingWave;
 
 public class RecalculateWaveReservationsDataItem {
     public double wave_id;
-    public string bin;
-    public string status;
+    public string bin = "";
+    public string status = "";
 }

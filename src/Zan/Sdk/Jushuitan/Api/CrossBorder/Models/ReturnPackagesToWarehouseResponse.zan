@@ -6,7 +6,7 @@ using Zan.Sdk.Jushuitan;
 namespace Zan.Sdk.Jushuitan.Api.CrossBorder;
 
 public class ReturnPackagesToWarehouseResponse {
-    public string warehouse_id;
-    public string warehouse_name;
-    public JushuitanResponse Raw;
+    public string warehouse_id = "";
+    public string warehouse_name = "";
+    public JushuitanResponse? Raw;
 }

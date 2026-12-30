@@ -3,7 +3,7 @@
 namespace Zan.Sdk.Jushuitan.Api.Outbound;
 
 public class ShipOutboundOrdersDataItem {
-    public string msg;
+    public string msg = "";
     public bool issuccess;
     public long o_id;
 }

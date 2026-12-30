@@ -11,8 +11,8 @@ public class QueryInboundAppointmentsResponse {
     public bool has_next;
     public long page_count;
     public long data_count;
-    public List<QueryInboundAppointmentsDatasItem> datas;
+    public List<QueryInboundAppointmentsDatasItem> datas = new List<QueryInboundAppointmentsDatasItem>();
     public long code;
-    public string msg;
-    public JushuitanResponse Raw;
+    public string msg = "";
+    public JushuitanResponse? Raw;
 }

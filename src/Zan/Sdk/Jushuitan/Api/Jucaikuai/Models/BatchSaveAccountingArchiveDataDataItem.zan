@@ -4,9 +4,9 @@ namespace Zan.Sdk.Jushuitan.Api.Jucaikuai;
 
 public class BatchSaveAccountingArchiveDataDataItem {
     public double id;
-    public string code;
-    public string name;
-    public string outer_id;
+    public string code = "";
+    public string name = "";
+    public string outer_id = "";
     public bool issuccess;
-    public string message;
+    public string message = "";
 }

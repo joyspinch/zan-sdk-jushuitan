@@ -3,7 +3,7 @@
 namespace Zan.Sdk.Jushuitan.Api.Product;
 
 public class SetSkuBinsDataItem {
-    public string sku_id;
+    public string sku_id = "";
     public bool issuccess;
-    public string msg;
+    public string msg = "";
 }

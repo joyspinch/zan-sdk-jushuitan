@@ -3,9 +3,9 @@
 namespace Zan.Sdk.Jushuitan.Api.Inventory;
 
 public class QueryInventoryInventorysItem {
-    public string sku_id;
+    public string sku_id = "";
     public long ts;
-    public string i_id;
+    public string i_id = "";
     public long qty;
     public long order_lock;
     public long pick_lock;
@@ -14,11 +14,11 @@ public class QueryInventoryInventorysItem {
     public long return_qty;
     public long in_qty;
     public long defective_qty;
-    public string modified;
+    public string modified = "";
     public long min_qty;
     public long max_qty;
     public long lock_qty;
-    public string name;
+    public string name = "";
     public long customize_qty_1;
     public long customize_qty_2;
     public long customize_qty_3;

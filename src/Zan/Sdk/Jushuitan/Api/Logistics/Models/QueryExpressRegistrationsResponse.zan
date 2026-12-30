@@ -6,10 +6,10 @@ using Zan.Sdk.Jushuitan;
 namespace Zan.Sdk.Jushuitan.Api.Logistics;
 
 public class QueryExpressRegistrationsResponse {
-    public List<QueryExpressRegistrationsAsExpressListItem> as_express_list;
+    public List<QueryExpressRegistrationsAsExpressListItem> as_express_list = new List<QueryExpressRegistrationsAsExpressListItem>();
     public double current_page;
     public double page_size;
     public double count;
     public double pages;
-    public JushuitanResponse Raw;
+    public JushuitanResponse? Raw;
 }

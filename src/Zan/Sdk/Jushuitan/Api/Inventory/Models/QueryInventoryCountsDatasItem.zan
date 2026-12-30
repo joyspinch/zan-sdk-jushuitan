@@ -5,21 +5,21 @@ using System;
 namespace Zan.Sdk.Jushuitan.Api.Inventory;
 
 public class QueryInventoryCountsDatasItem {
-    public string type;
+    public string type = "";
     public long io_id;
-    public string io_date;
-    public string status;
-    public string warehouse;
-    public string creator_name;
-    public string remark;
+    public string io_date = "";
+    public string status = "";
+    public string warehouse = "";
+    public string creator_name = "";
+    public string remark = "";
     public long wh_id;
     public long wms_co_id;
-    public string modified;
-    public List<QueryInventoryCountsDatasItemItemsItem> items;
-    public List<QueryInventoryCountsDatasItemBatchsItem> batchs;
-    public List<QueryInventoryCountsDatasItemSnsItem> sns;
-    public string f_status;
+    public string modified = "";
+    public List<QueryInventoryCountsDatasItemItemsItem> items = new List<QueryInventoryCountsDatasItemItemsItem>();
+    public List<QueryInventoryCountsDatasItemBatchsItem> batchs = new List<QueryInventoryCountsDatasItemBatchsItem>();
+    public List<QueryInventoryCountsDatasItemSnsItem> sns = new List<QueryInventoryCountsDatasItemSnsItem>();
+    public string f_status = "";
     public double lock_wh_id;
-    public string lock_wh_name;
-    public string labels;
+    public string lock_wh_name = "";
+    public string labels = "";
 }

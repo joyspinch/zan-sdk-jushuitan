@@ -7,6 +7,6 @@ namespace Zan.Sdk.Jushuitan.Api.Basic;
 
 public class QueryDistributorsResponse {
     public double total;
-    public List<QueryDistributorsChannelVosItem> channel_vos;
-    public JushuitanResponse Raw;
+    public List<QueryDistributorsChannelVosItem> channel_vos = new List<QueryDistributorsChannelVosItem>();
+    public JushuitanResponse? Raw;
 }

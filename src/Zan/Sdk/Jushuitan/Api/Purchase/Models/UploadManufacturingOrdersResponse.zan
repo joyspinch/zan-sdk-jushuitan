@@ -7,6 +7,6 @@ namespace Zan.Sdk.Jushuitan.Api.Purchase;
 
 public class UploadManufacturingOrdersResponse {
     public double po_id;
-    public string so_id;
-    public JushuitanResponse Raw;
+    public string so_id = "";
+    public JushuitanResponse? Raw;
 }

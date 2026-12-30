@@ -5,9 +5,9 @@ namespace Zan.Sdk.Jushuitan;
 public class JushuitanException : Exception {
     public string Code;
     public int StatusCode;
-    public string Body;
+    public string? Body;
 
-    public JushuitanException(string code, string message, int statusCode, string body)
+    public JushuitanException(string code, string message, int statusCode, string? body)
         : base(message) {
         this.Code = code;
         this.StatusCode = statusCode;

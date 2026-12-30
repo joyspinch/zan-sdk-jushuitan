@@ -56,8 +56,8 @@ public static class JushuitanMessageCallback {
         return true;
     }
 
-    private static bool IsUtf8(string charset) {
-        if (charset.Length != 5) { return false; }
+    private static bool IsUtf8(string? charset) {
+        if (charset!.Length != 5) { return false; }
         return JushuitanMessageCallback.LowerAscii(charset[0] & 255) == 117
             && JushuitanMessageCallback.LowerAscii(charset[1] & 255) == 116
             && JushuitanMessageCallback.LowerAscii(charset[2] & 255) == 102
@@ -94,13 +94,13 @@ public static class JushuitanMessageCallback {
         bool missingEq = false;
         bool hasDuplicate = false;
 
-        string receivedAppKey = null;
-        string actionCode = null;
-        string timestamp = null;
-        string version = null;
-        string charset = null;
-        string biz = null;
-        string actualSign = null;
+        string? receivedAppKey = null;
+        string? actionCode = null;
+        string? timestamp = null;
+        string? version = null;
+        string? charset = null;
+        string? biz = null;
+        string? actualSign = null;
 
         int pos = 0;
         while (pos < len) {
@@ -179,12 +179,12 @@ public static class JushuitanMessageCallback {
             throw new JushuitanException("callback.invalidCredentials", "消息回调需要应用 app_key 和 app_secret", 0, "");
         }
         JushuitanMessageCallback.EnsurePresent(receivedAppKey, JushuitanMessageCallback.AppKeyField);
-        JushuitanMessageCallback.EnsurePresent(actionCode, JushuitanMessageCallback.ActionCodeField);
-        JushuitanMessageCallback.EnsurePresent(timestamp, JushuitanMessageCallback.TimestampField);
-        JushuitanMessageCallback.EnsurePresent(version, JushuitanMessageCallback.VersionField);
-        JushuitanMessageCallback.EnsurePresent(charset, JushuitanMessageCallback.CharsetField);
-        JushuitanMessageCallback.EnsurePresent(biz, JushuitanMessageCallback.BizField);
-        JushuitanMessageCallback.EnsurePresent(actualSign, JushuitanMessageCallback.SignField);
+        JushuitanMessageCallback.EnsurePresent(actionCode!, JushuitanMessageCallback.ActionCodeField);
+        JushuitanMessageCallback.EnsurePresent(timestamp!, JushuitanMessageCallback.TimestampField);
+        JushuitanMessageCallback.EnsurePresent(version!, JushuitanMessageCallback.VersionField);
+        JushuitanMessageCallback.EnsurePresent(charset!, JushuitanMessageCallback.CharsetField);
+        JushuitanMessageCallback.EnsurePresent(biz!, JushuitanMessageCallback.BizField);
+        JushuitanMessageCallback.EnsurePresent(actualSign!, JushuitanMessageCallback.SignField);
 
         if (!SdkSign.FixedTimeEquals(receivedAppKey, appKey)) {
             throw new JushuitanException("callback.invalidAppKey", "消息回调 app_key 与当前应用不一致", 0, "");
@@ -206,7 +206,7 @@ public static class JushuitanMessageCallback {
                 throw new JushuitanException("callback.expiredTimestamp", "消息回调 timestamp 超出允许时间窗口", 0, "");
             }
         }
-        if (actualSign.Length != 32
+        if (actualSign!.Length != 32
             || !SdkSign.FixedTimeEquals(
                 JushuitanSign.ComputeFromArrays(signKeys, signVals, signCnt, signPayloadLen, appSecret),
                 actualSign)) {
@@ -218,7 +218,7 @@ public static class JushuitanMessageCallback {
         } catch (JsonException) {
             throw new JushuitanException("callback.invalidPayload", "消息回调 biz 不是有效的 JSON", 0, "");
         }
-        return new JushuitanMessage(receivedAppKey, actionCode, timestamp, version, charset, payload, biz);
+        return new JushuitanMessage(receivedAppKey, actionCode, timestamp, version, charset!, payload, biz);
     }
 
     // 框架已解析表单时，传入 UTF-8 解码后的全部单值字段，保留原始值。
@@ -292,7 +292,7 @@ public static class JushuitanMessageCallback {
         return true;
     }
 
-    private static void EnsurePresent(string value, string name) {
+    private static void EnsurePresent(string? value, string name) {
         if (value == null || JushuitanMessageCallback.IsBlank(value)) {
             throw new JushuitanException("callback.missingField", "消息回调缺少必填字段 " + name, 0, "");
         }
@@ -306,8 +306,8 @@ public static class JushuitanMessageCallback {
         return value;
     }
 
-    private static bool IsTimestamp(string timestamp) {
-        if (timestamp.Length != JushuitanMessageCallback.TimestampDigits) { return false; }
+    private static bool IsTimestamp(string? timestamp) {
+        if (timestamp!.Length != JushuitanMessageCallback.TimestampDigits) { return false; }
         for (int i = 0; i < 10; i = i + 1) {
             int c = timestamp[i] & 255;
             if (c < 48 || c > 57) { return false; }

@@ -11,8 +11,8 @@ public class JushuitanPage<T> {
     public long data_count;
     public long page_count;
     public bool has_next;
-    public List<T> datas;
-    public JushuitanResponse Raw;
+    public List<T> datas = new List<T>();
+    public JushuitanResponse? Raw;
 
     public static JushuitanPage<T> Bind(JushuitanResponse raw, string listKey) {
         JushuitanPage<T> page = new JushuitanPage<T>();

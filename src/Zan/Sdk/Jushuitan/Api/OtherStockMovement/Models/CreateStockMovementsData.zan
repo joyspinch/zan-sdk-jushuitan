@@ -3,6 +3,6 @@
 namespace Zan.Sdk.Jushuitan.Api.OtherStockMovement;
 
 public class CreateStockMovementsData {
-    public string external_id;
+    public string external_id = "";
     public long io_id;
 }

@@ -6,7 +6,7 @@ using Zan.Sdk.Jushuitan;
 namespace Zan.Sdk.Jushuitan.Api.Product;
 
 public class QuerySkuOperationHistoryResponse {
-    public QuerySkuOperationHistoryPage page;
-    public List<QuerySkuOperationHistoryListItem> list;
-    public JushuitanResponse Raw;
+    public QuerySkuOperationHistoryPage? page;
+    public List<QuerySkuOperationHistoryListItem> list = new List<QuerySkuOperationHistoryListItem>();
+    public JushuitanResponse? Raw;
 }

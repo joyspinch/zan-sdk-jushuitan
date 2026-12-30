@@ -3,9 +3,9 @@
 namespace Zan.Sdk.Jushuitan.Api.Outbound;
 
 public class QuerySalesShipmentsDatasItemClusterInfosItem {
-    public string io_id;
-    public string l_id;
-    public string logistic_company;
-    public string lc_id;
+    public string io_id = "";
+    public string l_id = "";
+    public string logistic_company = "";
+    public string lc_id = "";
     public double f_weight;
 }

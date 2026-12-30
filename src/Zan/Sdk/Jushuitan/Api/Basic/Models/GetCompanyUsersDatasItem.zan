@@ -6,18 +6,18 @@ namespace Zan.Sdk.Jushuitan.Api.Basic;
 
 public class GetCompanyUsersDatasItem {
     public double u_id;
-    public string name;
-    public string enabled;
-    public string created;
-    public string modified;
-    public string last_login_time;
-    public List<string> ug_names;
-    public string ug_ids;
-    public string roles;
-    public string roleIds;
-    public string pwd_modified;
-    public string remark;
-    public string empId;
-    public string creator;
-    public string modifier;
+    public string name = "";
+    public string enabled = "";
+    public string created = "";
+    public string modified = "";
+    public string last_login_time = "";
+    public List<string> ug_names = new List<string>();
+    public string ug_ids = "";
+    public string roles = "";
+    public string roleIds = "";
+    public string pwd_modified = "";
+    public string remark = "";
+    public string empId = "";
+    public string creator = "";
+    public string modifier = "";
 }

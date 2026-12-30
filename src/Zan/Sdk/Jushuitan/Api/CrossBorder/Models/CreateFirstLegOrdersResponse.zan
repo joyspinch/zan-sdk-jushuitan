@@ -6,9 +6,9 @@ using Zan.Sdk.Jushuitan;
 namespace Zan.Sdk.Jushuitan.Api.CrossBorder;
 
 public class CreateFirstLegOrdersResponse {
-    public string first_trip_code;
-    public string message;
+    public string first_trip_code = "";
+    public string message = "";
     public bool is_cfmed;
     public double io_id;
-    public JushuitanResponse Raw;
+    public JushuitanResponse? Raw;
 }

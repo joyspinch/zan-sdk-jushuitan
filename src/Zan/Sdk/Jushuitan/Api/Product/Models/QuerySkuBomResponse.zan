@@ -5,7 +5,7 @@ using Zan.Sdk.Jushuitan;
 namespace Zan.Sdk.Jushuitan.Api.Product;
 
 public class QuerySkuBomResponse {
-    public QuerySkuBomList list;
-    public QuerySkuBomPage page;
-    public JushuitanResponse Raw;
+    public QuerySkuBomList? list;
+    public QuerySkuBomPage? page;
+    public JushuitanResponse? Raw;
 }

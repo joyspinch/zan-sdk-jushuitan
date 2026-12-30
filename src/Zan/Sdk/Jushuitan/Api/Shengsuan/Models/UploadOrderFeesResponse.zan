@@ -6,7 +6,7 @@ using Zan.Sdk.Jushuitan;
 namespace Zan.Sdk.Jushuitan.Api.Shengsuan;
 
 public class UploadOrderFeesResponse {
-    public string task_id;
-    public string task_detail_id;
-    public JushuitanResponse Raw;
+    public string task_id = "";
+    public string task_detail_id = "";
+    public JushuitanResponse? Raw;
 }

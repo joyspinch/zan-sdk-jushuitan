@@ -3,7 +3,7 @@
 namespace Zan.Sdk.Jushuitan.Api.CrossBorder;
 
 public class QueryTransferFirstLegFeesAllocatefeeDetailListItemLogisticsInfoItemSkuFeesItem {
-    public string sku_id;
+    public string sku_id = "";
     public double freight_price;
     public double tariff_price;
     public double other_cost_price;

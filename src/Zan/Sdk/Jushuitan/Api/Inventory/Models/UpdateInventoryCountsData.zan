@@ -3,7 +3,7 @@
 namespace Zan.Sdk.Jushuitan.Api.Inventory;
 
 public class UpdateInventoryCountsData {
-    public string msg;
-    public string so_id;
+    public string msg = "";
+    public string so_id = "";
     public double io_id;
 }

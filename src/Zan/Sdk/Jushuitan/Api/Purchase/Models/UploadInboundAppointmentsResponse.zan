@@ -6,7 +6,7 @@ using Zan.Sdk.Jushuitan;
 namespace Zan.Sdk.Jushuitan.Api.Purchase;
 
 public class UploadInboundAppointmentsResponse {
-    public string external_id;
+    public string external_id = "";
     public long po_id;
-    public JushuitanResponse Raw;
+    public JushuitanResponse? Raw;
 }

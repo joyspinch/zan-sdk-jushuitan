@@ -8,6 +8,6 @@ namespace Zan.Sdk.Jushuitan.Api.Order;
 public class MarkOrdersAsExceptionsResponse {
     public double success;
     public double fail;
-    public List<MarkOrdersAsExceptionsMessageItem> message;
-    public JushuitanResponse Raw;
+    public List<MarkOrdersAsExceptionsMessageItem> message = new List<MarkOrdersAsExceptionsMessageItem>();
+    public JushuitanResponse? Raw;
 }

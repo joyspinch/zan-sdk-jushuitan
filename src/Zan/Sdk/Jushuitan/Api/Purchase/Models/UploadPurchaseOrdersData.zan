@@ -4,5 +4,5 @@ namespace Zan.Sdk.Jushuitan.Api.Purchase;
 
 public class UploadPurchaseOrdersData {
     public long po_id;
-    public string external_id;
+    public string external_id = "";
 }

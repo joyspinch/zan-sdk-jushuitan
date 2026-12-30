@@ -9,6 +9,6 @@ public class QueryShopsResponse {
     public long page_index;
     public long page_size;
     public bool has_next;
-    public List<QueryShopsDatasItem> datas;
-    public JushuitanResponse Raw;
+    public List<QueryShopsDatasItem> datas = new List<QueryShopsDatasItem>();
+    public JushuitanResponse? Raw;
 }

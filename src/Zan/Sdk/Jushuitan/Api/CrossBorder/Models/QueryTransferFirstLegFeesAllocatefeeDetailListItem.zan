@@ -5,9 +5,9 @@ using System;
 namespace Zan.Sdk.Jushuitan.Api.CrossBorder;
 
 public class QueryTransferFirstLegFeesAllocatefeeDetailListItem {
-    public string first_trip_code;
-    public string modify_time;
-    public string real_sent_date;
-    public List<double> io_ids;
-    public List<QueryTransferFirstLegFeesAllocatefeeDetailListItemLogisticsInfoItem> logistics_info;
+    public string first_trip_code = "";
+    public string modify_time = "";
+    public string real_sent_date = "";
+    public List<double> io_ids = new List<double>();
+    public List<QueryTransferFirstLegFeesAllocatefeeDetailListItemLogisticsInfoItem> logistics_info = new List<QueryTransferFirstLegFeesAllocatefeeDetailListItemLogisticsInfoItem>();
 }

@@ -3,6 +3,6 @@
 namespace Zan.Sdk.Jushuitan.Api.Wms;
 
 public class ForceApproveOutOfStockSingleItemOrdersForShippingSkuData {
-    public string sku_id;
+    public string sku_id = "";
     public double qty;
 }
