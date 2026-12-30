@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using Zan.Json;
 using Zan.Net.External;
-using Zan.Sdk.Core;
 using Zan.Sdk.Core.Http;
 
 namespace Zan.Sdk.Jushuitan;
